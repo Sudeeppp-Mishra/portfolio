@@ -1,7 +1,0 @@
-.projects__grid {
-  display: grid;
-  gap: var(--space-8);
-  grid-template-columns: 1fr;
-  max-width: 800px;
-  margin: 0 auto;
-}

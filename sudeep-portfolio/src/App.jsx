@@ -1,21 +1,15 @@
-import Navbar from './components/layout/Navbar.jsx';
-import ScrollProgress from './components/layout/ScrollProgress.jsx';
-import BackToTop from './components/layout/BackToTop.jsx';
-import Footer from './components/layout/Footer.jsx';
-import Home from './pages/Home.jsx';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Terminal from './pages/Terminal.jsx';
+import Desktop from './pages/Desktop.jsx';
 
 function App() {
-
   return (
-    <>
-      <ScrollProgress />
-      <Navbar />
-      <main>
-        <Home />
-      </main>
-      <Footer />
-      <BackToTop />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Desktop />} />
+        <Route path="/terminal" element={<Terminal />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

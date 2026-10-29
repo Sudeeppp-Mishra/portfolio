@@ -1,0 +1,3968 @@
+/* ==========================================================================
+   RETRO OS THEME — Vintage 70s/80s / Early 90s Personal Desktop
+   Colors:
+   Coral (#DE573F), Teal (#64979D), Mustard (#E9A737), Sage (#739B7A),
+   Cream (#FFFDF5 / #FAF1DC), Espresso Ink (#281A14), Slate (#242E35).
+   ========================================================================== */
+
+:root {
+  /* Vintage Palette */
+  --retro-coral: #DE573F;
+  --retro-coral-dark: #C64630;
+  --retro-teal: #64979D;
+  --retro-teal-dark: #4F7E84;
+  --retro-yellow: #E9A737;
+  --retro-yellow-dark: #D19125;
+  --retro-green: #739B7A;
+  --retro-green-dark: #5C8263;
+  --retro-cream: #FAF1DC;
+  --retro-cream-light: #FFFDF5;
+  --retro-cream-dark: #EFE4CA;
+  --retro-ink: #281A14;
+  --retro-ink-muted: #5C4A42;
+  --retro-slate: #242E35;
+  --retro-slate-card: #2F3B44;
+
+  /* Typography: Aesthetic vintage workstation fonts */
+  --font-pixel: 'Space Mono', 'IBM Plex Mono', monospace;
+  --font-mono: 'IBM Plex Mono', 'Space Mono', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* Chunky Retro Borders & Shadows */
+  --retro-border: 2.5px solid var(--retro-ink);
+  --retro-border-thick: 3.5px solid var(--retro-ink);
+  --retro-border-sm: 2px solid var(--retro-ink);
+  --retro-shadow-sm: 2px 2px 0px var(--retro-ink);
+  --retro-shadow: 4px 4px 0px var(--retro-ink);
+  --retro-shadow-lg: 6px 6px 0px var(--retro-ink);
+  --retro-radius: 14px;
+  --retro-radius-sm: 8px;
+}
+
+/* Base resets for OS */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--retro-slate);
+  color: var(--retro-ink);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Root container */
+.retro-os-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   1. RETRO WALLPAPER (Matching Reference Image Pill Stripes)
+   ========================================================================== */
+.retro-wallpaper-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.retro-wallpaper-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CRT Scanline Overlay */
+.crt-scanline-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.22) 50%
+  ),
+  radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 65%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  background-size: 100% 3px, 100% 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   2. SYSTEM BAR (Top Vintage Status Bar)
+   ========================================================================== */
+.retro-topbar-wrapper {
+  position: relative;
+  z-index: 1000;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.retro-topbar--hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.retro-system-bar {
+  position: relative;
+  height: 38px;
+  background: var(--retro-cream);
+  border-bottom: var(--retro-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  box-shadow: 0 2px 0px rgba(40, 26, 20, 0.15);
+}
+
+.retro-system-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.retro-system-bar__menu-container {
+  position: relative;
+}
+
+.retro-system-bar__logo-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--retro-coral);
+  color: #fff;
+  padding: 0.18rem 0.65rem 0.18rem 0.35rem;
+  border-radius: 6px;
+  border: var(--retro-border-sm);
+  box-shadow: var(--retro-shadow-sm);
+  font-family: var(--font-pixel);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.retro-system-bar__logo-btn:hover {
+  filter: brightness(1.08);
+}
+
+.retro-system-bar__logo-btn:active,
+.retro-system-bar__logo-btn--open {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.retro-system-bar__logo-disc {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #18110E;
+  border: 1.5px solid #FFBE3B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 6px rgba(255, 190, 59, 0.5), inset 0 0 4px rgba(255, 190, 59, 0.2);
+  flex-shrink: 0;
+}
+
+.retro-system-bar__logo-disc--lg {
+  width: 38px;
+  height: 38px;
+  background: #18110E;
+  border: 1.5px solid #FFBE3B;
+  box-shadow: 0 0 10px rgba(255, 190, 59, 0.5);
+}
+
+.retro-system-bar__logo-img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  filter: brightness(1.2) contrast(1.15) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+}
+
+.retro-system-bar__caret {
+  font-size: 0.7rem;
+  margin-left: 2px;
+  opacity: 0.85;
+}
+
+.retro-system-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 270px;
+  background: var(--retro-cream);
+  border: var(--retro-border-md);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(40, 26, 20, 0.35);
+  padding: 0.45rem;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  animation: retroMenuPop 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes retroMenuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.retro-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.5rem 0.55rem;
+}
+
+.retro-menu-header-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.retro-menu-title {
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--retro-ink);
+  line-height: 1.1;
+}
+
+.retro-menu-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--retro-ink-muted);
+}
+
+/* Thin dashed dividers matching About modal specs */
+.retro-menu-divider {
+  height: 1px;
+  background: transparent;
+  border: none;
+  border-top: 1px dashed #D6CEBE;
+  margin: 0.3rem 0.25rem;
+}
+
+.retro-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.38rem 0.55rem;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--retro-ink);
+  text-align: left;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.retro-menu-item:hover {
+  background: var(--retro-teal);
+  color: #fff;
+}
+
+.retro-menu-item--disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.retro-menu-icon {
+  margin-right: 0.55rem;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.retro-menu-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.retro-menu-label {
+  flex: 1;
+}
+
+.retro-menu-shortcut {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #7E7467;
+  padding-left: 0.65rem;
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+
+.retro-menu-item:hover .retro-menu-shortcut {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.retro-menu-tickbox {
+  margin-left: auto;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid var(--retro-border-color);
+  background: var(--retro-cream-light, #FFFDF8);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel, monospace);
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: var(--retro-ink);
+  line-height: 1;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.12);
+  transition: all 0.12s ease;
+  user-select: none;
+}
+
+.retro-menu-item .retro-menu-tickbox + .retro-menu-shortcut {
+  margin-left: 0.6rem;
+}
+
+.retro-menu-tickbox--checked {
+  background: #FFBE3B;
+  border-color: #1A1816;
+  color: #1A1816;
+  box-shadow: 1px 1px 0 #1A1816;
+}
+
+.retro-menu-item:hover .retro-menu-tickbox {
+  border-color: #FFF;
+}
+
+.retro-menu-item:hover .retro-menu-tickbox--checked {
+  background: #FFBE3B;
+  border-color: #1A1816;
+  color: #1A1816;
+}
+
+.retro-system-bar__status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--retro-cream-dark);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  border: var(--retro-border-sm);
+  color: var(--retro-ink-muted);
+}
+
+.retro-system-bar__active-app {
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--retro-ink);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.retro-system-bar__arrow {
+  color: var(--retro-coral);
+  font-weight: 700;
+}
+
+.retro-system-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.retro-bar-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--retro-ink);
+  cursor: pointer;
+  box-shadow: var(--retro-shadow-sm);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.retro-bar-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--retro-ink);
+}
+
+.retro-bar-btn--active .retro-bar-led {
+  background: #39d353;
+  box-shadow: 0 0 6px #39d353;
+}
+
+.retro-bar-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #aaa;
+  border: 1px solid var(--retro-ink);
+}
+
+.retro-system-bar__date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--retro-ink-muted);
+}
+
+.retro-system-bar__time {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--retro-ink);
+  color: var(--retro-yellow);
+  padding: 0.15rem 0.5rem;
+  border-radius: 5px;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   3. DESKTOP SURFACE & ICONS
+   ========================================================================== */
+.retro-desktop-surface {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  padding: 1.25rem;
+}
+
+/* Desktop Icons Grid */
+.retro-desktop-icons {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, 95px);
+  grid-auto-rows: 95px;
+  gap: 0.9rem;
+  z-index: 10;
+}
+
+.retro-icon-btn {
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 12px;
+  box-shadow: var(--retro-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.4rem;
+  cursor: pointer;
+  color: var(--retro-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  outline: none;
+}
+
+.retro-icon-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--retro-ink);
+  background: var(--retro-cream-light);
+}
+
+.retro-icon-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--retro-ink);
+}
+
+.retro-icon-btn--open {
+  border-color: var(--retro-coral);
+  box-shadow: 4px 4px 0px var(--retro-coral-dark);
+}
+
+.retro-icon-frame {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  display: grid;
+  place-items: center;
+  color: var(--retro-coral);
+}
+
+.retro-icon-btn:nth-child(2) .retro-icon-frame { color: var(--retro-teal); }
+.retro-icon-btn:nth-child(3) .retro-icon-frame { color: var(--retro-yellow); }
+.retro-icon-btn:nth-child(4) .retro-icon-frame { color: var(--retro-green); }
+.retro-icon-btn:nth-child(5) .retro-icon-frame { color: var(--retro-coral); }
+.retro-icon-btn:nth-child(6) .retro-icon-frame { color: var(--retro-teal); }
+.retro-icon-btn:nth-child(7) .retro-icon-frame { color: var(--retro-yellow); }
+.retro-icon-btn:nth-child(8) .retro-icon-frame { color: var(--retro-green); }
+
+.retro-icon-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 0.2rem;
+  max-width: 100%;
+}
+
+.retro-icon-title {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+.retro-icon-tag {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--retro-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ==========================================================================
+   4. RETRO COMPUTER WORKSTATION WIDGET
+   ========================================================================== */
+.retro-computer-widget {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 4.8rem;
+  z-index: 20;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+  transition: transform 0.2s ease;
+}
+
+.retro-computer-widget:hover {
+  transform: translateY(-2px);
+}
+
+.retro-pc-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 320px;
+}
+
+.retro-pc-monitor {
+  width: 250px;
+  background: #EFE6D2;
+  border: var(--retro-border-thick);
+  border-radius: 18px 18px 8px 8px;
+  padding: 0.65rem;
+  box-shadow: inset 2px 2px 0 #FFF, inset -2px -2px 0 #D4C9B0;
+  position: relative;
+}
+
+.retro-pc-monitor-bezel {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.retro-pc-screen {
+  flex: 1;
+  height: 155px;
+  background: #1C1816;
+  border: var(--retro-border-thick);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  padding: 0.45rem;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.8);
+}
+
+.retro-pc-screen-scanlines {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%);
+  background-size: 100% 3px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.retro-pc-screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 6;
+}
+
+.retro-pc-prompt-badge {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  color: var(--retro-teal);
+  letter-spacing: 0.5px;
+}
+
+.retro-pc-screen-switch-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--retro-teal);
+  color: var(--retro-teal);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  border-radius: 3px;
+  cursor: pointer;
+  padding: 0.1rem 0.25rem;
+}
+
+.retro-pc-logo-display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  width: 100%;
+}
+
+.retro-pc-screen-cmd {
+  width: 100%;
+  margin-top: 0.15rem;
+}
+
+.retro-pc-cyan-bar {
+  display: inline-block;
+  width: 38px;
+  height: 3px;
+  background: #64979D;
+  border-radius: 2px;
+}
+
+.retro-pc-logo-frame {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(233, 167, 55, 0.12);
+  border: 1.5px solid rgba(233, 167, 55, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.2rem 0 0.15rem 0;
+  box-shadow: 0 0 10px rgba(233, 167, 55, 0.3), inset 0 0 8px rgba(233, 167, 55, 0.15);
+  animation: retroLogoPulse 3s ease-in-out infinite;
+}
+
+@keyframes retroLogoPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(233, 167, 55, 0.25), inset 0 0 6px rgba(233, 167, 55, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(233, 167, 55, 0.5), inset 0 0 10px rgba(233, 167, 55, 0.3);
+  }
+}
+
+.retro-pc-custom-logo-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+.retro-pc-logo-caption {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--retro-yellow);
+  text-shadow: 0 0 6px rgba(233, 167, 55, 0.6);
+  letter-spacing: 0.6px;
+  margin-bottom: 0.1rem;
+}
+
+.retro-pc-screen-tip {
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  color: var(--retro-teal);
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+
+.retro-pc-matrix-display {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+}
+
+.retro-pc-green-text {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  color: #4AF626;
+  text-shadow: 0 0 5px rgba(74, 246, 38, 0.6);
+}
+
+.retro-pc-amber-text {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  color: #FFB000;
+  text-shadow: 0 0 5px rgba(255, 176, 0, 0.6);
+}
+
+.retro-pc-telemetry-display {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+}
+
+.retro-pc-cyan-text {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  color: #64D2EC;
+  text-shadow: 0 0 5px rgba(100, 210, 236, 0.6);
+}
+
+/* Top Bar Button Standby Mode */
+.retro-bar-btn--standby {
+  background: var(--retro-cream-dark);
+  border-color: #DE573F;
+  color: #DE573F;
+}
+
+/* ==========================================================================
+   VINTAGE CRT POWER-OFF / STANDBY SCREEN (Workstation Lock Screen)
+   ========================================================================== */
+.retro-pc-poweroff-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #251B17 0%, #16100E 55%, #0B0807 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+  padding: 1.5rem 1rem;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+  will-change: transform, opacity;
+  animation: retroLockSlideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes retroLockSlideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.retro-lockscreen-pc-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   RETRO LOCK SCREEN CLOCK
+   ========================================================================== */
+.retro-lockscreen-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.6rem;
+  text-align: center;
+  user-select: none;
+}
+
+.retro-lockscreen-time {
+  font-family: 'VT323', var(--font-pixel), monospace;
+  font-size: clamp(3.2rem, 11vw, 5.4rem);
+  line-height: 1;
+  font-weight: 700;
+  color: #FFB338;
+  letter-spacing: 4px;
+  text-shadow: 
+    0 0 14px rgba(255, 179, 56, 0.75),
+    0 0 32px rgba(255, 179, 56, 0.4);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.retro-lock-digits {
+  display: inline-block;
+}
+
+.retro-lock-colon {
+  display: inline-block;
+  margin: 0 0.15rem;
+  animation: retroColonPulse 1s infinite steps(1, start);
+}
+
+@keyframes retroColonPulse {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+.retro-lock-seconds {
+  font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+  opacity: 0.8;
+  margin-left: 0.35rem;
+  color: #FFE082;
+}
+
+.retro-lockscreen-date {
+  font-family: var(--font-pixel), 'VT323', monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #D6C7B2;
+  letter-spacing: 2px;
+  margin-top: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.retro-lock-calendar-icon {
+  color: var(--retro-teal);
+  font-size: 0.9rem;
+}
+
+.retro-lockscreen-pc-center .retro-computer-widget {
+  position: static;
+  right: auto;
+  bottom: auto;
+  margin-bottom: 0.25rem;
+  transform: scale(1.15);
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.retro-lockscreen-pc-center .retro-computer-widget:hover {
+  transform: scale(1.18);
+}
+
+.retro-computer-widget--standby .retro-pc-screen-tip {
+  color: #4AF626;
+  font-weight: 700;
+  animation: retroStandbyTipBlink 1.2s infinite ease-in-out;
+}
+
+@keyframes retroStandbyTipBlink {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 6px rgba(74, 246, 38, 0.85);
+  }
+  50% {
+    opacity: 0.45;
+    text-shadow: none;
+  }
+}
+
+/* Sleek bottom hint matching Boot Sequence design */
+.retro-lockscreen-hint {
+  position: absolute;
+  bottom: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'VT323', var(--font-mono), monospace;
+  font-size: 1.25rem;
+  color: #9C8365;
+  letter-spacing: 2px;
+  z-index: 60;
+  cursor: pointer;
+  transition: color 0.15s ease, opacity 0.15s ease;
+  user-select: none;
+}
+
+.retro-lockscreen-hint:hover {
+  color: #FFE4A0;
+}
+
+.retro-lockscreen-hint .retro-boot-skip-key {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(217, 165, 102, 0.4);
+  border-radius: 3px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.75rem;
+  color: #D9A566;
+}
+
+.retro-lock-text-mobile {
+  display: none;
+}
+
+.retro-lock-text-desktop {
+  display: inline;
+}
+
+/* Standby CRT terminal prompt and blinking prompt cursor */
+.retro-pc-standby-prompt {
+  color: #4AF626;
+  font-family: var(--font-pixel), monospace;
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(74, 246, 38, 0.85);
+}
+
+.retro-pc-cursor {
+  display: inline-block;
+  animation: retroCursorBlink 0.8s infinite steps(1, start);
+  color: #4AF626;
+  margin-left: 1px;
+}
+
+/* Standby Idle Floppy Drive LEDs */
+.retro-pc-led--standby-pulse {
+  background: #4AF626;
+  box-shadow: 0 0 6px rgba(74, 246, 38, 0.75);
+  animation: retroDriveHeartbeat 2.8s infinite ease-in-out;
+}
+
+@keyframes retroDriveHeartbeat {
+  0%, 100% {
+    opacity: 0.35;
+    box-shadow: 0 0 2px rgba(74, 246, 38, 0.3);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(74, 246, 38, 0.9);
+  }
+}
+
+.retro-pc-led--standby-amber {
+  background: #E9A737;
+  opacity: 0.55;
+  box-shadow: 0 0 4px rgba(233, 167, 55, 0.4);
+}
+
+/* ==========================================================================
+   RETRO LOCK SCREEN UNLOCK CURTAIN TRANSITION
+   ========================================================================== */
+.retro-pc-poweroff-overlay.retro-lockscreen--unlocking {
+  transform: translateY(-100%);
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+/* CRT Wake-up Beam Flash on Unlock */
+.retro-pc-poweroff-overlay.retro-lockscreen--unlocking::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 230, 160, 0.75) 0%, rgba(255, 180, 50, 0.25) 50%, transparent 80%);
+  pointer-events: none;
+  z-index: 100;
+  animation: retroCrtBeamFlash 0.45s ease-out forwards;
+}
+
+@keyframes retroCrtBeamFlash {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.01);
+  }
+  30% {
+    opacity: 0.9;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+.retro-lockscreen--unlocking .retro-lockscreen-pc-center {
+  transform: translateY(-50px);
+  opacity: 0.7;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.retro-poweroff-crt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2.5rem;
+  max-width: 520px;
+  width: 90%;
+  border-radius: 20px;
+  background: rgba(18, 13, 11, 0.75);
+  border: 3px solid rgba(233, 167, 55, 0.35);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.retro-poweroff-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.25) 0px,
+    rgba(0, 0, 0, 0.25) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.retro-poweroff-glow-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.retro-poweroff-medallion {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: rgba(233, 167, 55, 0.12);
+  border: 1.5px solid rgba(233, 167, 55, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px rgba(233, 167, 55, 0.35), inset 0 0 10px rgba(233, 167, 55, 0.15);
+  animation: retroLogoPulse 3s ease-in-out infinite;
+}
+
+.retro-poweroff-logo-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6));
+}
+
+.retro-poweroff-title {
+  font-family: var(--font-pixel);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #E9A737;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(233, 167, 55, 0.6);
+  margin-bottom: 0.4rem;
+}
+
+.retro-poweroff-sub {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #C8BAA5;
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+  opacity: 0.85;
+}
+
+.retro-poweroff-power-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #281A14;
+  color: #FFF;
+  border: 2px solid #E9A737;
+  border-radius: 8px;
+  padding: 0.75rem 1.6rem;
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 10px rgba(233, 167, 55, 0.25);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.retro-poweroff-power-btn:hover {
+  background: #38251C;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 18px rgba(233, 167, 55, 0.45);
+}
+
+.retro-poweroff-power-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.retro-power-btn-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4AF626;
+  box-shadow: 0 0 8px #4AF626;
+  animation: retroLedBlink 1.6s infinite ease-in-out;
+}
+
+@keyframes retroLedBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+.retro-poweroff-hint {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  color: var(--retro-teal);
+  margin-top: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.retro-fade-in {
+  animation: retroCrtTurnOn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes retroCrtTurnOn {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+    filter: brightness(2) contrast(1.4);
+  }
+  70% {
+    filter: brightness(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.retro-pc-monitor-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.retro-pc-knob {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #D4C9B0;
+  border: var(--retro-border-sm);
+}
+
+.retro-pc-monitor-power-btn {
+  width: 11px;
+  height: 11px;
+  background: var(--retro-coral);
+  border: var(--retro-border-sm);
+  border-radius: 2px;
+}
+
+.retro-pc-chassis {
+  width: 310px;
+  height: 90px;
+  background: #EFE6D2;
+  border: var(--retro-border-thick);
+  border-radius: 8px;
+  display: flex;
+  margin-top: -3px;
+  position: relative;
+  z-index: 2;
+}
+
+.retro-pc-chassis-left {
+  flex: 1;
+  border-right: var(--retro-border);
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.retro-pc-badge-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--retro-ink);
+}
+
+.retro-pc-badge-icon {
+  width: 9px;
+  height: 9px;
+  background: var(--retro-coral);
+  border: 1.5px solid var(--retro-ink);
+}
+
+.retro-pc-vents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 5px;
+}
+
+.retro-pc-vents span {
+  width: 20px;
+  height: 3px;
+  background: #281A14;
+  border-radius: 1px;
+}
+
+.retro-pc-chassis-right {
+  width: 155px;
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.retro-pc-floppy-bay {
+  flex: 1;
+  background: #DFD5BD;
+  border: var(--retro-border-sm);
+  border-radius: 4px;
+  padding: 0.25rem 0.45rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background 0.15s;
+}
+
+.retro-pc-floppy-bay:hover {
+  background: #E7DECA;
+}
+
+.retro-pc-floppy-label {
+  font-family: var(--font-pixel);
+  font-size: 0.58rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-pc-floppy-slot {
+  height: 10px;
+  background: #281A14;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.retro-pc-floppy-latch {
+  width: 24px;
+  height: 4px;
+  background: #999;
+  border-radius: 1px;
+}
+
+.retro-pc-led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #661111;
+  border: 1px solid #281A14;
+}
+
+.retro-pc-led--active {
+  background: #FF2222;
+  box-shadow: 0 0 6px #FF2222;
+}
+
+.retro-pc-keyboard {
+  width: 290px;
+  height: 46px;
+  background: #EFE6D2;
+  border: var(--retro-border-thick);
+  border-radius: 6px 6px 12px 12px;
+  margin-top: -3px;
+  padding: 0.3rem 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 3;
+}
+
+.retro-pc-keys-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.retro-pc-keyrow {
+  display: flex;
+  gap: 2.5px;
+}
+
+.retro-pc-keyrow span {
+  flex: 1;
+  height: 7px;
+  background: #D8CEB7;
+  border: 1px solid var(--retro-ink);
+  border-radius: 1.5px;
+}
+
+.retro-pc-keyrow .key-wide { flex: 1.8; }
+.retro-pc-keyrow .key-space { flex: 4; background: #CCC1A7; }
+
+.retro-pc-numpad {
+  width: 44px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.retro-pc-numpad span {
+  height: 8px;
+  background: #D8CEB7;
+  border: 1px solid var(--retro-ink);
+  border-radius: 1px;
+}
+
+/* ==========================================================================
+   5. WINDOW COMPONENT
+   ========================================================================== */
+.retro-window {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-thick);
+  border-radius: 18px;
+  box-shadow: var(--retro-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease;
+}
+
+.retro-window--active {
+  box-shadow: 8px 8px 0px var(--retro-ink);
+}
+
+.retro-window__titlebar {
+  height: 40px;
+  background: var(--retro-coral);
+  border-bottom: var(--retro-border-thick);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.85rem;
+  user-select: none;
+}
+
+.retro-window__title-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.retro-window__title-icon {
+  display: grid;
+  place-items: center;
+  color: var(--retro-ink);
+}
+
+.retro-window__title-label {
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--retro-ink);
+  letter-spacing: 0.5px;
+}
+
+.retro-win-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.retro-win-ctrl {
+  width: 22px;
+  height: 22px;
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 5px;
+  color: var(--retro-ink);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 1.5px 1.5px 0px var(--retro-ink);
+  padding: 0;
+  line-height: 1;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.08s;
+}
+
+.retro-win-ctrl:hover {
+  background: #FFF;
+}
+
+.retro-win-ctrl:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0;
+}
+
+.retro-win-ctrl--close:hover {
+  background: #FF5A5A;
+  color: #FFF;
+}
+
+.retro-window__body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--retro-ink);
+  background: var(--retro-cream-light);
+  user-select: text;
+}
+
+.retro-window__body::-webkit-scrollbar {
+  width: 12px;
+}
+
+.retro-window__body::-webkit-scrollbar-track {
+  background: var(--retro-cream-dark);
+  border-left: var(--retro-border-sm);
+}
+
+.retro-window__body::-webkit-scrollbar-thumb {
+  background: var(--retro-yellow);
+  border: var(--retro-border-sm);
+  border-radius: 4px;
+}
+
+.retro-window__body::-webkit-scrollbar-thumb:hover {
+  background: var(--retro-coral);
+}
+
+/* ==========================================================================
+   6. DOCK (Tactile Console Shelf)
+   ========================================================================== */
+.retro-dock-wrapper {
+  position: relative;
+  z-index: 1000;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.retro-dock--hidden {
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.retro-dock {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 0.45rem 1rem 0.65rem;
+  pointer-events: none;
+}
+
+.retro-dock__inner {
+  pointer-events: auto;
+  background: var(--retro-cream);
+  border: var(--retro-border-thick);
+  border-radius: 16px;
+  box-shadow: var(--retro-shadow);
+  padding: 0.35rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.retro-dock__task-badge {
+  display: flex;
+  align-items: center;
+  padding: 0 0.35rem 0 0.15rem;
+}
+
+.retro-dock__task-label {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--retro-ink-muted);
+  letter-spacing: 1px;
+}
+
+.retro-dock__apps {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.retro-dock__item {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 10px;
+  box-shadow: var(--retro-shadow-sm);
+  padding: 0.35rem 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  color: var(--retro-ink);
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  font-weight: 600;
+  position: relative;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.retro-dock__item:hover {
+  background: #FFF;
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 var(--retro-ink);
+}
+
+.retro-dock__item:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 var(--retro-ink);
+}
+
+.retro-dock__item--active {
+  border-color: var(--retro-coral);
+  background: #FFF2EE;
+}
+
+.retro-dock__item--minimized {
+  opacity: 0.75;
+  background: var(--retro-cream-dark);
+  border-style: dashed;
+}
+
+.retro-dock__icon-wrap {
+  display: grid;
+  place-items: center;
+  color: var(--retro-coral);
+}
+
+.retro-dock__led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #39D353;
+  border: 1px solid var(--retro-ink);
+  box-shadow: 0 0 4px #39D353;
+}
+
+.retro-dock__min-tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  background: var(--retro-ink-muted);
+  color: #FFF;
+  padding: 0.05rem 0.25rem;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+
+.retro-dock__tab-close {
+  background: transparent;
+  border: none;
+  color: var(--retro-ink-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.05rem 0.2rem;
+  margin-left: 0.25rem;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  transition: color 0.1s, background 0.1s;
+}
+
+.retro-dock__tab-close:hover {
+  color: #FFF;
+  background: var(--retro-coral);
+}
+
+.retro-dock__minimized {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.retro-dock__minimized-sep {
+  color: var(--retro-ink-muted);
+  font-weight: 700;
+}
+
+.retro-dock__min-item {
+  background: var(--retro-cream-dark);
+  border: var(--retro-border-sm);
+  border-radius: 8px;
+  padding: 0.25rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--retro-ink);
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.retro-dock__min-dot {
+  color: var(--retro-coral);
+  font-size: 0.65rem;
+}
+
+/* Common Tactile Buttons */
+.retro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: var(--retro-border);
+  box-shadow: var(--retro-shadow-sm);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+}
+
+.retro-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 var(--retro-ink);
+}
+
+.retro-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 var(--retro-ink);
+}
+
+.retro-btn--coral {
+  background: var(--retro-coral);
+  color: #FFF;
+}
+
+.retro-btn--teal {
+  background: var(--retro-teal);
+  color: #FFF;
+}
+
+.retro-btn--yellow {
+  background: var(--retro-yellow);
+  color: var(--retro-ink);
+}
+
+/* Common Form Inputs */
+.retro-input {
+  width: 100%;
+  background: #FFF;
+  border: var(--retro-border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--retro-ink);
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.1);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.retro-input:focus {
+  border-color: var(--retro-coral);
+}
+
+.retro-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ==========================================================================
+   7. PROFILE APP (About Me)
+   ========================================================================== */
+.app-profile__header {
+  display: flex;
+  gap: 1.75rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.app-profile__photo-wrap {
+  position: relative;
+  cursor: zoom-in;
+  border-radius: 16px;
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.app-profile__photo-wrap:hover {
+  transform: translateY(-3px);
+}
+
+.app-profile__photo {
+  width: 195px;
+  height: 195px;
+  border-radius: 16px;
+  border: var(--retro-border-thick);
+  box-shadow: 6px 6px 0px var(--retro-ink);
+  object-fit: cover;
+  background: var(--retro-cream-dark);
+  display: block;
+  transition: filter 0.15s;
+}
+
+.app-profile__photo-wrap:hover .app-profile__photo {
+  filter: contrast(1.05);
+}
+
+.app-profile__photo-zoom-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: var(--retro-cream);
+  color: var(--retro-ink);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  box-shadow: 2px 2px 0 var(--retro-ink);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Retro Photo Lightbox Modal */
+.retro-photo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 16, 14, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: retroFadeIn 0.2s ease;
+}
+
+.retro-photo-modal-card {
+  background: var(--retro-cream);
+  border: var(--retro-border-thick);
+  border-radius: 16px;
+  box-shadow: 8px 8px 0px var(--retro-ink);
+  max-width: 500px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: retroSlideUp 0.25s ease;
+}
+
+.retro-photo-modal-header {
+  height: 38px;
+  background: var(--retro-coral);
+  border-bottom: var(--retro-border-thick);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.85rem;
+}
+
+.retro-photo-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--retro-ink);
+}
+
+.retro-photo-modal-close {
+  width: 22px;
+  height: 22px;
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 1.5px 1.5px 0 var(--retro-ink);
+}
+
+.retro-photo-modal-close:hover {
+  background: #FF5A5A;
+  color: #FFF;
+}
+
+.retro-photo-modal-img-container {
+  padding: 1rem;
+  background: var(--retro-slate);
+  display: grid;
+  place-items: center;
+}
+
+.retro-photo-modal-img {
+  max-width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  border-radius: 10px;
+  border: var(--retro-border);
+  box-shadow: var(--retro-shadow);
+}
+
+.retro-photo-modal-footer {
+  padding: 0.65rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-top: var(--retro-border-sm);
+}
+
+.retro-photo-modal-badge {
+  background: var(--retro-yellow);
+  border: 1px solid var(--retro-ink);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.65rem;
+}
+
+.app-profile__info { flex: 1; }
+
+.app-profile__name {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.6rem;
+  color: var(--retro-ink);
+}
+
+.app-profile__role {
+  margin: 0.2rem 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--retro-coral);
+  font-size: 0.85rem;
+}
+
+.app-profile__location {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.35rem 0;
+  color: var(--retro-ink-muted);
+  font-size: 0.8rem;
+}
+
+.app-profile__links {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.app-profile__social {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--retro-cream);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--retro-ink);
+  text-decoration: none;
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.app-profile__social:hover {
+  background: #FFF;
+  color: var(--retro-coral);
+}
+
+.app-profile__separator {
+  height: 2px;
+  background: var(--retro-ink);
+  margin: 1rem 0;
+}
+
+.app-profile__intro {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.app-profile__paragraph {
+  line-height: 1.65;
+  color: var(--retro-ink-muted);
+  margin-bottom: 0.8rem;
+}
+
+/* ==========================================================================
+   8. WORK APP (Projects Showcase)
+   ========================================================================== */
+.retro-work {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.retro-work__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: var(--retro-border);
+  padding-bottom: 0.85rem;
+}
+
+.retro-work__title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+}
+
+.retro-work__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-work__filters {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.retro-work__filter-pill {
+  background: var(--retro-cream);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--retro-shadow-sm);
+  transition: transform 0.1s;
+}
+
+.retro-work__filter-pill:hover {
+  background: #FFF;
+}
+
+.retro-work__filter-pill--active {
+  background: var(--retro-coral);
+  color: #FFF;
+  border-color: var(--retro-ink);
+}
+
+.retro-work__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.15rem;
+}
+
+.retro-work-card {
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 14px;
+  box-shadow: var(--retro-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  animation: retroFadeIn 0.3s ease backwards;
+}
+
+.retro-work-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0px var(--retro-ink);
+  background: #FFF;
+}
+
+.retro-work-card__thumb-container {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border-bottom: var(--retro-border);
+  overflow: hidden;
+  background: var(--retro-slate);
+}
+
+.retro-work-card__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.retro-work-card__tag-chip {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--retro-yellow);
+  color: var(--retro-ink);
+  border: var(--retro-border-sm);
+  border-radius: 5px;
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  box-shadow: 1.5px 1.5px 0 var(--retro-ink);
+}
+
+.retro-work-card__body {
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.retro-work-card__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+}
+
+.retro-work-card__desc {
+  font-size: 0.78rem;
+  color: var(--retro-ink-muted);
+  line-height: 1.5;
+  margin: 0 0 0.8rem;
+  flex: 1;
+}
+
+.retro-work-card__tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.retro-work-tech-pill {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.retro-work-tech-pill--more {
+  background: var(--retro-cream-dark);
+}
+
+.retro-work-card__footer {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.retro-work-card__btn-inspect {
+  flex: 1;
+  background: var(--retro-coral);
+  color: #FFF;
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.retro-work-card__btn-inspect:hover {
+  background: var(--retro-coral-dark);
+}
+
+.retro-work-card__btn-gh {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--retro-cream-light);
+  color: var(--retro-ink);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.retro-work-card__btn-gh:hover {
+  background: #FFF;
+}
+
+/* Work Detail View */
+.retro-work-detail-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: retroSlideUp 0.25s ease;
+}
+
+.retro-work__back-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.retro-work-detail-card {
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 14px;
+  box-shadow: var(--retro-shadow);
+  overflow: hidden;
+}
+
+.retro-work-detail__img-wrap {
+  position: relative;
+  width: 100%;
+  max-height: 240px;
+  overflow: hidden;
+  border-bottom: var(--retro-border);
+}
+
+.retro-work-detail__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.retro-work-detail__badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: var(--retro-coral);
+  color: #FFF;
+  border: var(--retro-border-sm);
+  border-radius: 5px;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.retro-work-detail__content {
+  padding: 1.25rem;
+}
+
+.retro-work-detail__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-pixel);
+  font-size: 1.8rem;
+}
+
+.retro-work-detail__desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--retro-ink-muted);
+  margin-bottom: 1.25rem;
+}
+
+.retro-work-detail__section-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  color: var(--retro-coral);
+}
+
+.retro-work-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.retro-work-tag {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.retro-work-detail__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   9. TOOLKIT APP (Skills Catalog)
+   ========================================================================== */
+.retro-toolkit {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.retro-toolkit__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: var(--retro-border);
+  padding-bottom: 0.85rem;
+}
+
+.retro-toolkit__title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+}
+
+.retro-toolkit__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-toolkit__search-box {
+  display: flex;
+  align-items: center;
+  background: #FFF;
+  border: var(--retro-border);
+  border-radius: 8px;
+  padding: 0.2rem 0.55rem;
+  box-shadow: var(--retro-shadow-sm);
+  width: 260px;
+}
+
+.retro-toolkit__search-icon {
+  margin-right: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.retro-toolkit__search-input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--retro-ink);
+}
+
+.retro-toolkit__search-clear {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-toolkit__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.15rem;
+}
+
+.retro-toolkit-card {
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 14px;
+  box-shadow: var(--retro-shadow);
+  padding: 0.95rem;
+  animation: retroFadeIn 0.3s ease backwards;
+}
+
+.retro-toolkit-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--retro-border-sm);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.retro-toolkit-card__title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.retro-toolkit-card__glyph {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: var(--retro-border-sm);
+  display: grid;
+  place-items: center;
+  box-shadow: 1.5px 1.5px 0 var(--retro-ink);
+  background: var(--retro-cream-light);
+  flex-shrink: 0;
+}
+
+.retro-cat-icon--languages { color: #DE573F; background: #FFF0ED; border-color: #DE573F; }
+.retro-cat-icon--frontend { color: #64979D; background: #EEF7F8; border-color: #64979D; }
+.retro-cat-icon--backend { color: #D19125; background: #FFF9EE; border-color: #D19125; }
+.retro-cat-icon--databases { color: #5C8263; background: #F0F8F1; border-color: #5C8263; }
+.retro-cat-icon--tools { color: #281A14; background: #ECE0C4; border-color: #281A14; }
+
+.retro-toolkit-card__label {
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--retro-ink);
+}
+
+.retro-toolkit-card--languages .retro-toolkit-card__label { color: var(--retro-coral); }
+.retro-toolkit-card--frontend .retro-toolkit-card__label { color: var(--retro-teal); }
+.retro-toolkit-card--backend .retro-toolkit-card__label { color: #D19125; }
+.retro-toolkit-card--databases .retro-toolkit-card__label { color: var(--retro-green); }
+.retro-toolkit-card--tools .retro-toolkit-card__label { color: var(--retro-ink); }
+
+.retro-toolkit-card__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.retro-toolkit-chip {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: var(--retro-shadow-sm);
+  transition: transform 0.1s;
+}
+
+.retro-toolkit-chip:hover {
+  transform: translateY(-2px);
+  background: #FFF;
+}
+
+.retro-toolkit-chip__badge {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.62rem;
+  background: var(--retro-yellow);
+  color: var(--retro-ink);
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.retro-toolkit-chip__badge-led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #E53935;
+}
+
+.retro-toolkit__footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+  background: var(--retro-cream-dark);
+  border: var(--retro-border-sm);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--retro-ink);
+}
+
+/* ==========================================================================
+   10. JOURNEY APP (Timeline & Experience)
+   ========================================================================== */
+.retro-journey {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.retro-journey__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: var(--retro-border);
+  padding-bottom: 0.85rem;
+}
+
+.retro-journey__title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+}
+
+.retro-journey__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-journey__tabs {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.retro-journey__tab-btn {
+  background: var(--retro-cream);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.retro-journey__tab-btn--active {
+  background: var(--retro-teal);
+  color: #FFF;
+}
+
+.retro-journey__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.retro-journey__section-badge {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  border: var(--retro-border-sm);
+  box-shadow: var(--retro-shadow-sm);
+  margin-bottom: 0.85rem;
+}
+
+.retro-journey__section-badge--coral {
+  background: var(--retro-coral);
+  color: #FFF;
+}
+
+.retro-journey__section-badge--teal {
+  background: var(--retro-teal);
+  color: #FFF;
+}
+
+.retro-journey__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.retro-journey-card {
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 12px;
+  box-shadow: var(--retro-shadow);
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+  animation: retroFadeIn 0.3s ease backwards;
+}
+
+.retro-journey-card:hover {
+  background: #FFF;
+}
+
+.retro-journey-card__stamp {
+  width: 140px;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  border-right: var(--retro-border-sm);
+  padding-right: 0.85rem;
+  flex-shrink: 0;
+}
+
+.retro-journey-card__date {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--retro-ink);
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+}
+
+.retro-journey-card__status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--retro-coral);
+  border: 1.5px solid var(--retro-ink);
+}
+
+.retro-journey-card__status-dot--teal {
+  background: var(--retro-teal);
+}
+
+.retro-journey-card__content {
+  flex: 1;
+}
+
+.retro-journey-card__title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+}
+
+.retro-journey-card__subtitle {
+  font-size: 0.75rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-journey-card__degree {
+  font-weight: 700;
+  color: var(--retro-coral);
+  font-size: 0.85rem;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.retro-journey-card__desc {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--retro-ink-muted);
+  margin: 0 0 0.65rem;
+}
+
+.retro-journey-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.retro-journey-tag {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.retro-journey-tag--teal {
+  border-color: var(--retro-teal);
+}
+
+/* ==========================================================================
+   11. CONTACT APP (Communications Dispatch Desk)
+   ========================================================================== */
+.retro-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.retro-contact__header {
+  border-bottom: var(--retro-border);
+  padding-bottom: 0.75rem;
+}
+
+.retro-contact__title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+}
+
+.retro-contact__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-contact__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.retro-contact__channels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.retro-contact-card {
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 12px;
+  box-shadow: var(--retro-shadow);
+  padding: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--retro-ink);
+  transition: transform 0.12s;
+}
+
+.retro-contact-card--email {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+
+.retro-contact-card__main-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.retro-contact-card:hover:not(.retro-contact-card--static) {
+  transform: translateY(-2px);
+  background: #FFF;
+}
+
+.retro-contact-card__icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--retro-coral);
+  color: #FFF;
+  border: var(--retro-border-sm);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.retro-contact-card__icon-wrap--teal { background: var(--retro-teal); }
+.retro-contact-card__icon-wrap--yellow { background: var(--retro-yellow); color: var(--retro-ink); }
+.retro-contact-card__icon-wrap--sage { background: var(--retro-green); }
+
+.retro-contact-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.retro-contact-card__label {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-contact-card__value {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.retro-contact-card__actions {
+  display: flex;
+  gap: 0.45rem;
+  padding-left: calc(38px + 0.75rem);
+}
+
+.retro-contact-btn {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--retro-shadow-sm);
+  text-decoration: none;
+  color: var(--retro-ink);
+}
+
+.retro-contact-btn--primary {
+  background: var(--retro-coral);
+  color: #FFF;
+}
+
+.retro-contact-card__arrow {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.retro-contact__form-panel {
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 12px;
+  box-shadow: var(--retro-shadow);
+  padding: 1rem;
+}
+
+.retro-contact__form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--retro-border-sm);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.retro-contact__stamp {
+  font-size: 0.65rem;
+  color: var(--retro-coral);
+  border: 1px dashed var(--retro-coral);
+  padding: 0.1rem 0.35rem;
+}
+
+.retro-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.retro-contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.retro-contact__field label {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--retro-ink-muted);
+}
+
+.retro-contact__submit {
+  justify-content: space-between;
+  margin-top: 0.35rem;
+}
+
+.retro-contact__sent-box {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.retro-contact__sent-icon {
+  font-size: 2.2rem;
+}
+
+/* ==========================================================================
+   12. RESUME APP (Curriculum Vitae Station)
+   ========================================================================== */
+.retro-resume {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.retro-resume__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: var(--retro-border);
+  padding-bottom: 0.75rem;
+}
+
+.retro-resume__title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+}
+
+.retro-resume__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-resume__badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--retro-cream);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.retro-resume__badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #39D353;
+}
+
+.retro-resume__card {
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 14px;
+  box-shadow: var(--retro-shadow);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.retro-resume__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--retro-border-sm);
+  padding-bottom: 0.75rem;
+}
+
+.retro-resume__filename {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.retro-resume__filesize {
+  font-size: 0.72rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-resume__doc-tag {
+  background: var(--retro-coral);
+  color: #FFF;
+  border: var(--retro-border-sm);
+  border-radius: 5px;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+}
+
+.retro-resume__summary-box {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.retro-resume__doc-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.4rem;
+}
+
+.retro-resume__doc-subtitle {
+  margin: 0.2rem 0 0.85rem;
+  font-weight: 600;
+  color: var(--retro-coral);
+  font-size: 0.85rem;
+}
+
+.retro-resume__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.retro-resume__highlight-chip {
+  background: var(--retro-cream);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.retro-resume__actions {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   13. FILE MANAGER APP (Full Functional Retro Explorer)
+   ========================================================================== */
+.retro-files {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0.65rem;
+}
+
+.retro-files__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.retro-files__nav-btns {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.retro-files__nav-btn {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.retro-files__nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.retro-files__breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+}
+
+.retro-files__path-prefix {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  color: var(--retro-coral);
+}
+
+.retro-files__crumb-slash {
+  color: var(--retro-ink-muted);
+}
+
+.retro-files__crumb {
+  background: none;
+  border: 0;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: var(--retro-ink);
+}
+
+.retro-files__crumb:hover {
+  background: var(--retro-cream-dark);
+}
+
+.retro-files__crumb--active {
+  font-weight: 700;
+  background: var(--retro-cream-dark);
+}
+
+.retro-files__body {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0.75rem;
+  flex: 1;
+  min-height: 280px;
+}
+
+.retro-files__sidebar {
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 10px;
+  padding: 0.65rem;
+  box-shadow: var(--retro-shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.retro-files__sidebar-header {
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+  color: var(--retro-ink-muted);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: var(--retro-border-sm);
+}
+
+.retro-files__sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.retro-files__sidebar-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: var(--retro-ink);
+}
+
+.retro-files__sidebar-btn:hover {
+  background: var(--retro-cream-dark);
+}
+
+.retro-files__sidebar-btn--active {
+  background: var(--retro-coral);
+  color: #FFF;
+  font-weight: 700;
+}
+
+.retro-files__drive-box {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--retro-cream-dark);
+  border: var(--retro-border-sm);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  margin-top: 0.5rem;
+}
+
+.retro-files__drive-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #39D353;
+  box-shadow: 0 0 4px #39D353;
+}
+
+.retro-files__content {
+  background: var(--retro-cream-light);
+  border: var(--retro-border);
+  border-radius: 10px;
+  padding: 0.85rem;
+  box-shadow: var(--retro-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.retro-files__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.retro-files__card {
+  background: var(--retro-cream);
+  border: var(--retro-border-sm);
+  border-radius: 8px;
+  padding: 0.65rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  box-shadow: var(--retro-shadow-sm);
+  text-align: center;
+  outline: none;
+  transition: transform 0.1s, background 0.1s;
+}
+
+.retro-files__card:hover {
+  background: #FFF;
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 var(--retro-ink);
+}
+
+.retro-files__card--selected {
+  border-color: var(--retro-coral);
+  background: #FFF4F0;
+  box-shadow: 3px 3px 0 var(--retro-coral);
+}
+
+.retro-files__icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--retro-coral);
+}
+
+.retro-files__icon--folder { color: var(--retro-yellow); }
+.retro-files__icon--pdf { color: var(--retro-coral); }
+.retro-files__icon--app { color: var(--retro-teal); }
+
+.retro-files__name {
+  font-size: 0.74rem;
+  font-weight: 600;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+.retro-files__size {
+  font-size: 0.65rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-files__open-action {
+  margin-top: 0.2rem;
+  background: var(--retro-cream-light);
+  border: 1px solid var(--retro-ink);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--retro-ink);
+}
+
+.retro-files__open-action:hover {
+  background: var(--retro-coral);
+  color: #FFF;
+}
+
+.retro-files__inspector {
+  margin-top: 0.75rem;
+  background: var(--retro-cream);
+  border: var(--retro-border-sm);
+  border-radius: 8px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.retro-files__inspector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.retro-files__inspector-type {
+  font-family: var(--font-pixel);
+  color: var(--retro-coral);
+}
+
+.retro-files__inspector-desc {
+  font-size: 0.75rem;
+  color: var(--retro-ink-muted);
+  margin: 0;
+}
+
+.retro-files__inspector-launch-btn {
+  align-self: flex-start;
+  background: var(--retro-teal);
+  color: #FFF;
+  border: var(--retro-border-sm);
+  border-radius: 5px;
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 0.2rem;
+}
+
+.retro-files__statusbar {
+  background: var(--retro-cream);
+  border: var(--retro-border);
+  border-radius: 6px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--retro-ink-muted);
+}
+
+/* ==========================================================================
+   14. TERMINAL APP (Retro CRT Green Console with Direct Typing)
+   ========================================================================== */
+.retro-terminal {
+  background: #12100E;
+  color: #4AF626;
+  border: var(--retro-border);
+  border-radius: 12px;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  min-height: 100%;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.95);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: text;
+}
+
+.retro-terminal__scanlines {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 14, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 3px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.retro-terminal__log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  z-index: 3;
+}
+
+.retro-terminal__line {
+  white-space: pre-wrap;
+  line-height: 1.45;
+  text-shadow: 0 0 4px rgba(74, 246, 38, 0.4);
+}
+
+.retro-terminal__line--system {
+  color: #64979D;
+  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+}
+
+.retro-terminal__line--info {
+  color: #E9A737;
+  font-size: 0.8rem;
+}
+
+.retro-terminal__line--command {
+  color: #FFF;
+  font-weight: 600;
+}
+
+.retro-terminal__line--error {
+  color: #FF5555;
+  text-shadow: 0 0 4px rgba(255, 85, 85, 0.5);
+}
+
+/* Prompt Line — Completely transparent, seamless input */
+.retro-terminal__prompt-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  z-index: 3;
+}
+
+.retro-terminal__prompt-user {
+  color: #4AF626;
+  font-weight: 700;
+}
+
+.retro-terminal__prompt-colon {
+  color: #FFF;
+}
+
+.retro-terminal__prompt-path {
+  color: #64979D;
+  font-weight: 700;
+}
+
+.retro-terminal__prompt-symbol {
+  color: #FFF;
+  font-weight: 700;
+}
+
+.retro-terminal__input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Transparent input without any white box or borders */
+.retro-terminal__direct-input {
+  width: 100%;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #4AF626 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.84rem !important;
+  caret-color: #4AF626;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.retro-terminal__pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(74, 246, 38, 0.25);
+  z-index: 3;
+}
+
+.retro-terminal__pills-label {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  color: var(--retro-ink-muted);
+  margin-right: 0.2rem;
+}
+
+.retro-terminal__pill {
+  background: #1B2917;
+  border: 1px solid #4AF626;
+  color: #4AF626;
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.retro-terminal__pill:hover {
+  background: #4AF626;
+  color: #12100E;
+}
+
+/* ==========================================================================
+   15. ANIMATIONS & RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@keyframes retroFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes retroSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .retro-computer-widget {
+    display: none;
+  }
+
+  .retro-desktop-icons {
+    grid-template-columns: repeat(2, 85px);
+    grid-auto-rows: 85px;
+  }
+
+  .retro-contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .retro-system-bar {
+    padding: 0 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .retro-system-bar__status-pill {
+    display: none;
+  }
+
+  .retro-dock {
+    padding: 0.25rem;
+  }
+
+  .retro-dock__label {
+    display: none;
+  }
+
+  .retro-desktop-icons {
+    grid-template-columns: repeat(2, 75px);
+    grid-auto-rows: 75px;
+    gap: 0.5rem;
+  }
+
+  .retro-files__body {
+    grid-template-columns: 1fr;
+  }
+
+  .app-profile__header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .retro-journey-card {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .retro-journey-card__stamp {
+    width: 100%;
+    border-right: none;
+    border-bottom: var(--retro-border-sm);
+    padding-bottom: 0.4rem;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* Mobile Lock Screen Adaptations */
+  .retro-lock-text-desktop {
+    display: none;
+  }
+
+  .retro-lock-text-mobile {
+    display: inline;
+  }
+
+  .retro-lock-key-badge {
+    display: none;
+  }
+
+  .retro-lockscreen-pc-center .retro-computer-widget {
+    transform: scale(0.92);
+  }
+
+  .retro-lockscreen-hint {
+    font-size: 1.15rem;
+    bottom: 1.2rem;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .retro-pc-poweroff-overlay,
+  .retro-pc-poweroff-overlay.retro-lockscreen--unlocking,
+  .retro-lockscreen--unlocking .retro-lockscreen-pc-center {
+    transition: none !important;
+    animation: none !important;
+  }
+  .retro-pc-poweroff-overlay.retro-lockscreen--unlocking::before {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   20. RETRO SYSTEM "ABOUT WORKSTATION" MODAL DIALOG
+   ========================================================================== */
+.retro-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(18, 14, 11, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: retroBackdropFade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes retroBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.retro-about-modal {
+  width: 100%;
+  max-width: 490px;
+  background: var(--retro-cream, #FFFDF8);
+  border: var(--retro-border-thick, 3px solid #1A1816);
+  border-radius: 12px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), 8px 8px 0 rgba(26, 24, 22, 0.95);
+  overflow: hidden;
+  animation: retroModalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes retroModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.retro-about-modal__titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1A1816;
+  color: #FFFDF8;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 2px solid #1A1816;
+  user-select: none;
+}
+
+.retro-about-modal__title {
+  font-family: var(--font-pixel, monospace);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.retro-about-modal__close-btn {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2E2824;
+  color: #FFFDF8;
+  border: 1px solid #4D443D;
+  border-radius: 4px;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.retro-about-modal__close-btn:hover {
+  background: #E84D35;
+  border-color: #E84D35;
+  color: #FFF;
+}
+
+.retro-about-modal__body {
+  padding: 1.5rem 1.6rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #FAF7F0;
+}
+
+.retro-about-modal__emblem-frame {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #18110E;
+  border: 3.5px solid #FFBE3B;
+  box-shadow: 0 0 22px rgba(255, 190, 59, 0.4), inset 0 2px 6px rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin-bottom: 0.85rem;
+}
+
+.retro-about-modal__emblem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8)) brightness(1.15) contrast(1.1);
+}
+
+.retro-about-modal__headline {
+  font-family: var(--font-pixel, monospace);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #1A1816;
+  margin: 0 0 0.2rem 0;
+  letter-spacing: 0.06em;
+}
+
+.retro-about-modal__version {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  color: #7A7268;
+  margin-bottom: 1.1rem;
+  font-weight: 600;
+}
+
+.retro-about-modal__specs {
+  width: 100%;
+  background: #FFFDF8;
+  border: 2px solid #D9D2C3;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  margin-bottom: 1rem;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.retro-about-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  border-bottom: 1px dashed #E5DECE;
+  padding-bottom: 0.3rem;
+  text-align: left;
+}
+
+.retro-about-spec-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.retro-spec-label {
+  font-weight: 700;
+  color: #635A4D;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.retro-spec-val {
+  color: #1A1816;
+  font-weight: 600;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 65%;
+}
+
+.retro-spec-val--green {
+  color: #065F2C;
+  font-weight: 700;
+  background: #E2F7E8;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid #A2E6B8;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+}
+
+.retro-about-modal__motto {
+  font-family: var(--font-mono, monospace);
+  font-style: italic;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #554D41;
+  margin: 0 0 1.15rem 0;
+  padding: 0 0.5rem;
+}
+
+.retro-about-modal__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+.retro-about-link-btn {
+  font-family: var(--font-pixel, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  padding: 0.38rem 0.75rem;
+  background: #FFFDF8;
+  border: 2px solid #1A1816;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 #1A1816;
+  text-decoration: none;
+  color: #1A1816;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.retro-about-link-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #1A1816;
+  background: #FFBE3B;
+  color: #1A1816;
+}
+
+.retro-about-link-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #1A1816;
+}
+
+.retro-about-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  border-top: 2px solid #E5DECE;
+  padding-top: 1rem;
+}
+
+.retro-about-modal__ok-btn {
+  background: #FFBE3B;
+  border: 2px solid #1A1816;
+  border-radius: 6px;
+  padding: 0.48rem 1.8rem;
+  font-family: var(--font-pixel, monospace);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #1A1816;
+  box-shadow: 3px 3px 0 #1A1816;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.retro-about-modal__ok-btn:hover {
+  background: #FFA700;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #1A1816;
+}
+
+.retro-about-modal__ok-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1A1816;
+}
+
+/* ==========================================================================
+   21. RETRO HARDWARE BOOT SEQUENCE (CRT Turn-on, POST, Login, Reveal)
+   ========================================================================== */
+.retro-boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #080706;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  cursor: pointer;
+}
+
+.retro-boot-flash {
+  position: absolute;
+  inset: 0;
+  background: #FFF;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.retro-boot-crt-beam {
+  position: absolute;
+  inset: 0;
+  background: #0A0807;
+  border-top: 3px solid #FFE4A0;
+  border-bottom: 3px solid #FFE4A0;
+  box-shadow: 0 0 60px rgba(255, 228, 160, 0.8), inset 0 0 40px rgba(255, 200, 100, 0.4);
+  pointer-events: none;
+  z-index: 40;
+}
+
+.retro-boot-terminal {
+  position: absolute;
+  inset: 0;
+  background: #0A0807;
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 30;
+}
+
+.retro-boot-terminal-body {
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  font-family: 'IBM Plex Mono', var(--font-mono), monospace;
+  font-size: 15px;
+  line-height: 1.85;
+  color: #D9A566;
+  text-shadow: 0 0 8px rgba(217, 165, 102, 0.65);
+}
+
+.retro-boot-line {
+  display: flex;
+  align-items: baseline;
+  word-break: break-word;
+}
+
+.retro-boot-prompt {
+  color: #4AF626;
+  margin-right: 0.6rem;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(74, 246, 38, 0.7);
+}
+
+.retro-boot-line--progress {
+  color: #FFB338;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.retro-boot-line--login {
+  color: #D9A566;
+}
+
+.retro-boot-highlight {
+  color: #4AF626;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(74, 246, 38, 0.7);
+}
+
+.retro-boot-line--welcome {
+  color: #64D2EC;
+  text-shadow: 0 0 8px rgba(100, 210, 236, 0.6);
+  font-weight: 600;
+}
+
+.retro-boot-cursor {
+  display: inline-block;
+  animation: retroCursorBlink 0.5s infinite steps(1, start);
+  color: #D9A566;
+  margin-left: 2px;
+}
+
+.retro-boot-terminal--glitch {
+  animation: retroBootGlitch 0.6s ease-out forwards;
+}
+
+@keyframes retroBootGlitch {
+  0% { transform: translate(0, 0); opacity: 1; filter: none; }
+  20% { transform: translate(-3px, 1px); opacity: 0.85; filter: hue-rotate(90deg); }
+  40% { transform: translate(3px, -2px); opacity: 0.9; filter: contrast(1.5); }
+  60% { transform: translate(-1px, 2px); opacity: 0.7; }
+  80% { transform: translate(2px, 0); opacity: 0.4; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+
+.retro-boot-skip-hint {
+  position: absolute;
+  bottom: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'VT323', var(--font-mono), monospace;
+  font-size: 1.25rem;
+  color: #9C8365;
+  letter-spacing: 2px;
+  z-index: 60;
+  cursor: pointer;
+  transition: color 0.15s, opacity 0.15s;
+}
+
+.retro-boot-skip-hint:hover {
+  color: #FFE4A0;
+}
+
+.retro-boot-skip-key {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(217, 165, 102, 0.4);
+  border-radius: 3px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.75rem;
+  color: #D9A566;
+}
+
+/* Staggered Desktop Icons Reveal */
+.retro-icon-btn--revealed {
+  animation: retroIconPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes retroIconPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .retro-boot-terminal {
+    padding: 1.5rem 1rem;
+  }
+
+  .retro-boot-terminal-body {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .retro-boot-skip-hint {
+    font-size: 1.05rem;
+    bottom: 1.2rem;
+  }
+}
