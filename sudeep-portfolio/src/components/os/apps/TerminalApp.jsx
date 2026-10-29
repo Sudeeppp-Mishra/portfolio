@@ -30,17 +30,25 @@ export default function TerminalApp({ onOpenApp }) {
   const endRef = useRef(null);
   const inputRef = useRef(null);
   const containerRef = useRef(null);
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const scrollParent = containerRef.current?.closest('.retro-window__body') || containerRef.current?.parentElement;
+    if (scrollParent) {
+      scrollParent.scrollTop = scrollParent.scrollHeight;
+    }
   }, [lines]);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   const handleContainerClick = () => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   };
 
   const executeCommand = useCallback(
@@ -314,7 +322,7 @@ ${EXPERIENCES.map((e) => `  * [${e.date}] ${e.role} — ${e.organization}`).join
             onClick={(e) => {
               e.stopPropagation();
               executeCommand(cmd);
-              inputRef.current?.focus();
+              inputRef.current?.focus({ preventScroll: true });
             }}
           >
             {cmd}
