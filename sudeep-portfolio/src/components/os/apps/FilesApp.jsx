@@ -28,7 +28,8 @@ const SIDEBAR_LOCATIONS = [
   { id: 'home', label: 'Home', path: '/home/sudeep' },
   { id: 'projects', label: 'Projects', path: '/home/sudeep/Projects' },
   { id: 'skills', label: 'Skills', path: '/home/sudeep/Skills' },
-  { id: 'journey', label: 'Journey', path: '/home/sudeep/Journey' },
+  { id: 'education', label: 'Education', path: '/home/sudeep/Education' },
+  { id: 'experience', label: 'Experience', path: '/home/sudeep/Experience' },
   { id: 'contact', label: 'Contact', path: '/home/sudeep/Contact' },
   { id: 'docs', label: 'Documents', path: '/home/sudeep/Documents' },
 ];
@@ -40,7 +41,8 @@ function getFilesForPath(path) {
         { id: 'f-about', name: 'About_Me.txt', type: 'text', size: '2.4 KB', action: 'profile', desc: 'Personal background & engineering focus' },
         { id: 'f-projects', name: 'Projects', type: 'folder', path: '/home/sudeep/Projects', size: '3 items', desc: 'Directory of software projects' },
         { id: 'f-skills', name: 'Skills', type: 'folder', path: '/home/sudeep/Skills', size: '4 categories', desc: 'Tech stack & programming tools' },
-        { id: 'f-journey', name: 'Journey', type: 'folder', path: '/home/sudeep/Journey', size: '2 items', desc: 'Academic & leadership records' },
+        { id: 'f-education', name: 'Education', type: 'folder', path: '/home/sudeep/Education', size: `${EDUCATION.length} records`, desc: 'Academic credentials & degrees' },
+        { id: 'f-experience', name: 'Experience', type: 'folder', path: '/home/sudeep/Experience', size: `${EXPERIENCES.length} roles`, desc: 'Student leadership & activities' },
         { id: 'f-contact', name: 'Contact', type: 'folder', path: '/home/sudeep/Contact', size: '4 channels', desc: 'Contact details & socials' },
         { id: 'f-docs', name: 'Documents', type: 'folder', path: '/home/sudeep/Documents', size: '1 item', desc: 'PDFs & documents' },
         { id: 'f-resume', name: 'Resume_2026.pdf', type: 'pdf', size: '142 KB', action: 'resume', desc: 'Official Curriculum Vitae PDF' },
@@ -68,6 +70,26 @@ function getFilesForPath(path) {
         desc: `Technologies: ${c.skills.map((s) => (typeof s === 'string' ? s : s.name)).join(', ')}`,
       }));
 
+    case '/home/sudeep/Education':
+      return EDUCATION.map((e) => ({
+        id: `edu-${e.id}`,
+        name: `${e.institution.replace(/\s+/g, '_')}.log`,
+        type: 'text',
+        size: '1.8 KB',
+        action: 'education',
+        desc: `${e.degree} (${e.date})`,
+      }));
+
+    case '/home/sudeep/Experience':
+      return EXPERIENCES.map((exp) => ({
+        id: `exp-${exp.id}`,
+        name: `${exp.role.replace(/\s+/g, '_')}_${exp.organization.replace(/\s+/g, '_')}.log`,
+        type: 'text',
+        size: '2.1 KB',
+        action: 'experience',
+        desc: `${exp.role} @ ${exp.organization} (${exp.date})`,
+      }));
+
     case '/home/sudeep/Journey':
       return [
         {
@@ -75,7 +97,7 @@ function getFilesForPath(path) {
           name: 'Education.log',
           type: 'text',
           size: '1.8 KB',
-          action: 'journey',
+          action: 'education',
           desc: EDUCATION.map((e) => `${e.degree} @ ${e.institution}`).join(' | '),
         },
         {
@@ -83,7 +105,7 @@ function getFilesForPath(path) {
           name: 'Experience.log',
           type: 'text',
           size: '2.1 KB',
-          action: 'journey',
+          action: 'experience',
           desc: EXPERIENCES.map((e) => `${e.role} @ ${e.organization}`).join(' | '),
         },
       ];

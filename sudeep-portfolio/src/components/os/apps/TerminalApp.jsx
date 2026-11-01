@@ -67,20 +67,21 @@ export default function TerminalApp({ onOpenApp }) {
           output.push({
             type: 'output',
             text: `Available Commands:
-  about     - View bio & about Sudeep Mishra
-  work      - View featured software engineering projects
-  skills    - View technical skills & programming languages
-  journey   - View education & experience timeline
-  contact   - View email, GitHub, and LinkedIn info
-  resume    - Open or download resume (PDF)
-  files     - Open the graphical File Manager
-  clear     - Clear the terminal screen
+  about       - View bio & about Sudeep Mishra
+  work        - View featured software engineering projects
+  skills      - View technical skills & programming languages
+  education   - View academic degrees & educational credentials
+  experience  - View leadership roles & organizational experience
+  contact     - View email, GitHub, and LinkedIn info
+  resume      - Open or download resume (PDF)
+  files       - Open the graphical File Manager
+  clear       - Clear the terminal screen
 
 Shell Utilities:
   ls        - List files in current directory
   pwd       - Print working directory
   whoami    - Print current user
-  open <app>- Open specific window (e.g. "open work")`,
+  open <app>- Open specific window (e.g. "open education")`,
           });
           break;
 
@@ -107,7 +108,7 @@ ${ABOUT_TEXT}
             text: `Featured Projects:
 ${PROJECTS.map((p, i) => `  ${i + 1}. ${p.title} - ${p.description.slice(0, 75)}...`).join('\n')}
 
-[Window opened: Projects & Work]`,
+[Window opened: Projects]`,
           });
           break;
 
@@ -116,24 +117,44 @@ ${PROJECTS.map((p, i) => `  ${i + 1}. ${p.title} - ${p.description.slice(0, 75)}
           if (onOpenApp) onOpenApp('toolkit');
           output.push({
             type: 'output',
-            text: `Technical Toolkit:
+            text: `Technical Skills:
 ${SKILL_CATEGORIES.map((c) => `  * ${c.label}: ${c.skills.map((s) => (typeof s === 'string' ? s : s.name)).join(', ')}`).join('\n')}
 
-[Window opened: Skills & Toolkit]`,
+[Window opened: Skills]`,
+          });
+          break;
+
+        case 'education':
+          if (onOpenApp) onOpenApp('education');
+          output.push({
+            type: 'output',
+            text: `Academic Education:
+${EDUCATION.map((e) => `  * [${e.date}] ${e.degree} — ${e.institution}`).join('\n')}
+
+[Window opened: Education]`,
+          });
+          break;
+
+        case 'experience':
+        case 'leadership':
+          if (onOpenApp) onOpenApp('experience');
+          output.push({
+            type: 'output',
+            text: `Leadership & Experience:
+${EXPERIENCES.map((e) => `  * [${e.date}] ${e.role} — ${e.organization}`).join('\n')}
+
+[Window opened: Experience]`,
           });
           break;
 
         case 'journey':
-        case 'education':
-        case 'experience':
-          if (onOpenApp) onOpenApp('journey');
+          if (onOpenApp) onOpenApp('education');
           output.push({
             type: 'output',
-            text: `Education & Experience:
+            text: `Education:
 ${EDUCATION.map((e) => `  * [${e.date}] ${e.degree} — ${e.institution}`).join('\n')}
-${EXPERIENCES.map((e) => `  * [${e.date}] ${e.role} — ${e.organization}`).join('\n')}
 
-[Window opened: Journey & Experience]`,
+[Window opened: Education]`,
           });
           break;
 
@@ -187,7 +208,7 @@ ${EXPERIENCES.map((e) => `  * [${e.date}] ${e.role} — ${e.organization}`).join
         case 'ls':
           output.push({
             type: 'output',
-            text: `About/   Projects/   Skills/   Journey/   Contact/   Resume.pdf`,
+            text: `About/   Projects/   Skills/   Education/   Experience/   Contact/   Resume.pdf`,
           });
           break;
 
@@ -201,9 +222,15 @@ ${EXPERIENCES.map((e) => `  * [${e.date}] ${e.role} — ${e.organization}`).join
           } else if (arg === 'skills' || arg === 'toolkit') {
             if (onOpenApp) onOpenApp('toolkit');
             output.push({ type: 'output', text: `Opened Skills window.` });
+          } else if (arg === 'education') {
+            if (onOpenApp) onOpenApp('education');
+            output.push({ type: 'output', text: `Opened Education window.` });
+          } else if (arg === 'experience') {
+            if (onOpenApp) onOpenApp('experience');
+            output.push({ type: 'output', text: `Opened Experience window.` });
           } else if (arg === 'journey') {
-            if (onOpenApp) onOpenApp('journey');
-            output.push({ type: 'output', text: `Opened Journey window.` });
+            if (onOpenApp) onOpenApp('education');
+            output.push({ type: 'output', text: `Opened Education window.` });
           } else if (arg === 'contact') {
             if (onOpenApp) onOpenApp('contact');
             output.push({ type: 'output', text: `Opened Contact window.` });
@@ -263,7 +290,7 @@ ${EXPERIENCES.map((e) => `  * [${e.date}] ${e.role} — ${e.organization}`).join
     }
   };
 
-  const quickPills = ['help', 'about', 'work', 'skills', 'journey', 'contact', 'resume', 'clear'];
+  const quickPills = ['help', 'about', 'work', 'skills', 'education', 'experience', 'contact', 'resume', 'clear'];
 
   return (
     <div

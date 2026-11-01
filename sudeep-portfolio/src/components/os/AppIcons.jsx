@@ -52,7 +52,7 @@ export function ToolkitIcon(props) {
   );
 }
 
-export function JourneyIcon(props) {
+export function EducationIcon(props) {
   return (
     <svg {...ICON_DEFAULTS} {...props} aria-hidden="true">
       <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
@@ -60,6 +60,18 @@ export function JourneyIcon(props) {
     </svg>
   );
 }
+
+export function ExperienceIcon(props) {
+  return (
+    <svg {...ICON_DEFAULTS} {...props} aria-hidden="true">
+      <rect x="2" y="7" width="20" height="14" rx="2" />
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+      <path d="M12 11v2" />
+    </svg>
+  );
+}
+
+export const JourneyIcon = EducationIcon;
 
 export function ContactIcon(props) {
   return (
@@ -201,6 +213,8 @@ export const APP_ICONS = {
   profile: ProfileIcon,
   work: WorkIcon,
   toolkit: ToolkitIcon,
+  education: EducationIcon,
+  experience: ExperienceIcon,
   journey: JourneyIcon,
   contact: ContactIcon,
   terminal: TerminalIcon,
@@ -210,13 +224,15 @@ export const APP_ICONS = {
 
 /** Maps appId to human-readable titles */
 export const APP_TITLES = {
-  files: 'File Manager',
+  files: 'Files',
   profile: 'About Me',
-  work: 'Projects & Work',
-  toolkit: 'Skills & Toolkit',
-  journey: 'Journey & Experience',
-  contact: 'Contact Me',
+  work: 'Projects',
+  toolkit: 'Skills',
+  education: 'Education',
+  experience: 'Experience',
+  journey: 'Education',
+  contact: 'Contact',
   terminal: 'Terminal',
-  resume: 'Resume.pdf',
+  resume: 'Resume',
   settings: 'Settings',
 };

@@ -174,20 +174,6 @@ export const EXPERIENCES = [
 
 export const ACHIEVEMENTS = [
   {
-    id: 'cybersecurity-workshop',
-    title: 'Cyber Security & Ethical Hacking Workshop',
-    issuer: 'KMC Students Committee',
-    date: 'Mar 2022',
-    image: '/images/cyber.jpeg',
-  },
-  {
-    id: 'intro-to-python',
-    title: 'Introduction to Python',
-    issuer: 'KMC Students Committee',
-    date: 'Sep 2022',
-    image: '/images/pythonPlusTwo.jpeg',
-  },
-  {
     id: 'kaggle-python',
     title: 'Python',
     issuer: 'Kaggle',
@@ -197,6 +183,13 @@ export const ACHIEVEMENTS = [
       'https://www.kaggle.com/learn/certification/mishra0sudeep/python#',
   },
   {
+    id: 'cosmos-hackathon-2026',
+    title: 'Event Contribution – Cosmos Hackathon 2026',
+    issuer: 'ICT Club (Secretary Role)',
+    date: 'Jun 2026',
+    image: '/images/SecretaryHackathon.png',
+  },
+  {
     id: 'ekalya-2026-organizer',
     title: 'Organizing Committee – EKALYA 2026',
     issuer: 'Cosmos ICT Club',
@@ -204,11 +197,18 @@ export const ACHIEVEMENTS = [
     image: '/images/Ekalya.png',
   },
   {
-    id: 'cosmos-hackathon-2026',
-    title: 'Event Contribution – Cosmos Hackathon 2026',
-    issuer: 'ICT Club (Secretary Role)',
-    date: 'Jun 2026',
-    image: '/images/SecretaryHackathon.png',
+    id: 'intro-to-python',
+    title: 'Introduction to Python',
+    issuer: 'KMC Students Committee',
+    date: 'Sep 2022',
+    image: '/images/pythonPlusTwo.jpeg',
+  },
+  {
+    id: 'cybersecurity-workshop',
+    title: 'Cyber Security & Ethical Hacking Workshop',
+    issuer: 'KMC Students Committee',
+    date: 'Mar 2022',
+    image: '/images/cyber.jpeg',
   },
 ];
 
@@ -216,7 +216,7 @@ export const ACHIEVEMENTS = [
 export const FILE_SYSTEM = {
   '/home/sudeep': {
     type: 'directory',
-    children: ['About', 'Work', 'Toolkit', 'Journey', 'Contact', 'Resume.pdf'],
+    children: ['About', 'Work', 'Skills', 'Education', 'Experience', 'Contact', 'Resume.pdf'],
   },
   '/home/sudeep/About': {
     type: 'directory',
@@ -237,27 +237,27 @@ export const FILE_SYSTEM = {
       { type: 'file', appType: 'project-detail', projectId: p.id },
     ])
   ),
-  '/home/sudeep/Toolkit': {
+  '/home/sudeep/Skills': {
     type: 'directory',
     children: SKILL_CATEGORIES.map((c) => c.label),
   },
   ...Object.fromEntries(
     SKILL_CATEGORIES.map((c) => [
-      `/home/sudeep/Toolkit/${c.label}`,
+      `/home/sudeep/Skills/${c.label}`,
       { type: 'file', appType: 'skill-category', categoryId: c.id },
     ])
   ),
-  '/home/sudeep/Journey': {
-    type: 'directory',
-    children: ['Education', 'Experience'],
-  },
-  '/home/sudeep/Journey/Education': {
+  '/home/sudeep/Education': {
     type: 'directory',
     children: EDUCATION.map((e) => e.institution),
   },
-  '/home/sudeep/Journey/Experience': {
+  '/home/sudeep/Experience': {
     type: 'directory',
     children: EXPERIENCES.map((e) => `${e.role} — ${e.organization}`),
+  },
+  '/home/sudeep/Journey': {
+    type: 'directory',
+    children: ['Education', 'Experience'],
   },
   '/home/sudeep/Contact': {
     type: 'directory',

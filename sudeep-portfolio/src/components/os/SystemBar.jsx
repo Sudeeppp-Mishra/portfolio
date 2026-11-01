@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { OS_NAME, OS_VERSION } from '../../data/portfolioData.js';
+import RetroClockSidebar from './RetroClockSidebar.jsx';
 
 /**
  * SystemBar — Retro top status bar with vintage 80s OS aesthetic.
@@ -17,9 +18,11 @@ export default function SystemBar({
   onOpenAboutWorkstation,
   openWindowsCount = 0,
   onRestart,
+  onResetIcons,
 }) {
   const [time, setTime] = useState(new Date());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [clockOpen, setClockOpen] = useState(false);
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -81,25 +84,16 @@ export default function SystemBar({
             aria-expanded={menuOpen}
             aria-haspopup="true"
           >
-            {/* High contrast dark medallion disc matching CRT monitor */}
-            <div className="retro-system-bar__logo-disc">
-              <img
-                src="/images/logo.png"
-                alt="Sudeep Logo"
-                className="retro-system-bar__logo-img"
-              />
-            </div>
+            <img src="/favicon.svg" alt="SM" width="32" height="32" className="retro-system-bar__pixel-logo" />
             <span className="retro-system-bar__os-name">{OS_NAME || 'Sudeep'}</span>
-            <span className="retro-system-bar__caret">▾</span>
+            <span className="retro-system-bar__caret" aria-hidden="true">▾</span>
           </button>
 
           {menuOpen && (
             <div className="retro-system-menu-dropdown" role="menu">
               {/* Header */}
               <div className="retro-menu-header">
-                <div className="retro-system-bar__logo-disc retro-system-bar__logo-disc--lg">
-                  <img src="/images/logo.png" alt="" className="retro-menu-header-img" />
-                </div>
+                <img src="/favicon.svg" alt="SM" width="32" height="32" className="retro-menu-header-pixel" />
                 <div>
                   <div className="retro-menu-title">Sudeep Mishra</div>
                   <div className="retro-menu-sub">Personal Workstation v{OS_VERSION}</div>
@@ -169,7 +163,7 @@ export default function SystemBar({
 
               <div className="retro-menu-divider" />
 
-              {/* Group 3: Windows */}
+              {/* Group 3: Windows & Desktop */}
               <button
                 type="button"
                 className={`retro-menu-item ${openWindowsCount === 0 ? 'retro-menu-item--disabled' : ''}`}
@@ -188,6 +182,27 @@ export default function SystemBar({
                 <span className="retro-menu-label">Close All Windows</span>
                 <span className="retro-menu-shortcut">⌥W</span>
               </button>
+
+              {onResetIcons && (
+                <button
+                  type="button"
+                  className="retro-menu-item"
+                  role="menuitem"
+                  onClick={() => handleMenuItemClick(onResetIcons)}
+                  title="Restore desktop icons to default clean 2-column layout"
+                >
+                  <span className="retro-menu-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="3" width="4" height="4" rx="1" />
+                      <rect x="9" y="3" width="4" height="4" rx="1" />
+                      <rect x="3" y="9" width="4" height="4" rx="1" />
+                      <rect x="9" y="9" width="4" height="4" rx="1" />
+                    </svg>
+                  </span>
+                  <span className="retro-menu-label">Reset Desktop Icons</span>
+                  <span className="retro-menu-shortcut">⌥D</span>
+                </button>
+              )}
 
               <div className="retro-menu-divider" />
 
@@ -247,17 +262,31 @@ export default function SystemBar({
         </div>
 
         {pcPower && activeAppTitle && (
-          <span className="retro-system-bar__active-app">
-            <span className="retro-system-bar__arrow">&gt;</span> {activeAppTitle}
-          </span>
+          <>
+            <div className="retro-system-bar__divider" aria-hidden="true" />
+            <span className="retro-system-bar__active-app">
+              <span className="retro-system-bar__arrow">&gt;</span> {activeAppTitle}
+            </span>
+          </>
         )}
       </div>
 
-      {/* Right side: Status Only (Date & Clock) */}
+      {/* Right side: Clickable Date & Clock → opens sidebar */}
       <div className="retro-system-bar__right">
-        <span className="retro-system-bar__date">{formatDate(time)}</span>
-        <span className="retro-system-bar__time">{formatTime(time)}</span>
+        <button
+          type="button"
+          className={`retro-system-bar__clock-btn ${clockOpen ? 'retro-system-bar__clock-btn--open' : ''}`}
+          onClick={() => setClockOpen((v) => !v)}
+          title="Open Clock & Calendar"
+          aria-expanded={clockOpen}
+        >
+          <span className="retro-system-bar__date">{formatDate(time)}</span>
+          <span className="retro-system-bar__time">{formatTime(time)}</span>
+        </button>
       </div>
+
+      {/* Clock & Calendar Sidebar */}
+      <RetroClockSidebar isOpen={clockOpen} onClose={() => setClockOpen(false)} />
     </header>
   );
 }

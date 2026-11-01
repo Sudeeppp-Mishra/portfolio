@@ -8,6 +8,7 @@ import {
   EDUCATION,
   SITE_CONFIG,
 } from '../data/portfolioData.js';
+import RetroClickEffect from '../components/os/RetroClickEffect.jsx';
 import '../styles/terminal.css';
 
 const BOOT_SEQUENCE = [
@@ -58,7 +59,7 @@ function Terminal() {
 
     const savedMode = localStorage.getItem('portfolio-mode');
     if (savedMode === 'visual') {
-      navigate('/visual');
+      navigate('/');
     }
   }, [navigate, searchParams]);
 
@@ -308,8 +309,10 @@ function Terminal() {
         return;
 
       case 'visual':
+      case 'gui':
+      case 'desktop':
         localStorage.setItem('portfolio-mode', 'visual');
-        navigate('/visual');
+        navigate('/');
         return;
 
       default:
@@ -351,7 +354,7 @@ function Terminal() {
 
   const handleVisualTransition = () => {
     localStorage.setItem('portfolio-mode', 'visual');
-    navigate('/visual');
+    navigate('/');
   };
 
   return (
@@ -442,6 +445,9 @@ function Terminal() {
           to enter the visual site &rarr;
         </span>
       </footer>
+
+      {/* Retro Phosphor Click Feedback Sparkle */}
+      <RetroClickEffect />
     </div>
   );
 }

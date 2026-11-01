@@ -5,108 +5,122 @@ import RetroLockClock from '../components/os/RetroLockClock.jsx';
 import SystemBar from '../components/os/SystemBar.jsx';
 import Dock from '../components/os/Dock.jsx';
 import Window from '../components/os/Window.jsx';
-import { APP_ICONS, APP_TITLES } from '../components/os/AppIcons.jsx';
+import PixelIcon from '../components/os/PixelIcon.jsx';
+import { APP_TITLES } from '../components/os/AppIcons.jsx';
 
 // Import apps
 import FilesApp from '../components/os/apps/FilesApp.jsx';
 import ProfileApp from '../components/os/apps/ProfileApp.jsx';
 import WorkApp from '../components/os/apps/WorkApp.jsx';
 import ToolkitApp from '../components/os/apps/ToolkitApp.jsx';
-import JourneyApp from '../components/os/apps/JourneyApp.jsx';
+import EducationApp from '../components/os/apps/EducationApp.jsx';
+import ExperienceApp from '../components/os/apps/ExperienceApp.jsx';
 import ContactApp from '../components/os/apps/ContactApp.jsx';
 import ResumeApp from '../components/os/apps/ResumeApp.jsx';
 import TerminalApp from '../components/os/apps/TerminalApp.jsx';
 import AboutWorkstationModal from '../components/os/AboutWorkstationModal.jsx';
-import BootSequence, { getHasBootedSession, clearBootSession } from '../components/os/BootSequence.jsx';
+import BootSequence, { clearBootSession } from '../components/os/BootSequence.jsx';
+import RetroClickEffect from '../components/os/RetroClickEffect.jsx';
+import RetroStickyNote from '../components/os/RetroStickyNote.jsx';
 
 import '../styles/desktop.css';
 
-let zIndexCounter = 100;
+let zIndexCounter = 1100;
 
-// Default window geometry based on app type
-function getDefaultWindowGeometry(appId) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
+// Default window geometry based on app type — Centered safely with generous margins from taskbar & menu bar
+function getDefaultWindowGeometry(appId, existingCount = 0) {
+  const w = typeof window !== 'undefined' ? window.innerWidth : 1200;
+  const h = typeof window !== 'undefined' ? window.innerHeight : 800;
+
+  // Available surface height inside retro-desktop-surface (between 38px system bar, ~58px dock, and safety margin)
+  const topBarH = 38;
+  const dockH = 60;
+  const bottomMargin = 22; // strict safety breathing room above the running taskbar
+  const surfaceH = Math.max(260, h - topBarH - dockH - bottomMargin);
+
+  let width = 660;
+  let height = 480;
 
   switch (appId) {
     case 'profile':
-      return {
-        x: Math.max(20, Math.min(100, w * 0.08)),
-        y: Math.max(50, Math.min(80, h * 0.1)),
-        w: Math.min(620, Math.max(340, w * 0.5)),
-        h: Math.min(520, Math.max(380, h * 0.72)),
-      };
+      width = Math.min(640, Math.max(340, Math.round(w * 0.50)));
+      height = Math.min(500, Math.max(340, Math.round(surfaceH * 0.88)));
+      break;
     case 'files':
-      return {
-        x: Math.max(40, w * 0.12),
-        y: Math.max(60, h * 0.12),
-        w: Math.min(680, Math.max(360, w * 0.55)),
-        h: Math.min(500, Math.max(360, h * 0.68)),
-      };
+      width = Math.min(700, Math.max(360, Math.round(w * 0.58)));
+      height = Math.min(490, Math.max(340, Math.round(surfaceH * 0.85)));
+      break;
     case 'work':
-      return {
-        x: Math.max(60, w * 0.15),
-        y: Math.max(60, h * 0.1),
-        w: Math.min(740, Math.max(360, w * 0.62)),
-        h: Math.min(560, Math.max(400, h * 0.78)),
-      };
+      width = Math.min(760, Math.max(360, Math.round(w * 0.62)));
+      height = Math.min(520, Math.max(360, Math.round(surfaceH * 0.90)));
+      break;
     case 'toolkit':
-      return {
-        x: Math.max(50, w * 0.14),
-        y: Math.max(70, h * 0.12),
-        w: Math.min(680, Math.max(340, w * 0.56)),
-        h: Math.min(520, Math.max(380, h * 0.72)),
-      };
+      width = Math.min(700, Math.max(340, Math.round(w * 0.58)));
+      height = Math.min(490, Math.max(340, Math.round(surfaceH * 0.86)));
+      break;
+    case 'education':
+      width = Math.min(700, Math.max(350, Math.round(w * 0.58)));
+      height = Math.min(490, Math.max(340, Math.round(surfaceH * 0.86)));
+      break;
+    case 'experience':
+      width = Math.min(720, Math.max(350, Math.round(w * 0.60)));
+      height = Math.min(510, Math.max(360, Math.round(surfaceH * 0.88)));
+      break;
     case 'journey':
-      return {
-        x: Math.max(40, w * 0.1),
-        y: Math.max(50, h * 0.08),
-        w: Math.min(680, Math.max(350, w * 0.56)),
-        h: Math.min(540, Math.max(400, h * 0.75)),
-      };
+      width = Math.min(700, Math.max(350, Math.round(w * 0.58)));
+      height = Math.min(490, Math.max(340, Math.round(surfaceH * 0.86)));
+      break;
     case 'contact':
-      return {
-        x: Math.max(80, w * 0.2),
-        y: Math.max(70, h * 0.14),
-        w: Math.min(580, Math.max(340, w * 0.48)),
-        h: Math.min(520, Math.max(380, h * 0.72)),
-      };
+      width = Math.min(620, Math.max(340, Math.round(w * 0.50)));
+      height = Math.min(480, Math.max(340, Math.round(surfaceH * 0.84)));
+      break;
     case 'resume':
-      return {
-        x: Math.max(70, w * 0.18),
-        y: Math.max(50, h * 0.08),
-        w: Math.min(720, Math.max(360, w * 0.6)),
-        h: Math.min(580, Math.max(420, h * 0.8)),
-      };
+      width = Math.min(720, Math.max(360, Math.round(w * 0.60)));
+      height = Math.min(520, Math.max(360, Math.round(surfaceH * 0.90)));
+      break;
     case 'terminal':
-      return {
-        x: Math.max(40, w * 0.12),
-        y: Math.max(70, h * 0.12),
-        w: Math.min(660, Math.max(350, w * 0.55)),
-        h: Math.min(480, Math.max(340, h * 0.65)),
-      };
+      width = Math.min(680, Math.max(350, Math.round(w * 0.56)));
+      height = Math.min(460, Math.max(320, Math.round(surfaceH * 0.82)));
+      break;
     default:
-      return {
-        x: 100,
-        y: 80,
-        w: 520,
-        h: 440,
-      };
+      width = Math.min(620, Math.max(340, Math.round(w * 0.50)));
+      height = Math.min(460, Math.max(300, Math.round(surfaceH * 0.82)));
+      break;
   }
+
+  // Ensure window fits strictly within the available desktop surface
+  const finalW = Math.min(width, Math.max(280, w - 32));
+  const finalH = Math.min(height, surfaceH);
+
+  // Center horizontally & vertically inside the desktop area
+  const centerX = Math.max(16, Math.round((w - finalW) / 2));
+  const centerY = Math.max(10, Math.round((surfaceH - finalH) / 2));
+
+  // Subtle stagger if multiple windows are open so title bars are visible
+  const stagger = (existingCount % 4) * 16;
+  const x = Math.max(12, Math.min(w - finalW - 16, centerX + stagger));
+  const y = Math.max(8, Math.min(surfaceH - finalH, centerY + stagger));
+
+  return { x, y, w: finalW, h: finalH };
 }
 
 // Start with a clean desktop (no windows auto-opened on refresh)
 const INITIAL_WINDOWS = [];
 
-const DESKTOP_SHORTCUTS = [
-  { id: 'profile', label: 'About Me', tag: 'USER.TXT' },
-  { id: 'work', label: 'Projects', tag: 'BIN/WORK' },
-  { id: 'toolkit', label: 'Toolkit', tag: 'SKILLS.DAT' },
-  { id: 'journey', label: 'Journey', tag: 'TIMELINE' },
-  { id: 'files', label: 'File Manager', tag: 'STORAGE' },
-  { id: 'terminal', label: 'Terminal', tag: 'TTY1' },
-  { id: 'contact', label: 'Contact', tag: 'MAIL.BOX' },
-  { id: 'resume', label: 'Resume', tag: 'CV.PDF' },
+// 10 Balanced Desktop Icons in 2 Distinct Logical Groups
+const PORTFOLIO_SHORTCUTS = [
+  { id: 'profile', label: 'About Me', tag: 'about.txt' },
+  { id: 'work', label: 'Projects', tag: 'projects/' },
+  { id: 'toolkit', label: 'Skills', tag: 'skills.conf' },
+  { id: 'experience', label: 'Experience', tag: 'exp.log' },
+  { id: 'education', label: 'Education', tag: 'edu.log' },
+  { id: 'resume', label: 'Resume', tag: 'resume.pdf' },
+];
+
+const UTILITY_SHORTCUTS = [
+  { id: 'terminal', label: 'Terminal', tag: 'bash' },
+  { id: 'files', label: 'Files', tag: '~/files' },
+  { id: 'contact', label: 'Contact', tag: 'mail.box' },
 ];
 
 export default function Desktop() {
@@ -117,6 +131,8 @@ export default function Desktop() {
   const [isBooting, setIsBooting] = useState(false);
   const [bootKey, setBootKey] = useState(0);
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
+  const [selectedIconId, setSelectedIconId] = useState(null);
+  const [lastAppAction, setLastAppAction] = useState(null);
 
   // Sync fullscreen state if user exits via Esc key
   useEffect(() => {
@@ -212,11 +228,6 @@ export default function Desktop() {
     return new Set(windows.filter((w) => !w.minimized).map((w) => w.appId));
   }, [windows]);
 
-  // Minimized windows
-  const minimizedWins = useMemo(() => {
-    return windows.filter((w) => w.minimized);
-  }, [windows]);
-
   // Focus a window (brings to top z-index, instantly making it active)
   const handleFocusWindow = useCallback((id) => {
     const nextZ = ++zIndexCounter;
@@ -231,6 +242,15 @@ export default function Desktop() {
       // If PC is off, turn it on first
       if (!pcPower) setPcPower(true);
 
+      const allShortcuts = [...PORTFOLIO_SHORTCUTS, ...UTILITY_SHORTCUTS];
+      const match = allShortcuts.find((s) => s.id === appId);
+      setLastAppAction({
+        id: appId,
+        label: match ? match.label : appId,
+        tag: match ? match.tag : `${appId}.sys`,
+        timestamp: Date.now(),
+      });
+
       setWindows((prev) => {
         const nextZ = ++zIndexCounter;
         const existing = prev.find((w) => w.appId === appId);
@@ -241,7 +261,7 @@ export default function Desktop() {
               : w
           );
         }
-        const geom = getDefaultWindowGeometry(appId);
+        const geom = getDefaultWindowGeometry(appId, prev.length);
         const newWin = {
           id: `${appId}-${Date.now()}`,
           appId,
@@ -259,6 +279,11 @@ export default function Desktop() {
     },
     [pcPower]
   );
+
+  // Reset desktop icons selection
+  const handleResetIconPositions = useCallback(() => {
+    setSelectedIconId(null);
+  }, []);
 
   // Close window
   const handleCloseWindow = useCallback((id) => {
@@ -309,8 +334,12 @@ export default function Desktop() {
         return <WorkApp onOpenApp={handleOpenApp} />;
       case 'toolkit':
         return <ToolkitApp />;
+      case 'education':
+        return <EducationApp />;
+      case 'experience':
+        return <ExperienceApp />;
       case 'journey':
-        return <JourneyApp />;
+        return <EducationApp />;
       case 'files':
         return <FilesApp onOpenApp={handleOpenApp} />;
       case 'contact':
@@ -331,7 +360,7 @@ export default function Desktop() {
   return (
     <div className="retro-os-root">
       {/* 1. Retro Striped Wallpaper matching user reference picture */}
-      <RetroWallpaper crtScanlines={crtScanlines} />
+      <RetroWallpaper />
 
       {/* 2. Retro System Bar at top (hidden on lockscreen / boot) */}
       <div className={`retro-topbar-wrapper ${!pcPower ? 'retro-topbar--hidden' : ''}`}>
@@ -354,36 +383,97 @@ export default function Desktop() {
           onOpenAboutWorkstation={() => setIsAboutModalOpen(true)}
           openWindowsCount={windows.length}
           onRestart={handleRestart}
+          onResetIcons={handleResetIconPositions}
         />
       </div>
 
       {/* 3. Main Desktop Area: Always mounted for 60fps buttery smooth reveal */}
-      <main className="retro-desktop-surface" role="main">
-        {/* Retro Desktop Icons Grid */}
+      <main
+        className="retro-desktop-surface"
+        role="main"
+        onClick={() => setSelectedIconId(null)}
+      >
+        {/* Retro Desktop Icons: 3-column layout inside the widened Coral mural */}
         <div className="retro-desktop-icons" role="region" aria-label="Desktop icons">
-          {DESKTOP_SHORTCUTS.map((item, index) => {
-            const IconComp = APP_ICONS[item.id];
-            const isOpen = openAppIds.has(item.id);
+          {/* Section 1: Portfolio Apps (6 items: 2 rows of 3) */}
+          <div className="retro-icons-group retro-icons-group--portfolio" aria-label="Portfolio applications">
+            <div className="retro-icons-header" aria-hidden="true">
+              <span className="retro-icons-header-line" />
+              <span className="retro-icons-header-badge">PORTFOLIO</span>
+              <span className="retro-icons-header-line" />
+            </div>
+            <div className="retro-icons-grid">
+              {PORTFOLIO_SHORTCUTS.map((item, index) => {
+                const isOpen = openAppIds.has(item.id);
+                const isSelected = selectedIconId === item.id;
 
-            return (
-              <button
-                key={item.id}
-                type="button"
-                className={`retro-icon-btn ${isOpen ? 'retro-icon-btn--open' : ''} ${pcPower ? 'retro-icon-btn--revealed' : ''}`}
-                style={{ animationDelay: `${index * 70}ms` }}
-                onClick={() => handleOpenApp(item.id)}
-                aria-label={`Open ${item.label}`}
-              >
-                <div className="retro-icon-frame">
-                  {IconComp && <IconComp width={26} height={26} />}
-                </div>
-                <div className="retro-icon-text">
-                  <span className="retro-icon-title">{item.label}</span>
-                  <span className="retro-icon-tag">{item.tag}</span>
-                </div>
-              </button>
-            );
-          })}
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`retro-desktop-icon ${isOpen ? 'retro-desktop-icon--open' : ''} ${isSelected ? 'retro-desktop-icon--selected' : ''} ${pcPower ? 'retro-desktop-icon--revealed' : ''}`}
+                    style={{ '--icon-idx': index }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedIconId(item.id);
+                      handleOpenApp(item.id);
+                    }}
+                    onFocus={() => setSelectedIconId(item.id)}
+                    aria-label={`Open ${item.label} (${item.tag})`}
+                    title={`${item.label} (${item.tag}) — Click to open`}
+                  >
+                    <div className={`retro-pixel-icon-wrap ${isOpen ? 'retro-pixel-icon-wrap--open' : ''} ${isSelected ? 'retro-pixel-icon-wrap--selected' : ''}`}>
+                      <PixelIcon name={item.id} size={52} />
+                    </div>
+                    <div className={`retro-icon-label-pill ${isSelected ? 'retro-icon-label-pill--selected' : ''}`}>
+                      <span className="retro-icon-label-name">{item.label}</span>
+                      <span className="retro-icon-label-tag">{item.tag}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Section 2: System Utilities (3 items: 1 row of 3) */}
+          <div className="retro-icons-group retro-icons-group--tools" aria-label="System utilities">
+            <div className="retro-icons-header" aria-hidden="true">
+              <span className="retro-icons-header-line" />
+              <span className="retro-icons-header-badge">SYSTEM TOOLS</span>
+              <span className="retro-icons-header-line" />
+            </div>
+            <div className="retro-icons-grid">
+              {UTILITY_SHORTCUTS.map((item, index) => {
+                const isOpen = openAppIds.has(item.id);
+                const isSelected = selectedIconId === item.id;
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`retro-desktop-icon ${isOpen ? 'retro-desktop-icon--open' : ''} ${isSelected ? 'retro-desktop-icon--selected' : ''} ${pcPower ? 'retro-desktop-icon--revealed' : ''}`}
+                    style={{ '--icon-idx': index + 6 }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedIconId(item.id);
+                      handleOpenApp(item.id);
+                    }}
+                    onFocus={() => setSelectedIconId(item.id)}
+                    aria-label={`Open ${item.label} (${item.tag})`}
+                    title={`${item.label} (${item.tag}) — Click to open`}
+                  >
+                    <div className={`retro-pixel-icon-wrap ${isOpen ? 'retro-pixel-icon-wrap--open' : ''} ${isSelected ? 'retro-pixel-icon-wrap--selected' : ''}`}>
+                      <PixelIcon name={item.id} size={52} />
+                    </div>
+                    <div className={`retro-icon-label-pill ${isSelected ? 'retro-icon-label-pill--selected' : ''}`}>
+                      <span className="retro-icon-label-name">{item.label}</span>
+                      <span className="retro-icon-label-tag">{item.tag}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Vintage Illustrated Personal Computer Station */}
@@ -391,7 +481,11 @@ export default function Desktop() {
           onOpenTerminal={() => handleOpenApp('terminal')}
           onOpenFiles={() => handleOpenApp('files')}
           openWindowsCount={windows.length}
+          lastAppAction={lastAppAction}
         />
+
+        {/* Tactile Vintage Sticky Memo Note */}
+        <RetroStickyNote />
 
         {/* Windows Rendering Layer */}
         {windows.map((win) => (
@@ -435,6 +529,7 @@ export default function Desktop() {
           tabIndex={0}
           aria-label="System Standby Lock Screen - Click anywhere or press any key to enter"
           onClick={handleUnlock}
+          onTouchEnd={handleUnlock}
           onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleUnlock()}
         >
           <div className="retro-lockscreen-pc-center">
@@ -461,6 +556,12 @@ export default function Desktop() {
         isOpen={isAboutModalOpen}
         onClose={() => setIsAboutModalOpen(false)}
       />
+
+      {/* 7. Retro Phosphor Click Feedback Sparkle */}
+      <RetroClickEffect />
+
+      {/* 8. Global CRT Phosphor Scanline & Ambient Curvature Overlay (Tops whole screen) */}
+      {crtScanlines && <div className="crt-global-screen-overlay" aria-hidden="true" />}
     </div>
   );
 }

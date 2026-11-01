@@ -6,7 +6,7 @@
    ========================================================================== */
 
 :root {
-  /* Vintage Palette */
+  /* ═══ Vintage 70s/80s Warm Palette ═══ */
   --retro-coral: #DE573F;
   --retro-coral-dark: #C64630;
   --retro-teal: #64979D;
@@ -15,28 +15,45 @@
   --retro-yellow-dark: #D19125;
   --retro-green: #739B7A;
   --retro-green-dark: #5C8263;
+
+  /* Light warm surfaces */
   --retro-cream: #FAF1DC;
   --retro-cream-light: #FFFDF5;
   --retro-cream-dark: #EFE4CA;
+
+  /* Dark ink */
   --retro-ink: #281A14;
   --retro-ink-muted: #5C4A42;
+
+  /* Slate tones */
   --retro-slate: #242E35;
   --retro-slate-card: #2F3B44;
 
-  /* Typography: Aesthetic vintage workstation fonts */
-  --font-pixel: 'Space Mono', 'IBM Plex Mono', monospace;
-  --font-mono: 'IBM Plex Mono', 'Space Mono', monospace;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  /* Typography */
+  --font-pixel: 'Pixelify Sans', 'Space Mono', 'IBM Plex Mono', 'SF Pro Text', -apple-system, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Space Mono', 'SF Mono', 'Cascadia Code', 'Fira Code', Menlo, Monaco, 'Courier New', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Chunky Retro Borders & Shadows */
+  /* Borders */
   --retro-border: 2.5px solid var(--retro-ink);
   --retro-border-thick: 3.5px solid var(--retro-ink);
   --retro-border-sm: 2px solid var(--retro-ink);
+
+  /* Shadows */
   --retro-shadow-sm: 2px 2px 0px var(--retro-ink);
   --retro-shadow: 4px 4px 0px var(--retro-ink);
   --retro-shadow-lg: 6px 6px 0px var(--retro-ink);
   --retro-radius: 14px;
   --retro-radius-sm: 8px;
+
+  /* Retro Workstation Custom Cursors (Authentic Pixel / Vector SVG) */
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22%3E%3Cpath d=%22M2 1v16.5l4.2-4.2 3.6 8.2 2.8-1.2-3.5-8.3h5.9L2 1z%22 fill=%22%23281A14%22 stroke=%22%23281A14%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M3.5 3.2v12.4l3.3-3.3 3.5 8 1.2-.5-3.5-8.1h4.4L3.5 3.2z%22 fill=%22%23FFFDF5%22/%3E%3Cpath d=%22M5 6v6.2l1.8-1.8 3.2 7.2.5-.2-3.1-7.2h2.2L5 6z%22 fill=%22%23FAF1DC%22/%3E%3C/svg%3E") 2 1, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22 fill=%22none%22%3E%3Cpath d=%22M9 1h3v7h1V5h3v4h1V6h3v5h1V8h3v10c0 4.5-3.5 8-8 8H13c-4.5 0-8-3.5-8-8v-3.5c0-1.8 1.2-3 2.8-3 1.5 0 2.2 1 2.2 2.5V11h1V1z%22 fill=%22%23281A14%22 stroke=%22%23281A14%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M10 2.4h1.2v7h1.6V6.4h1.2v4.2h1.6V7.4h1.2v4.2h1.6V9.4h1.2V18c0 3.8-3 6.8-6.8 6.8H13c-3.8 0-6.8-3-6.8-6.8v-3.5c0-1 .7-1.8 1.6-1.8s1.6.8 1.6 1.8v3.5h1.6V2.4z%22 fill=%22%23FFFDF5%22/%3E%3Crect x=%228%22 y=%2224%22 width=%228.5%22 height=%223%22 rx=%221%22 fill=%22%23DE573F%22 stroke=%22%23281A14%22 stroke-width=%221%22/%3E%3C/svg%3E") 10 2, pointer;
+  --cursor-grab: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22 fill=%22none%22%3E%3Cpath d=%22M7 6c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5v2h.5c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5v1h.5c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5v6c0 5-3.5 9-8.5 9H13c-4.5 0-8-3.5-8-8v-4c0-1.5 1-2.5 2.5-2.5S10 7 10 8.5V10h1V6H7z%22 fill=%22%23281A14%22 stroke=%22%23281A14%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8 6c0-.8.6-1.5 1.5-1.5S11 5.2 11 6v4h1V7.5c0-.8.6-1.5 1.5-1.5s1.5.7 1.5 1.5v2.5h1V7.5c0-.8.6-1.5 1.5-1.5s1.5.7 1.5 1.5V14c0 4.2-3 7.8-7.2 7.8H13C9 21.8 6 18.5 6 14.5v-4c0-.8.6-1.5 1.5-1.5s1.5.7 1.5 1.5v2.5h1V6z%22 fill=%22%23FFFDF5%22/%3E%3Crect x=%227.5%22 y=%2223%22 width=%228%22 height=%223%22 rx=%221%22 fill=%22%2364979D%22 stroke=%22%23281A14%22 stroke-width=%221%22/%3E%3C/svg%3E") 12 12, grab;
+  --cursor-grabbing: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22 fill=%22none%22%3E%3Cpath d=%22M6 9c0-2.2 1.8-4 4-4h8c2.2 0 4 1.8 4 4v5c0 4.5-3.5 8-8 8h-2c-4.5 0-8-3.5-8-8V9z%22 fill=%22%23281A14%22 stroke=%22%23281A14%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M7.6 9c0-1.3 1-2.4 2.4-2.4h8c1.3 0 2.4 1.1 2.4 2.4v5c0 3.5-2.7 6.4-6.4 6.4h-2c-3.5 0-6.4-2.9-6.4-6.4V9z%22 fill=%22%23FFFDF5%22/%3E%3Cpath d=%22M9.5 10h2.5v4.5H9.5zM13 10h2.5v4.5H13zM16.5 10h2v4.5h-2z%22 fill=%22%23281A14%22/%3E%3Crect x=%228.5%22 y=%2222%22 width=%227%22 height=%223%22 rx=%221%22 fill=%22%2364979D%22 stroke=%22%23281A14%22 stroke-width=%221%22/%3E%3C/svg%3E") 12 12, grabbing;
+  --cursor-text: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2224%22 viewBox=%220 0 20 24%22 fill=%22none%22%3E%3Cpath d=%22M4 2h12v3h-4v14h4v3H4v-3h4V5H4V2z%22 fill=%22%23281A14%22 stroke=%22%23281A14%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M5.5 3.5h9V5h-3.2v14h3.2v1.5h-9V19h3.2V5H5.5V3.5z%22 fill=%22%23FFFDF5%22/%3E%3C/svg%3E") 10 12, text;
+  --cursor-not-allowed: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22 fill=%22%23281A14%22 stroke=%22%23281A14%22 stroke-width=%221.5%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.5%22 fill=%22%23DE573F%22/%3E%3Cline x1=%226.5%22 y1=%226.5%22 x2=%2217.5%22 y2=%2217.5%22 stroke=%22%23FFFDF5%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226.2%22 fill=%22none%22 stroke=%22%23FFFDF5%22 stroke-width=%222.2%22/%3E%3C/svg%3E") 12 12, not-allowed;
+  --cursor-help: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2226%22 height=%2226%22 viewBox=%220 0 26 26%22 fill=%22none%22%3E%3Cpath d=%22M2 1v16.5l4.2-4.2 3.6 8.2 2.8-1.2-3.5-8.3h5.9L2 1z%22 fill=%22%23281A14%22 stroke=%22%23281A14%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M3.5 3.2v12.4l3.3-3.3 3.5 8 1.2-.5-3.5-8.1h4.4L3.5 3.2z%22 fill=%22%23FFFDF5%22/%3E%3Ccircle cx=%2219%22 cy=%229%22 r=%225%22 fill=%22%23E9A737%22 stroke=%22%23281A14%22 stroke-width=%221.5%22/%3E%3Ctext x=%2219%22 y=%2212.5%22 font-family=%22monospace%22 font-size=%229%22 font-weight=%22900%22 fill=%22%23281A14%22 text-anchor=%22middle%22%3E?%3C/text%3E%3C/svg%3E") 2 1, help;
 }
 
 /* Base resets for OS */
@@ -52,7 +69,9 @@ body {
   font-family: var(--font-mono);
   overflow: hidden;
   user-select: none;
+  -webkit-user-select: none;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
 
 /* Root container */
@@ -60,6 +79,9 @@ body {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -76,29 +98,122 @@ body {
   overflow: hidden;
 }
 
+/* Slow, near-imperceptible warm ambient drift — 70-second loop */
+.retro-wallpaper-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    rgba(255, 253, 245, 0.04) 0%,
+    rgba(233, 167, 55, 0.015) 35%,
+    transparent 65%
+  );
+  pointer-events: none;
+  animation: retroAmbientDrift 70s ease-in-out infinite alternate;
+}
+
+/* Sun glow pulse — gentle atmospheric breathing */
+.retro-wp-sun-glow {
+  animation: retroSunPulse 10s ease-in-out infinite alternate;
+}
+
+@keyframes retroAmbientDrift {
+  0% {
+    opacity: 0.6;
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    opacity: 0.85;
+    transform: translate(8px, -4px) scale(1.01);
+  }
+  66% {
+    opacity: 0.7;
+    transform: translate(-5px, 3px) scale(1.005);
+  }
+  100% {
+    opacity: 0.8;
+    transform: translate(3px, -2px) scale(0.995);
+  }
+}
+
+@keyframes retroSunPulse {
+  0%   { opacity: 0.85; }
+  100% { opacity: 1; }
+}
+
+/* Honor reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .retro-wallpaper-wrap::after,
+  .retro-wp-sun-glow {
+    animation: none;
+  }
+}
+
 .retro-wallpaper-svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* CRT Scanline Overlay */
-.crt-scanline-overlay {
-  position: absolute;
+.retro-wallpaper-svg--desktop {
+  display: block;
+}
+
+.retro-wallpaper-svg--mobile {
+  display: none;
+}
+
+@media (max-width: 650px), (orientation: portrait) and (max-width: 900px) {
+  .retro-wallpaper-svg--desktop {
+    display: none;
+  }
+  .retro-wallpaper-svg--mobile {
+    display: block;
+  }
+}
+
+/* Global CRT Phosphor Screen Overlay — Tops wallpaper, icons, SystemBar, and PC */
+.crt-global-screen-overlay {
+  position: fixed;
   inset: 0;
-  background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%,
-    rgba(0, 0, 0, 0.22) 50%
-  ),
-  radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 0) 65%,
-    rgba(0, 0, 0, 0.45) 100%
-  );
-  background-size: 100% 3px, 100% 100%;
   pointer-events: none;
-  z-index: 9999;
-  opacity: 0.85;
+  z-index: 999;
+  background:
+    linear-gradient(
+      rgba(18, 16, 14, 0) 50%,
+      rgba(18, 16, 14, 0.12) 50%
+    ),
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0) 70%,
+      rgba(29, 22, 18, 0.2) 100%
+    );
+  background-size: 100% 3px, 100% 100%;
+  opacity: 0.82;
+}
+
+/* Clean Photos & Certificates Guarantee: Zero dark horizontal CRT scanlines */
+.app-profile__photo,
+.retro-photo-modal-img,
+.retro-cert-thumb-img,
+.retro-cert-modal__img,
+.retro-work-detail__img,
+.retro-work-card__thumb,
+.retro-about-author-img,
+.retro-cert-preview-img {
+  position: relative;
+  z-index: 5;
+  image-rendering: auto !important;
+  box-shadow: 2px 2px 0px var(--retro-ink);
+}
+
+.retro-photo-modal-overlay,
+.retro-cert-modal-backdrop,
+.retro-workstation-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
 }
 
 /* ==========================================================================
@@ -106,7 +221,7 @@ body {
    ========================================================================== */
 .retro-topbar-wrapper {
   position: relative;
-  z-index: 1000;
+  z-index: 950;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
   will-change: transform, opacity;
 }
@@ -120,15 +235,15 @@ body {
 .retro-system-bar {
   position: relative;
   height: 38px;
-  background: var(--retro-cream);
-  border-bottom: var(--retro-border);
+  background: #F2E8D2;
+  border-bottom: 2.5px solid var(--retro-ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 1rem;
   font-family: var(--font-pixel);
   font-size: 0.95rem;
-  box-shadow: 0 2px 0px rgba(40, 26, 20, 0.15);
+  box-shadow: 0 3px 0px rgba(29, 22, 18, 0.45);
 }
 
 .retro-system-bar__left {
@@ -145,62 +260,76 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--retro-coral);
-  color: #fff;
-  padding: 0.18rem 0.65rem 0.18rem 0.35rem;
-  border-radius: 6px;
-  border: var(--retro-border-sm);
-  box-shadow: var(--retro-shadow-sm);
+  height: 28px;
+  background: transparent; /* Flat directly on the menubar — no pill */
+  color: var(--retro-ink);
+  padding: 0 0.55rem;
+  border-radius: 3px;
+  border: 1.5px solid transparent;
+  box-shadow: none;
   font-family: var(--font-pixel);
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.4px;
   cursor: pointer;
-  transition: transform 0.1s ease, filter 0.1s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 
 .retro-system-bar__logo-btn:hover {
-  filter: brightness(1.08);
+  background: rgba(29, 22, 18, 0.08);
+  border-color: rgba(29, 22, 18, 0.22);
 }
 
+/* Classic Mac OS Inverted Menu Trigger on Click / Open: Solid Dark Block with Cream Text */
 .retro-system-bar__logo-btn:active,
 .retro-system-bar__logo-btn--open {
-  transform: translate(1px, 1px);
-  box-shadow: none;
+  background: var(--retro-ink) !important;
+  color: #FFFDF5 !important;
+  border-color: var(--retro-ink) !important;
+  box-shadow: none !important;
 }
 
-.retro-system-bar__logo-disc {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #18110E;
-  border: 1.5px solid #FFBE3B;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 6px rgba(255, 190, 59, 0.5), inset 0 0 4px rgba(255, 190, 59, 0.2);
+.retro-system-bar__pixel-logo {
+  display: block;
   flex-shrink: 0;
+  image-rendering: pixelated;
 }
 
-.retro-system-bar__logo-disc--lg {
-  width: 38px;
-  height: 38px;
-  background: #18110E;
-  border: 1.5px solid #FFBE3B;
-  box-shadow: 0 0 10px rgba(255, 190, 59, 0.5);
+.retro-system-bar__os-name {
+  font-family: var(--font-pixel);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: inherit;
+  line-height: 1;
 }
 
-.retro-system-bar__logo-img {
-  width: 17px;
-  height: 17px;
-  object-fit: contain;
-  filter: brightness(1.2) contrast(1.15) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+.retro-system-bar__logo-btn--open .retro-system-bar__os-name {
+  color: #FFFDF5;
 }
 
+/* Dropdown caret triangle beside the logo */
 .retro-system-bar__caret {
   font-size: 0.7rem;
-  margin-left: 2px;
-  opacity: 0.85;
+  opacity: 0.55;
+  color: inherit;
+  line-height: 1;
+  margin-left: -0.15rem;
+}
+
+.retro-system-bar__logo-btn--open .retro-system-bar__caret {
+  opacity: 1;
+  color: #FFFDF5;
+}
+
+/* Thin vintage vertical divider between Sudeep brand and active app name */
+.retro-system-bar__divider {
+  width: 1.5px;
+  height: 18px;
+  background: var(--retro-ink);
+  opacity: 0.35;
+  margin: 0 0.25rem 0 0.15rem;
 }
 
 .retro-system-menu-dropdown {
@@ -209,7 +338,7 @@ body {
   left: 0;
   width: 270px;
   background: var(--retro-cream);
-  border: var(--retro-border-md);
+  border: var(--retro-border-sm);
   border-radius: 6px;
   box-shadow: 0 8px 24px rgba(40, 26, 20, 0.35);
   padding: 0.45rem;
@@ -238,10 +367,9 @@ body {
   padding: 0.4rem 0.5rem 0.55rem;
 }
 
-.retro-menu-header-img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
+.retro-menu-header-pixel {
+  image-rendering: pixelated;
+  flex-shrink: 0;
 }
 
 .retro-menu-title {
@@ -457,120 +585,626 @@ body {
   letter-spacing: 0.5px;
 }
 
+/* Clickable clock/date button in menu bar */
+.retro-system-bar__clock-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 5px;
+  padding: 0.1rem 0.25rem;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+  user-select: none;
+}
+
+.retro-system-bar__clock-btn:hover {
+  background: rgba(29, 22, 18, 0.08);
+  border-color: rgba(29, 22, 18, 0.18);
+}
+
+.retro-system-bar__clock-btn--open {
+  background: var(--retro-ink) !important;
+  border-color: var(--retro-ink) !important;
+}
+
+.retro-system-bar__clock-btn--open .retro-system-bar__date {
+  color: #FFFDF5;
+}
+
+.retro-system-bar__clock-btn--open .retro-system-bar__time {
+  background: rgba(255, 253, 245, 0.15);
+  color: var(--retro-yellow);
+}
+
 /* ==========================================================================
-   3. DESKTOP SURFACE & ICONS
+   RETRO CLOCK & CALENDAR SIDEBAR
+   ========================================================================== */
+
+/* Translucent backdrop */
+.retro-clock-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 22, 18, 0.15);
+  z-index: 9000;
+  animation: retroFadeInBackdrop 0.2s ease;
+  cursor: default;
+}
+
+@keyframes retroFadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Sidebar panel — Retro warm with dark shadow vignette */
+.retro-clock-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 310px;
+  height: 100%;
+  height: 100dvh;
+  background:
+    linear-gradient(270deg, rgba(29, 22, 18, 0.08) 0%, rgba(29, 22, 18, 0.02) 40%, transparent 100%),
+    linear-gradient(180deg, rgba(29, 22, 18, 0.06) 0%, transparent 80px, transparent 80%, rgba(29, 22, 18, 0.05) 100%),
+    linear-gradient(
+      135deg,
+      #F5E9D0 0%,
+      #EFE4CA 50%,
+      #E8DCC0 100%
+    );
+  border-left: 2.5px solid var(--retro-ink);
+  box-shadow:
+    -12px 0 35px rgba(29, 22, 18, 0.3),
+    -4px 0 10px rgba(29, 22, 18, 0.15),
+    inset 6px 0 20px rgba(29, 22, 18, 0.08),
+    inset 0 4px 12px rgba(29, 22, 18, 0.04);
+  z-index: 9001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3.2rem 1.25rem 1.5rem;
+  gap: 1.1rem;
+  animation: retroSlideInRight 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Retro paper texture grain for sidebar */
+.retro-clock-sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes retroSlideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Close button — light theme */
+.retro-clock-sidebar__close {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.7rem;
+  width: 28px;
+  height: 28px;
+  background: var(--retro-cream-light);
+  border: 2px solid var(--retro-ink);
+  border-radius: 4px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--retro-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 2px 2px 0 var(--retro-ink);
+  transition: all 0.1s ease;
+  line-height: 1;
+}
+
+.retro-clock-sidebar__close:hover {
+  background: var(--retro-coral);
+  color: #FFFDF5;
+  border-color: var(--retro-coral);
+}
+
+.retro-clock-sidebar__close:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ── Analog Clock — Warm vintage dial ── */
+.retro-clock-face-wrap {
+  width: 220px;
+  border-radius: 50%;
+  background: var(--retro-cream-dark);
+  border: 3.5px solid var(--retro-ink);
+  box-shadow:
+    4px 4px 0 var(--retro-ink),
+    inset 0 2px 12px rgba(29, 22, 18, 0.15),
+    inset 0 -1px 4px rgba(233, 167, 55, 0.08),
+    0 0 20px rgba(29, 22, 18, 0.1);
+  padding: 3px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.retro-clock-svg {
+  width: 210px;
+  height: 210px;
+  display: block;
+}
+
+/* Small digital time nestled below the clock face */
+.retro-clock-face-time {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--retro-coral);
+  letter-spacing: 2px;
+  text-shadow: none;
+  padding: 0.2rem 0 0.35rem;
+  text-align: center;
+}
+
+/* ── Digital Readout — hidden (integrated into clock face) ── */
+.retro-clock-digital {
+  display: none;
+}
+
+/* ── Calendar — warm light card ── */
+.retro-calendar {
+  width: 100%;
+  background: rgba(255, 253, 245, 0.75);
+  border: 2px solid var(--retro-ink);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--retro-ink);
+  padding: 0.65rem 0.7rem;
+  flex-shrink: 0;
+}
+
+.retro-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1.5px dashed #D6CEBE;
+}
+
+.retro-calendar__title {
+  font-family: var(--font-pixel);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--retro-ink);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  transition: background 0.1s;
+}
+
+.retro-calendar__title:hover {
+  background: rgba(233, 167, 55, 0.2);
+}
+
+.retro-calendar__nav {
+  background: var(--retro-cream-light);
+  border: 1.5px solid var(--retro-ink);
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  cursor: pointer;
+  font-size: 0.65rem;
+  color: var(--retro-ink);
+  box-shadow: 1.5px 1.5px 0 var(--retro-ink);
+  transition: all 0.1s ease;
+  line-height: 1;
+}
+
+.retro-calendar__nav:hover {
+  background: var(--retro-yellow);
+  color: var(--retro-ink);
+  border-color: var(--retro-ink);
+}
+
+.retro-calendar__nav:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0.5px 0.5px 0 var(--retro-ink);
+}
+
+.retro-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.retro-calendar__dow {
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--retro-ink-muted);
+  padding: 0.25rem 0;
+}
+
+.retro-calendar__day {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--retro-ink);
+  padding: 0.28rem 0.15rem;
+  border-radius: 4px;
+  cursor: default;
+  transition: background 0.1s;
+}
+
+.retro-calendar__day:hover:not(.retro-calendar__day--empty) {
+  background: rgba(29, 22, 18, 0.08);
+}
+
+.retro-calendar__day--empty {
+  pointer-events: none;
+}
+
+.retro-calendar__day--today {
+  background: var(--retro-coral) !important;
+  color: #FFFDF5 !important;
+  font-weight: 800;
+  box-shadow: 1.5px 1.5px 0 var(--retro-ink);
+}
+
+/* ── Footer ── */
+.retro-clock-sidebar__footer {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--retro-ink-muted);
+  text-align: center;
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1.5px dashed #D6CEBE;
+  width: 100%;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   3. DESKTOP SURFACE & LIGHTWEIGHT RETRO ICONS
    ========================================================================== */
 .retro-desktop-surface {
   position: relative;
   flex: 1;
   overflow: hidden;
-  padding: 1.25rem;
+  padding: 0;
 }
 
-/* Desktop Icons Grid */
+/* ==========================================================================
+   DESKTOP ICONS CONTAINER & GROUPED CSS GRID
+   Positioned completely inside the widened Coral Red pillar
+   ========================================================================== */
 .retro-desktop-icons {
   position: absolute;
-  top: 1.25rem;
-  left: 1.25rem;
-  display: grid;
-  grid-template-columns: repeat(2, 95px);
-  grid-auto-rows: 95px;
-  gap: 0.9rem;
+  top: 16px;
+  left: 20px;
+  width: 272px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   z-index: 10;
+  pointer-events: auto;
 }
 
-.retro-icon-btn {
-  background: var(--retro-cream);
-  border: var(--retro-border);
-  border-radius: 12px;
-  box-shadow: var(--retro-shadow);
+.retro-icons-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Unified group header: matching centered line + plain outlined cream text */
+.retro-icons-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0 6px;
+  user-select: none;
+}
+
+.retro-icons-header-line {
+  flex: 1;
+  height: 2px;
+  background: rgba(29, 22, 18, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 253, 245, 0.12);
+}
+
+.retro-icons-header-badge {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #FFFDF5;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0 4px;
+  text-transform: uppercase;
+  text-shadow:
+    1px 0px 0px #1D1612,
+    -1px 0px 0px #1D1612,
+    0px 1px 0px #1D1612,
+    0px -1px 0px #1D1612,
+    1px 1px 0px #1D1612,
+    -1px -1px 0px #1D1612,
+    1px -1px 0px #1D1612,
+    -1px 1px 0px #1D1612;
+}
+
+.retro-icons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 82px);
+  gap: 24px 10px; /* 12px extra row spacing so selection boxes never touch */
+  justify-content: start;
+}
+
+/* Individual Desktop Icon Button */
+.retro-desktop-icon {
+  width: 82px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  padding: 0.4rem;
-  cursor: pointer;
-  color: var(--retro-ink);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  justify-content: flex-start;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: var(--cursor-pointer);
+  user-select: none;
+  -webkit-user-select: none;
   outline: none;
 }
 
-.retro-icon-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px var(--retro-ink);
-  background: var(--retro-cream-light);
+/* Pop-in animation ONLY on the icon and label, NOT on button layout! */
+.retro-desktop-icon--revealed .retro-pixel-icon-wrap {
+  animation: retroPixelPopIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--icon-idx, 0) * 35ms);
 }
 
-.retro-icon-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px var(--retro-ink);
+.retro-desktop-icon--revealed .retro-icon-label-pill {
+  animation: retroLabelFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--icon-idx, 0) * 35ms + 40ms);
 }
 
-.retro-icon-btn--open {
-  border-color: var(--retro-coral);
-  box-shadow: 4px 4px 0px var(--retro-coral-dark);
+@keyframes retroPixelPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
-.retro-icon-frame {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  background: var(--retro-cream-light);
-  border: var(--retro-border-sm);
+@keyframes retroLabelFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 1. Chunky 16x16 Pixel Icon (No container tile! Sits straight on wallpaper) */
+.retro-pixel-icon-wrap {
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
-  color: var(--retro-coral);
+  position: relative;
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
 }
 
-.retro-icon-btn:nth-child(2) .retro-icon-frame { color: var(--retro-teal); }
-.retro-icon-btn:nth-child(3) .retro-icon-frame { color: var(--retro-yellow); }
-.retro-icon-btn:nth-child(4) .retro-icon-frame { color: var(--retro-green); }
-.retro-icon-btn:nth-child(5) .retro-icon-frame { color: var(--retro-coral); }
-.retro-icon-btn:nth-child(6) .retro-icon-frame { color: var(--retro-teal); }
-.retro-icon-btn:nth-child(7) .retro-icon-frame { color: var(--retro-yellow); }
-.retro-icon-btn:nth-child(8) .retro-icon-frame { color: var(--retro-green); }
+.retro-pixel-icon {
+  width: 52px;
+  height: 52px;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(2px 2px 0px rgba(29, 22, 18, 0.45));
+}
 
-.retro-icon-text {
+/* Hover State: Lifts the pixel icon by one grid cell */
+.retro-desktop-icon:hover .retro-pixel-icon-wrap {
+  transform: translateY(-3px);
+}
+
+/* Active Press: Tactile physical button squash */
+.retro-desktop-icon:active .retro-pixel-icon-wrap {
+  transform: scale(0.92) translateY(2px);
+  transition: transform 0.08s ease;
+}
+
+/* Open Bounce: Playful single bounce when app launches */
+@keyframes retroIconBounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.18) translateY(-6px); }
+  65% { transform: scale(0.96) translateY(1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.retro-desktop-icon--open .retro-pixel-icon-wrap {
+  animation: retroIconBounce 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Selected State: Inverts the plate and adds a classic retro dotted outline to the icon */
+.retro-desktop-icon--selected .retro-pixel-icon-wrap {
+  outline: 2px dotted var(--retro-ink);
+  outline-offset: 4px;
+}
+
+/* 2. Retro Desktop Icon Label: clean outlined text, readable via wallpaper dock tint */
+.retro-icon-label-pill {
+  width: 82px;
+  max-width: 84px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.15rem;
-  margin-top: 0.2rem;
-  max-width: 100%;
+  padding: 1.5px 3px;
+  background: transparent;
+  border: 1.5px solid transparent;
+  box-shadow: none;
+  border-radius: 4px;
+  transition: background 0.1s ease, border-color 0.1s ease, transform 0.1s ease;
+  pointer-events: none;
 }
 
-.retro-icon-title {
+.retro-icon-label-name {
   font-family: var(--font-pixel);
   font-size: 0.72rem;
   font-weight: 700;
-  line-height: 1.15;
+  color: #FFFDF5;
   text-align: center;
-  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
+  text-shadow:
+    1px 0px 0px #1D1612,
+    -1px 0px 0px #1D1612,
+    0px 1px 0px #1D1612,
+    0px -1px 0px #1D1612,
+    1px 1px 0px #1D1612,
+    -1px -1px 0px #1D1612,
+    1px -1px 0px #1D1612,
+    -1px 1px 0px #1D1612;
 }
 
-.retro-icon-tag {
+.retro-icon-label-tag {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  color: var(--retro-ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #FFFDF5;
+  opacity: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  line-height: 1.15;
+  letter-spacing: 0.25px;
+  text-shadow:
+    1px 0px 0px #1D1612,
+    -1px 0px 0px #1D1612,
+    0px 1px 0px #1D1612,
+    0px -1px 0px #1D1612,
+    1px 1px 0px #1D1612,
+    -1px -1px 0px #1D1612,
+    1px -1px 0px #1D1612,
+    -1px 1px 0px #1D1612;
+}
+
+/* Label Hover: Clean retro cream highlight backing appears */
+.retro-desktop-icon:hover .retro-icon-label-pill {
+  background: #FFFDF5;
+  border: 1.5px solid #1D1612;
+  box-shadow: 2px 2px 0px #1D1612;
+  transform: translateY(-1px);
+}
+
+.retro-desktop-icon:hover .retro-icon-label-name {
+  color: #1D1612;
+  text-shadow: none;
+}
+
+.retro-desktop-icon:hover .retro-icon-label-tag {
+  color: #5C4A3E;
+  text-shadow: none;
+}
+
+/* Label Selected: Inverted dark espresso block with dotted outline */
+.retro-desktop-icon--selected .retro-icon-label-pill {
+  background: #1D1612 !important;
+  border: 1.5px solid #1D1612 !important;
+  outline: 1.5px dotted #FFFDF5;
+  outline-offset: 1px;
+  box-shadow: 2px 2px 0px rgba(29, 22, 18, 0.45) !important;
+}
+
+.retro-desktop-icon--selected .retro-icon-label-name {
+  color: #FFFDF5 !important;
+  text-shadow: none !important;
+}
+
+.retro-desktop-icon--selected .retro-icon-label-tag {
+  color: #EADCB9 !important;
+  text-shadow: none !important;
 }
 
 /* ==========================================================================
    4. RETRO COMPUTER WORKSTATION WIDGET
    ========================================================================== */
+/* Soft contact shadow under the computer — grounds it on the wallpaper */
+.retro-computer-widget::before {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82%;
+  height: 18px;
+  background: radial-gradient(ellipse at center, rgba(29, 22, 18, 0.28) 0%, transparent 72%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Faint desk-pad patch behind the PC — subtle grounding rectangle */
+.retro-computer-widget::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 105%;
+  height: 110%;
+  background: radial-gradient(ellipse at 50% 85%, rgba(61, 43, 34, 0.06) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: -2;
+  border-radius: 8px;
+}
+
 .retro-computer-widget {
   position: absolute;
   right: 2.5rem;
   bottom: 4.8rem;
   z-index: 20;
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
-  transition: transform 0.2s ease;
+  filter: drop-shadow(0 16px 28px rgba(29, 22, 18, 0.48)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
 }
 
 .retro-computer-widget:hover {
   transform: translateY(-2px);
+  filter: drop-shadow(0 20px 34px rgba(29, 22, 18, 0.55)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.40));
 }
 
 .retro-pc-container {
@@ -618,6 +1252,28 @@ body {
   background-size: 100% 3px;
   pointer-events: none;
   z-index: 5;
+}
+
+.retro-pc-screen-scanlines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 100%
+  );
+  animation: retroCrtBeamSweep 5.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes retroCrtBeamSweep {
+  0% { transform: translateY(-35px); }
+  100% { transform: translateY(190px); }
 }
 
 .retro-pc-screen-header {
@@ -716,6 +1372,27 @@ body {
   letter-spacing: 0.4px;
 }
 
+.retro-pc-terminal-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--retro-teal);
+}
+
+.retro-pc-cursor {
+  display: inline-block;
+  font-family: monospace;
+  font-weight: 700;
+  color: #38BDF8;
+  margin-left: 2px;
+  animation: retroCrtCursorBlink 0.85s steps(2, start) infinite;
+}
+
+@keyframes retroCrtCursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 .retro-pc-matrix-display {
   flex: 1;
   display: flex;
@@ -756,6 +1433,129 @@ body {
   text-shadow: 0 0 5px rgba(100, 210, 236, 0.6);
 }
 
+/* ==========================================================================
+   ALIVE WORKSTATION CRT DISPLAY (Interactive Typewriter Loop & Load States)
+   ========================================================================== */
+.retro-pc-alive-display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0.2rem 0.3rem;
+  z-index: 6;
+  width: 100%;
+  font-family: var(--font-mono);
+  box-sizing: border-box;
+}
+
+.retro-pc-alive-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #4AF626;
+  text-shadow: 0 0 6px rgba(74, 246, 38, 0.75);
+  word-break: break-all;
+}
+
+.retro-pc-alive-prompt {
+  color: var(--retro-teal);
+  font-weight: 700;
+}
+
+.retro-pc-alive-cmd {
+  color: #4AF626;
+  font-weight: 700;
+}
+
+.retro-pc-alive-output {
+  margin-top: 0.25rem;
+  font-size: 0.60rem;
+  color: #E9A737;
+  text-shadow: 0 0 5px rgba(233, 167, 55, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  animation: retroFadeIn 0.2s ease-out;
+}
+
+.retro-pc-alive-footer {
+  margin-top: auto;
+  font-family: var(--font-pixel);
+  font-size: 0.54rem;
+  color: var(--retro-teal);
+  opacity: 0.85;
+  letter-spacing: 0.4px;
+}
+
+/* Reactive Floppy Disk Loading Sequence when any desktop app is clicked */
+.retro-pc-loading-display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  padding: 0.25rem;
+  z-index: 6;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-mono);
+  box-sizing: border-box;
+}
+
+.retro-pc-load-cmd {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #38BDF8;
+  text-shadow: 0 0 6px rgba(56, 189, 248, 0.75);
+}
+
+.retro-pc-load-bar {
+  font-size: 0.68rem;
+  color: #4AF626;
+  letter-spacing: 1px;
+  animation: retroTrackScan 0.35s infinite alternate;
+}
+
+@keyframes retroTrackScan {
+  from { opacity: 0.55; transform: scaleX(0.97); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+.retro-pc-load-sub {
+  font-size: 0.54rem;
+  color: #FFB000;
+  letter-spacing: 0.5px;
+}
+
+.retro-pc-load-ready {
+  font-family: var(--font-pixel);
+  font-size: 0.58rem;
+  color: #F6F0DF;
+  background: rgba(222, 87, 63, 0.85);
+  border: 1px solid rgba(29, 22, 18, 0.4);
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-top: 3px;
+}
+
+/* Floppy Drive Seek LED Active Flicker */
+.retro-pc-led--active {
+  background: #DE573F !important;
+  box-shadow: 0 0 10px rgba(222, 87, 63, 1) !important;
+  animation: retroFloppySeekFlicker 0.12s infinite steps(2, start) !important;
+}
+
+@keyframes retroFloppySeekFlicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.2; }
+  100% { opacity: 0.95; }
+}
+
 /* Top Bar Button Standby Mode */
 .retro-bar-btn--standby {
   background: var(--retro-cream-dark);
@@ -764,12 +1564,15 @@ body {
 }
 
 /* ==========================================================================
-   VINTAGE CRT POWER-OFF / STANDBY SCREEN (Workstation Lock Screen)
+   VINTAGE RETRO LOCK SCREEN (Welcome / Standby Screen)
+   Shows wallpaper through warm darkened vignette overlay
    ========================================================================== */
 .retro-pc-poweroff-overlay {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 50% 45%, #251B17 0%, #16100E 55%, #0B0807 100%);
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(29, 22, 18, 0.55) 0%, rgba(11, 8, 7, 0.82) 60%, rgba(6, 4, 3, 0.92) 100%),
+    linear-gradient(180deg, rgba(29, 22, 18, 0.3) 0%, rgba(29, 22, 18, 0.6) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -780,15 +1583,25 @@ body {
   outline: none;
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
   will-change: transform, opacity;
-  animation: retroLockSlideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: retroLockFadeIn 0.6s ease-out;
 }
 
-@keyframes retroLockSlideDown {
+/* Warm noise / grain texture */
+.retro-pc-poweroff-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes retroLockFadeIn {
   from {
-    transform: translateY(-100%);
+    opacity: 0;
   }
   to {
-    transform: translateY(0);
+    opacity: 1;
   }
 }
 
@@ -802,8 +1615,84 @@ body {
 }
 
 /* ==========================================================================
-   RETRO LOCK SCREEN CLOCK
+   RETRO LOCK SCREEN — BRANDING & CLOCK
    ========================================================================== */
+
+/* ── Personal Branding Badge ── */
+.retro-lock-branding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.4rem;
+  text-align: center;
+}
+
+.retro-lock-monogram {
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  border: 2.5px solid rgba(250, 241, 220, 0.35);
+  border-radius: 12px;
+  padding: 4px;
+  background: rgba(250, 241, 220, 0.08);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    0 0 24px rgba(233, 167, 55, 0.08);
+  margin-bottom: 0.8rem;
+}
+
+.retro-lock-greeting {
+  font-family: var(--font-pixel), monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(233, 167, 55, 0.7);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.retro-lock-name {
+  font-family: var(--font-pixel), monospace;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 700;
+  color: #FAF1DC;
+  letter-spacing: 2px;
+  margin: 0;
+  line-height: 1.2;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(250, 241, 220, 0.08);
+}
+
+.retro-lock-role {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(200, 186, 165, 0.75);
+  letter-spacing: 1.2px;
+  margin-top: 0.45rem;
+}
+
+.retro-lock-role-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--retro-teal);
+  box-shadow: 0 0 6px rgba(100, 151, 157, 0.6);
+  animation: retroLockDotPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes retroLockDotPulse {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 4px rgba(100, 151, 157, 0.3); }
+  50% { opacity: 1; box-shadow: 0 0 10px rgba(100, 151, 157, 0.8); }
+}
+
+/* ── Clock ── */
 .retro-lockscreen-clock {
   display: flex;
   flex-direction: column;
@@ -819,11 +1708,12 @@ body {
   font-size: clamp(3.2rem, 11vw, 5.4rem);
   line-height: 1;
   font-weight: 700;
-  color: #FFB338;
+  color: #FAF1DC;
   letter-spacing: 4px;
-  text-shadow: 
-    0 0 14px rgba(255, 179, 56, 0.75),
-    0 0 32px rgba(255, 179, 56, 0.4);
+  text-shadow:
+    0 0 14px rgba(250, 241, 220, 0.35),
+    0 0 40px rgba(233, 167, 55, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: baseline;
   justify-content: center;
@@ -836,6 +1726,7 @@ body {
 .retro-lock-colon {
   display: inline-block;
   margin: 0 0.15rem;
+  color: var(--retro-coral);
   animation: retroColonPulse 1s infinite steps(1, start);
 }
 
@@ -846,16 +1737,16 @@ body {
 
 .retro-lock-seconds {
   font-size: clamp(1.8rem, 5.5vw, 2.8rem);
-  opacity: 0.8;
+  opacity: 0.5;
   margin-left: 0.35rem;
-  color: #FFE082;
+  color: rgba(200, 186, 165, 0.8);
 }
 
 .retro-lockscreen-date {
   font-family: var(--font-pixel), 'VT323', monospace;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #D6C7B2;
+  color: rgba(200, 186, 165, 0.7);
   letter-spacing: 2px;
   margin-top: 0.4rem;
   display: flex;
@@ -867,8 +1758,10 @@ body {
 .retro-lock-calendar-icon {
   color: var(--retro-teal);
   font-size: 0.9rem;
+  opacity: 0.7;
 }
 
+/* ── Computer Widget on Lock Screen ── */
 .retro-lockscreen-pc-center .retro-computer-widget {
   position: static;
   right: auto;
@@ -899,34 +1792,36 @@ body {
   }
 }
 
-/* Sleek bottom hint matching Boot Sequence design */
+/* ── Bottom Hint ── */
 .retro-lockscreen-hint {
   position: absolute;
   bottom: 1.8rem;
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  font-family: 'VT323', var(--font-mono), monospace;
-  font-size: 1.25rem;
-  color: #9C8365;
-  letter-spacing: 2px;
+  font-family: var(--font-pixel), 'VT323', monospace;
+  font-size: 0.85rem;
+  color: rgba(200, 186, 165, 0.5);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
   z-index: 60;
   cursor: pointer;
-  transition: color 0.15s ease, opacity 0.15s ease;
+  transition: color 0.2s ease;
   user-select: none;
 }
 
 .retro-lockscreen-hint:hover {
-  color: #FFE4A0;
+  color: rgba(250, 241, 220, 0.85);
 }
 
 .retro-lockscreen-hint .retro-boot-skip-key {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(217, 165, 102, 0.4);
-  border-radius: 3px;
-  padding: 0.1rem 0.35rem;
+  background: rgba(250, 241, 220, 0.08);
+  border: 1.5px solid rgba(250, 241, 220, 0.2);
+  border-radius: 4px;
+  padding: 0.15rem 0.4rem;
   font-size: 0.75rem;
-  color: #D9A566;
+  color: rgba(200, 186, 165, 0.6);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .retro-lock-text-mobile {
@@ -982,8 +1877,8 @@ body {
    RETRO LOCK SCREEN UNLOCK CURTAIN TRANSITION
    ========================================================================== */
 .retro-pc-poweroff-overlay.retro-lockscreen--unlocking {
-  transform: translateY(-100%);
-  opacity: 0.95;
+  transform: scale(1.05);
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -1227,6 +2122,39 @@ body {
   color: var(--retro-ink);
 }
 
+.retro-pc-pwr-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  font-family: var(--font-pixel);
+  font-size: 0.52rem;
+  color: var(--retro-ink-muted);
+}
+
+.retro-pc-pwr-led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34D399;
+  border: 1px solid var(--retro-ink);
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.85);
+  animation: retroPwrBreathing 3s ease-in-out infinite alternate;
+}
+
+@keyframes retroPwrBreathing {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.9);
+    box-shadow: 0 0 4px rgba(52, 211, 153, 0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 0 8px rgba(52, 211, 153, 1);
+  }
+}
+
 .retro-pc-badge-icon {
   width: 9px;
   height: 9px;
@@ -1308,6 +2236,34 @@ body {
   box-shadow: 0 0 6px #FF2222;
 }
 
+/* Ambient disk seek chatter: gentle organic double-blink every 4.2s to simulate active vintage floppy/drive reading */
+.retro-pc-led--ambient {
+  animation: retroDiskSeek 4.2s infinite;
+}
+
+@keyframes retroDiskSeek {
+  0%, 86%, 100% {
+    background: #661111;
+    box-shadow: none;
+  }
+  88% {
+    background: #E9A737;
+    box-shadow: 0 0 5px #E9A737;
+  }
+  90% {
+    background: #661111;
+    box-shadow: none;
+  }
+  92% {
+    background: #DE573F;
+    box-shadow: 0 0 6px #DE573F;
+  }
+  94% {
+    background: #661111;
+    box-shadow: none;
+  }
+}
+
 .retro-pc-keyboard {
   width: 290px;
   height: 46px;
@@ -1366,26 +2322,142 @@ body {
   background: var(--retro-cream-light);
   border: var(--retro-border-thick);
   border-radius: 18px;
-  box-shadow: var(--retro-shadow-lg);
+  box-shadow:
+    inset 1px 1px 0px rgba(255, 255, 255, 0.45),
+    inset 0 0 20px rgba(29, 22, 18, 0.04),
+    4px 4px 0px var(--retro-ink),
+    8px 12px 24px rgba(18, 12, 8, 0.28),
+    0 2px 4px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: box-shadow 0.15s ease;
+  max-height: calc(100% - 24px) !important;
+  max-width: calc(100% - 32px) !important;
+  box-sizing: border-box;
+  animation: retroWindowOpen 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s ease, opacity 0.2s ease;
 }
 
+@keyframes retroWindowOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.90) translateY(14px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Active window: Pops forward with intense hard drop shadow */
 .retro-window--active {
-  box-shadow: 8px 8px 0px var(--retro-ink);
+  opacity: 1 !important;
+  box-shadow:
+    inset 1px 1px 0px rgba(255, 255, 255, 0.6),
+    inset 0 0 24px rgba(29, 22, 18, 0.05),
+    6px 6px 0px var(--retro-ink),
+    14px 22px 38px rgba(18, 12, 8, 0.42),
+    0 4px 8px rgba(0, 0, 0, 0.18);
 }
 
+/* Inactive window: Flat, dimmer color so the active window is immediately obvious */
+.retro-window:not(.retro-window--active) {
+  opacity: 0.90;
+  box-shadow:
+    inset 1px 1px 0px rgba(255, 255, 255, 0.2),
+    3px 3px 0px var(--retro-ink),
+    6px 10px 18px rgba(18, 12, 8, 0.18);
+}
+
+.retro-window--dragging {
+  box-shadow:
+    inset 1px 1px 0px rgba(255, 255, 255, 0.7),
+    8px 10px 0px var(--retro-ink),
+    20px 32px 50px rgba(18, 12, 8, 0.52),
+    0 8px 16px rgba(0, 0, 0, 0.22);
+  transform: scale(1.008);
+}
+
+/* Maximized Window: Preserves borders, corners and safety margins from taskbar */
+.retro-window--maximized {
+  border-radius: var(--retro-radius) !important;
+  border: var(--retro-border-thick) !important;
+  box-shadow:
+    inset 1px 1px 0px rgba(255, 255, 255, 0.6),
+    6px 6px 0px var(--retro-ink),
+    14px 22px 38px rgba(18, 12, 8, 0.42) !important;
+}
+
+/* Mobile full screen */
+.retro-window--mobile {
+  left: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  max-width: 100% !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  margin: 0 !important;
+}
+
+.retro-window--mobile .retro-window__titlebar {
+  border-radius: 0 !important;
+}
+
+/* Window Titlebar */
 .retro-window__titlebar {
   height: 40px;
-  background: var(--retro-coral);
+  background-color: var(--retro-coral);
   border-bottom: var(--retro-border-thick);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 0.85rem;
   user-select: none;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Active window: subtle horizontal hairline grip stripes across the Coral titlebar */
+.retro-window--active .retro-window__titlebar {
+  background-color: var(--retro-coral);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(29, 22, 18, 0.12) 0px,
+    rgba(29, 22, 18, 0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.retro-window--active .retro-window__title-label {
+  color: var(--retro-ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Inactive window: flat, dimmer vintage tone so active window is unmistakably clear */
+.retro-window:not(.retro-window--active) .retro-window__titlebar {
+  background-color: #D6CBBA;
+  background-image: none;
+}
+
+.retro-window:not(.retro-window--active) .retro-window__title-label {
+  color: #6E5F52;
+  text-shadow: none;
+}
+
+.retro-window:not(.retro-window--active) .retro-win-ctrl {
+  opacity: 0.6;
+  filter: grayscale(0.6);
 }
 
 .retro-window__title-text {
@@ -1456,8 +2528,13 @@ body {
   font-size: 0.88rem;
   line-height: 1.6;
   color: var(--retro-ink);
-  background: var(--retro-cream-light);
+  background:
+    linear-gradient(180deg, rgba(29, 22, 18, 0.04) 0%, transparent 60px),
+    linear-gradient(0deg, rgba(29, 22, 18, 0.03) 0%, transparent 40px),
+    linear-gradient(90deg, rgba(29, 22, 18, 0.025) 0%, transparent 30px),
+    var(--retro-cream-light);
   user-select: text;
+  box-shadow: inset 0 2px 8px rgba(29, 22, 18, 0.06);
 }
 
 .retro-window__body::-webkit-scrollbar {
@@ -1484,7 +2561,7 @@ body {
    ========================================================================== */
 .retro-dock-wrapper {
   position: relative;
-  z-index: 1000;
+  z-index: 950;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
   will-change: transform, opacity;
 }
@@ -1929,6 +3006,95 @@ body {
 .app-profile__social:hover {
   background: #FFF;
   color: var(--retro-coral);
+}
+
+/* ==========================================================================
+   WHOAMI DOSSIER BOX (Retro Monospace Dossier in Profile App)
+   Quick 2-second key facts for recruiters before the long bio
+   ========================================================================== */
+.retro-whoami-dossier {
+  margin: 0.85rem 0 1rem;
+  background: #FAF1DC;
+  border: 2px solid var(--retro-ink);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0px var(--retro-ink);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.retro-whoami-tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--retro-ink);
+  color: var(--retro-yellow);
+  padding: 4px 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.retro-whoami-cmd {
+  color: #FFFDF5;
+}
+
+.retro-whoami-badge {
+  background: var(--retro-coral);
+  color: #FFFDF5;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.58rem;
+  letter-spacing: 0.8px;
+}
+
+.retro-whoami-grid {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #FAF1DC;
+}
+
+.retro-whoami-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.retro-whoami-key {
+  font-weight: 700;
+  color: var(--retro-coral-dark);
+  min-width: 82px;
+  text-transform: lowercase;
+  font-size: 0.74rem;
+  letter-spacing: 0.3px;
+}
+
+.retro-whoami-val {
+  color: var(--retro-ink);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.retro-whoami-val--status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1A5632;
+  font-weight: 700;
+}
+
+.retro-whoami-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 5px #22C55E;
+  animation: retroStatusPulse 2s infinite;
+  flex-shrink: 0;
 }
 
 .app-profile__separator {
@@ -2623,6 +3789,49 @@ body {
 .retro-journey-tag--teal {
   border-color: var(--retro-teal);
 }
+
+.retro-journey__section {
+  padding-block: 0 !important;
+}
+
+.retro-journey__header .retro-journey__section-badge {
+  margin-bottom: 0;
+}
+
+/* Certificate image thumbnails & interactive zoom */
+.retro-cert-thumb-wrap {
+  position: relative;
+  cursor: zoom-in;
+  border-radius: 8px;
+  overflow: hidden;
+  border: var(--retro-border-sm);
+  background: var(--retro-cream-dark);
+  box-shadow: 2px 2px 0px var(--retro-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.retro-cert-thumb-wrap:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0px var(--retro-ink);
+}
+
+.retro-cert-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.15s ease, transform 0.2s ease;
+}
+
+.retro-cert-thumb-wrap:hover .retro-cert-thumb-img {
+  transform: scale(1.02);
+  filter: contrast(1.05);
+}
+
 
 /* ==========================================================================
    11. CONTACT APP (Communications Dispatch Desk)
@@ -3415,14 +4624,31 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 900px) {
-  .retro-computer-widget {
-    display: none;
+@media (max-width: 900px) and (min-width: 651px) {
+  .retro-desktop-icons {
+    top: 14px;
+    left: 14px;
+    width: 254px;
   }
 
-  .retro-desktop-icons {
-    grid-template-columns: repeat(2, 85px);
-    grid-auto-rows: 85px;
+  .retro-icons-grid {
+    grid-template-columns: repeat(3, 76px);
+    gap: 10px 8px;
+  }
+
+  .retro-desktop-icon {
+    width: 76px;
+  }
+
+  .retro-icon-label-pill {
+    width: 76px;
+  }
+
+  .retro-computer-widget {
+    transform: scale(0.78);
+    transform-origin: bottom right;
+    right: 1.25rem;
+    bottom: 4.5rem;
   }
 
   .retro-contact__grid {
@@ -3431,27 +4657,155 @@ body {
 }
 
 @media (max-width: 650px) {
+  .retro-desktop-surface {
+    padding: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .retro-desktop-icons {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 380px !important;
+    margin: 0 auto !important;
+    padding: 0.75rem 0.5rem 0.5rem !important;
+    box-sizing: border-box !important;
+    pointer-events: auto !important;
+  }
+
+  .retro-icons-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px 6px !important;
+    justify-items: center !important;
+  }
+
+  .retro-computer-widget {
+    display: none;
+  }
+
   .retro-system-bar {
     padding: 0 0.5rem;
     font-size: 0.8rem;
+    height: 38px;
+  }
+
+  .retro-system-bar__date {
+    display: none;
   }
 
   .retro-system-bar__status-pill {
     display: none;
   }
 
-  .retro-dock {
-    padding: 0.25rem;
+  .retro-system-bar__active-app {
+    max-width: 110px;
+    font-size: 0.8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  .retro-dock__label {
+  .retro-system-menu-dropdown {
+    width: min(280px, calc(100vw - 1rem));
+    left: 0.25rem;
+  }
+
+  .retro-dock {
+    padding: 0.25rem 0.5rem;
+    padding-bottom: calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .retro-dock__inner {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.25rem 0.45rem;
+    border-radius: 12px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .retro-dock__inner::-webkit-scrollbar {
     display: none;
   }
 
-  .retro-desktop-icons {
-    grid-template-columns: repeat(2, 75px);
-    grid-auto-rows: 75px;
-    gap: 0.5rem;
+  .retro-dock__task-badge {
+    display: none;
+  }
+
+  .retro-dock__apps {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .retro-dock__apps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .retro-dock__item {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+    touch-action: manipulation;
+  }
+
+  .retro-dock__label {
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .retro-dock__tab-close {
+    font-size: 1rem;
+    padding: 0.1rem 0.25rem;
+  }
+
+  .retro-window {
+    border-radius: 12px;
+    box-shadow: 4px 4px 0px var(--retro-ink);
+  }
+
+  .retro-window__titlebar {
+    height: 42px;
+    padding: 0 0.65rem;
+  }
+
+  .retro-window__title-label {
+    font-size: 0.95rem;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .retro-win-ctrl {
+    width: 28px;
+    height: 28px;
+    font-size: 0.95rem;
+    border-radius: 5px;
+    touch-action: manipulation;
+  }
+
+  .retro-win-ctrl--maximize {
+    display: none;
+  }
+
+  .retro-window__body {
+    padding: 0.85rem;
+    -webkit-overflow-scrolling: touch;
   }
 
   .retro-files__body {
@@ -3477,6 +4831,13 @@ body {
     align-items: center;
   }
 
+  /* Prevent iOS Safari auto-zoom on input focus */
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    font-size: 16px !important;
+  }
+
   /* Mobile Lock Screen Adaptations */
   .retro-lock-text-desktop {
     display: none;
@@ -3490,13 +4851,80 @@ body {
     display: none;
   }
 
+  .retro-lock-branding {
+    margin-bottom: 1rem;
+  }
+
+  .retro-lock-monogram {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0.6rem;
+  }
+
+  .retro-lock-name {
+    font-size: clamp(1.3rem, 6vw, 1.8rem);
+  }
+
+  .retro-lock-role {
+    font-size: 0.62rem;
+    letter-spacing: 0.8px;
+  }
+
+  .retro-lock-greeting {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+  }
+
+  .retro-lockscreen-clock {
+    margin-bottom: 1rem;
+  }
+
+  .retro-lockscreen-time {
+    font-size: clamp(2.6rem, 13vw, 4.2rem);
+    letter-spacing: 2px;
+  }
+
+  .retro-lockscreen-date {
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+  }
+
   .retro-lockscreen-pc-center .retro-computer-widget {
-    transform: scale(0.92);
+    transform: scale(min(0.85, calc((100vw - 32px) / 320)));
+    transform-origin: center center;
+    margin-bottom: 0;
   }
 
   .retro-lockscreen-hint {
-    font-size: 1.15rem;
-    bottom: 1.2rem;
+    font-size: 0.75rem;
+    bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    letter-spacing: 1.5px;
+  }
+
+  .retro-about-modal {
+    max-width: calc(100vw - 1.5rem);
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto;
+  }
+
+  .retro-about-modal__body {
+    padding: 1.15rem 0.9rem 1rem;
+  }
+
+  .retro-about-spec-row {
+    font-size: 0.68rem;
+  }
+
+  .retro-photo-modal-card {
+    max-width: calc(100vw - 1.5rem);
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .retro-icons-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
   }
 }
 
@@ -3616,24 +5044,21 @@ body {
 }
 
 .retro-about-modal__emblem-frame {
-  width: 82px;
-  height: 82px;
-  border-radius: 50%;
-  background: #18110E;
-  border: 3.5px solid #FFBE3B;
-  box-shadow: 0 0 22px rgba(255, 190, 59, 0.4), inset 0 2px 6px rgba(0, 0, 0, 0.75);
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  background: #EAE1CD;
+  border: 2.5px solid var(--retro-ink);
+  box-shadow: 3px 3px 0px var(--retro-ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 4px;
   margin-bottom: 0.85rem;
 }
 
-.retro-about-modal__emblem-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8)) brightness(1.15) contrast(1.1);
+.retro-about-modal__emblem-pixel {
+  image-rendering: pixelated;
 }
 
 .retro-about-modal__headline {
@@ -3802,7 +5227,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: #080706;
+  background: radial-gradient(ellipse at 50% 45%, #12100E 0%, #080706 60%);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -3814,7 +5239,7 @@ body {
 .retro-boot-flash {
   position: absolute;
   inset: 0;
-  background: #FFF;
+  background: #FFFDF5;
   pointer-events: none;
   z-index: 50;
 }
@@ -3823,9 +5248,9 @@ body {
   position: absolute;
   inset: 0;
   background: #0A0807;
-  border-top: 3px solid #FFE4A0;
-  border-bottom: 3px solid #FFE4A0;
-  box-shadow: 0 0 60px rgba(255, 228, 160, 0.8), inset 0 0 40px rgba(255, 200, 100, 0.4);
+  border-top: 3px solid #FAF1DC;
+  border-bottom: 3px solid #FAF1DC;
+  box-shadow: 0 0 60px rgba(250, 241, 220, 0.7), inset 0 0 40px rgba(233, 167, 55, 0.3);
   pointer-events: none;
   z-index: 40;
 }
@@ -3833,7 +5258,7 @@ body {
 .retro-boot-terminal {
   position: absolute;
   inset: 0;
-  background: #0A0807;
+  background: radial-gradient(ellipse at 50% 45%, #12100E 0%, #080706 60%);
   padding: 3rem 2.5rem;
   display: flex;
   flex-direction: column;
@@ -3849,7 +5274,7 @@ body {
   font-size: 15px;
   line-height: 1.85;
   color: #D9A566;
-  text-shadow: 0 0 8px rgba(217, 165, 102, 0.65);
+  text-shadow: 0 0 8px rgba(217, 165, 102, 0.5);
 }
 
 .retro-boot-line {
@@ -3859,14 +5284,14 @@ body {
 }
 
 .retro-boot-prompt {
-  color: #4AF626;
+  color: var(--retro-teal);
   margin-right: 0.6rem;
   font-weight: 700;
-  text-shadow: 0 0 6px rgba(74, 246, 38, 0.7);
+  text-shadow: 0 0 6px rgba(100, 151, 157, 0.6);
 }
 
 .retro-boot-line--progress {
-  color: #FFB338;
+  color: var(--retro-yellow);
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -3876,14 +5301,14 @@ body {
 }
 
 .retro-boot-highlight {
-  color: #4AF626;
+  color: var(--retro-green);
   font-weight: 700;
-  text-shadow: 0 0 6px rgba(74, 246, 38, 0.7);
+  text-shadow: 0 0 6px rgba(115, 155, 122, 0.6);
 }
 
 .retro-boot-line--welcome {
-  color: #64D2EC;
-  text-shadow: 0 0 8px rgba(100, 210, 236, 0.6);
+  color: var(--retro-teal);
+  text-shadow: 0 0 8px rgba(100, 151, 157, 0.5);
   font-weight: 600;
 }
 
@@ -3913,26 +5338,28 @@ body {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  font-family: 'VT323', var(--font-mono), monospace;
-  font-size: 1.25rem;
-  color: #9C8365;
-  letter-spacing: 2px;
+  font-family: var(--font-pixel), 'VT323', monospace;
+  font-size: 0.85rem;
+  color: rgba(200, 186, 165, 0.5);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
   z-index: 60;
   cursor: pointer;
   transition: color 0.15s, opacity 0.15s;
 }
 
 .retro-boot-skip-hint:hover {
-  color: #FFE4A0;
+  color: rgba(250, 241, 220, 0.8);
 }
 
 .retro-boot-skip-key {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(217, 165, 102, 0.4);
-  border-radius: 3px;
-  padding: 0.1rem 0.35rem;
+  background: rgba(250, 241, 220, 0.08);
+  border: 1.5px solid rgba(250, 241, 220, 0.2);
+  border-radius: 4px;
+  padding: 0.15rem 0.4rem;
   font-size: 0.75rem;
-  color: #D9A566;
+  color: rgba(200, 186, 165, 0.6);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 /* Staggered Desktop Icons Reveal */
@@ -3951,18 +5378,376 @@ body {
   }
 }
 
+.retro-boot-skip-desktop {
+  display: inline;
+}
+
+.retro-boot-skip-mobile {
+  display: none;
+}
+
 @media (max-width: 650px) {
   .retro-boot-terminal {
-    padding: 1.5rem 1rem;
+    width: 94%;
+    padding: 1.25rem 0.85rem;
+    max-height: 80vh;
+    max-height: 80dvh;
   }
 
   .retro-boot-terminal-body {
-    font-size: 13px;
-    line-height: 1.65;
+    font-size: 11.5px;
+    line-height: 1.55;
   }
 
   .retro-boot-skip-hint {
-    font-size: 1.05rem;
-    bottom: 1.2rem;
+    font-size: 0.72rem;
+    bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    letter-spacing: 1.5px;
+  }
+
+  .retro-boot-skip-desktop {
+    display: none;
+  }
+
+  .retro-boot-skip-mobile {
+    display: inline;
+  }
+}
+
+/* ==========================================================================
+   6. RETRO STICKY NOTE / DESK MEMO
+   Tactile Canary Yellow Post-It with Scotch Tape, Paper Curl, and Depth
+   ========================================================================== */
+.retro-sticky-note {
+  position: absolute;
+  width: 256px;
+  background: #FEF08A;
+  border: 2.5px solid #281A14;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 -3px 8px rgba(180, 83, 9, 0.12),
+    3.5px 3.5px 0px #281A14,
+    10px 16px 28px rgba(20, 14, 10, 0.28);
+  transform: rotate(-1.5deg);
+  transform-origin: top center;
+  z-index: 15;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Soft contact shadow under the sticky note */
+.retro-sticky-note::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(1.5deg); /* counter-rotate to stay flat */
+  width: 80%;
+  height: 12px;
+  background: radial-gradient(ellipse at center, rgba(29, 22, 18, 0.22) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.retro-sticky-note:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow:
+    inset 0 -3px 8px rgba(180, 83, 9, 0.15),
+    4px 5px 0px #281A14,
+    12px 20px 32px rgba(20, 14, 10, 0.38);
+  z-index: 50;
+}
+
+.retro-sticky-note--dragging {
+  transform: rotate(1deg) scale(1.04) !important;
+  box-shadow:
+    inset 0 -3px 8px rgba(180, 83, 9, 0.15),
+    6px 8px 0px #281A14,
+    18px 28px 44px rgba(20, 14, 10, 0.48) !important;
+  z-index: 9999 !important;
+}
+
+.retro-sticky-note--minimized {
+  width: 140px;
+}
+
+/* Translucent Frosted Tape */
+.retro-sticky-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px dashed rgba(40, 26, 20, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  backdrop-filter: blur(2px);
+  cursor: grab;
+  z-index: 2;
+}
+
+.retro-sticky-tape:active {
+  cursor: grabbing;
+}
+
+.retro-sticky-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.5rem 0.2rem;
+  border-bottom: 1px dashed rgba(120, 53, 15, 0.3);
+  cursor: grab;
+}
+
+.retro-sticky-title {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.retro-sticky-pin {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.retro-sticky-tag {
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #78350F;
+}
+
+.retro-sticky-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.retro-sticky-btn {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(40, 26, 20, 0.4);
+  border-radius: 3px;
+  width: 17px;
+  height: 17px;
+  font-size: 0.65rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #78350F;
+  padding: 0;
+  transition: background 0.1s, transform 0.1s;
+}
+
+.retro-sticky-btn:hover {
+  background: #FFF;
+  transform: scale(1.1);
+}
+
+.retro-sticky-btn--close:hover {
+  background: #F87171;
+  color: #FFF;
+}
+
+.retro-sticky-body {
+  padding: 0.55rem 0.65rem 0.55rem;
+}
+
+.retro-sticky-body--quote {
+  padding: 0.75rem 0.85rem 0.65rem;
+}
+
+.retro-sticky-quote {
+  margin: 0 0 0.65rem 0;
+  padding: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: #451A03;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  font-style: normal;
+}
+
+.retro-sticky-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 0.4rem;
+  border-top: 1.5px dashed rgba(120, 53, 15, 0.28);
+}
+
+.retro-sticky-sig {
+  font-family: var(--font-pixel);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #92400E;
+  letter-spacing: 0.4px;
+}
+
+/* Visitor Desk Interaction Tip Strip */
+.retro-sticky-tip-strip {
+  margin-top: 0.65rem;
+  padding: 0.4rem 0.5rem;
+  background: rgba(254, 240, 138, 0.6);
+  border: 1px dashed rgba(120, 53, 15, 0.45);
+  border-radius: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  box-shadow: inset 0 1px 2px rgba(180, 83, 9, 0.08);
+}
+
+.retro-sticky-tip-icon {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.retro-sticky-tip-text {
+  font-family: var(--font-pixel);
+  font-size: 0.60rem;
+  line-height: 1.4;
+  color: #78350F;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+}
+
+/* Floating reopen button if note is dismissed */
+.retro-sticky-reopen-btn {
+  position: absolute;
+  top: 48px;
+  right: 18px;
+  background: #FEF08A;
+  border: 2px solid #281A14;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #78350F;
+  box-shadow: 2px 2px 0px #281A14;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.retro-sticky-reopen-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0px #281A14;
+}
+
+@media (max-width: 650px) {
+  .retro-sticky-note {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   RETRO OS CUSTOM CURSOR SYSTEM MAPPINGS
+   High-precision 70s/80s workstation cursors for every desktop interaction
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  .retro-os-root,
+  .retro-desktop-surface,
+  .retro-wallpaper-wrap,
+  .retro-window,
+  .retro-window__body,
+  .retro-boot-terminal,
+  .retro-topbar,
+  .retro-dock {
+    cursor: var(--cursor-default);
+  }
+
+  /* Interactive pointer hand */
+  button,
+  a,
+  [role="button"],
+  .retro-desktop-icon,
+  .retro-pixel-icon-wrap,
+  .retro-icon-card,
+  .retro-dock-item,
+  .retro-dock-item__close,
+  .retro-win-ctrl,
+  .retro-sysbar-action,
+  .retro-sysbar-brand,
+  .retro-sysbar-menu-item,
+  .retro-menu-item,
+  .retro-tab-item,
+  .retro-crumb,
+  .retro-proj-btn,
+  .retro-win-action-btn,
+  .retro-tag-chip,
+  .retro-contact-btn,
+  .retro-terminal-btn,
+  .retro-disk-item,
+  .retro-file-item,
+  .retro-copy-btn,
+  .retro-action-btn,
+  .retro-lockscreen-btn,
+  .retro-pc-power-btn,
+  .retro-boot-skip-hint,
+  .retro-lock-btn,
+  .retro-theme-item,
+  .retro-sticky-btn,
+  .retro-sticky-link,
+  .retro-sticky-reopen-btn {
+    cursor: var(--cursor-pointer);
+  }
+
+  /* Draggable titlebars & sticky note tape */
+  .retro-window__titlebar,
+  .retro-window-header,
+  .retro-sticky-tape,
+  .retro-sticky-header {
+    cursor: var(--cursor-grab);
+  }
+
+  .retro-window--dragging,
+  .retro-window--dragging .retro-window__titlebar,
+  .retro-window__titlebar:active,
+  .retro-sticky-note--dragging,
+  .retro-sticky-tape:active,
+  body.retro-body--dragging,
+  body.retro-body--dragging * {
+    cursor: var(--cursor-grabbing) !important;
+  }
+
+  .retro-window--maximized .retro-window__titlebar,
+  .retro-window--mobile .retro-window__titlebar {
+    cursor: var(--cursor-default);
+  }
+
+  /* Text I-beam */
+  input[type="text"],
+  input[type="email"],
+  input[type="search"],
+  input[type="password"],
+  textarea,
+  .retro-terminal-input,
+  .retro-selectable-code {
+    cursor: var(--cursor-text);
+  }
+
+  /* Not allowed */
+  button:disabled,
+  input:disabled,
+  .retro-btn--disabled,
+  [disabled],
+  [aria-disabled="true"] {
+    cursor: var(--cursor-not-allowed) !important;
+  }
+
+  /* Help */
+  [data-tooltip],
+  .retro-help-badge {
+    cursor: var(--cursor-help);
   }
 }

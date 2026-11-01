@@ -239,7 +239,8 @@ export default function BootSequence({ onComplete, force = false }) {
 
       {/* Skip Hint */}
       <div className="retro-boot-skip-hint">
-        <span>PRESS ANY KEY OR CLICK TO SKIP</span>
+        <span className="retro-boot-skip-desktop">PRESS ANY KEY OR CLICK TO SKIP</span>
+        <span className="retro-boot-skip-mobile">TAP ANYWHERE TO SKIP</span>
         <span className="retro-boot-skip-key">↵</span>
       </div>
     </div>

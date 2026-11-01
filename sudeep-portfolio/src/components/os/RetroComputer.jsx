@@ -14,16 +14,31 @@ import { OS_VERSION } from '../../data/portfolioData.js';
  * - Clicking the CRT screen launches/focuses the Terminal
  * - Clicking the floppy drives opens the Files app
  */
+// Alive loop commands
+const COMMAND_ROSTER = [
+  { cmd: 'whoami', output: 'sudeep@workstation' },
+  { cmd: 'cat role.txt', output: 'B.E. Comp Eng' },
+  { cmd: 'sys.status', output: 'ALL SUBSYSTEMS NOMINAL' },
+  { cmd: 'echo $GREET', output: 'Hello Explorer! :)' },
+];
+
 export default function RetroComputer({
   onOpenTerminal,
   onOpenFiles,
   openWindowsCount = 0,
   isStandby = false,
   onPowerOn,
+  lastAppAction = null,
 }) {
   const [activeLed, setActiveLed] = useState(false);
-  const [screenMode, setScreenMode] = useState('logo'); // 'logo' | 'specs'
+  const [screenMode, setScreenMode] = useState('alive'); // 'alive' | 'specs'
   const [uptimeSeconds, setUptimeSeconds] = useState(0);
+  const [loadingEvent, setLoadingEvent] = useState(null);
+
+  // Typewriter command loop state
+  const [cmdIndex, setCmdIndex] = useState(0);
+  const [typedChars, setTypedChars] = useState(0);
+  const [showResult, setShowResult] = useState(false);
 
   // Real session stopwatch
   useEffect(() => {
@@ -32,6 +47,59 @@ export default function RetroComputer({
     }, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  // React to app openings: flicker Drive A LED and show loading screen
+  useEffect(() => {
+    if (!lastAppAction) return;
+    setLoadingEvent(lastAppAction);
+    setActiveLed(true);
+
+    const ledFlicker = setTimeout(() => {
+      setActiveLed(false);
+    }, 1800);
+
+    const loadReset = setTimeout(() => {
+      setLoadingEvent(null);
+    }, 2800);
+
+    return () => {
+      clearTimeout(ledFlicker);
+      clearTimeout(loadReset);
+    };
+  }, [lastAppAction]);
+
+  // Command typing loop on the CRT screen
+  useEffect(() => {
+    if (isStandby || loadingEvent || screenMode !== 'alive') return;
+
+    const currentItem = COMMAND_ROSTER[cmdIndex % COMMAND_ROSTER.length];
+    const fullCmd = currentItem.cmd;
+
+    // Phase 1: Typing characters
+    if (typedChars < fullCmd.length) {
+      const typeTimer = setTimeout(() => {
+        setTypedChars((c) => c + 1);
+      }, 95 + Math.random() * 45);
+      return () => clearTimeout(typeTimer);
+    }
+
+    // Phase 2: Show result after command is typed
+    if (!showResult) {
+      const resultTimer = setTimeout(() => {
+        setShowResult(true);
+      }, 400);
+      return () => clearTimeout(resultTimer);
+    }
+
+    // Phase 3: Pause and advance to next command
+    const advanceTimer = setTimeout(() => {
+      setShowResult(false);
+      setTypedChars(0);
+      setCmdIndex((i) => i + 1);
+    }, 3200);
+
+    return () => clearTimeout(advanceTimer);
+  }, [typedChars, showResult, cmdIndex, isStandby, loadingEvent, screenMode]);
 
   const formatUptime = (totalSec) => {
     const mins = Math.floor(totalSec / 60);
@@ -68,8 +136,11 @@ export default function RetroComputer({
 
   const cycleScreen = (e) => {
     e.stopPropagation();
-    setScreenMode((prev) => (prev === 'logo' ? 'specs' : 'logo'));
+    setScreenMode((prev) => (prev === 'alive' ? 'specs' : 'alive'));
   };
+
+  const currentCmdItem = COMMAND_ROSTER[cmdIndex % COMMAND_ROSTER.length];
+  const displayedTypedCmd = currentCmdItem.cmd.slice(0, typedChars);
 
   return (
     <div
@@ -98,55 +169,69 @@ export default function RetroComputer({
               {/* Screen Top status text */}
               <div className="retro-pc-screen-header">
                 <span className="retro-pc-prompt-badge">
-                  {isStandby ? `SYS_STANDBY // v${OS_VERSION}` : screenMode === 'logo' ? 'SYS_INIT_OK' : 'SYS_SPECS'}
+                  {isStandby
+                    ? `SYS_STANDBY // v${OS_VERSION}`
+                    : loadingEvent
+                    ? 'DRIVE_A // BUSY'
+                    : screenMode === 'alive'
+                    ? 'SUDEEP-DOS 3.3'
+                    : 'SYS_SPECS'}
                 </span>
                 {!isStandby && (
                   <button
                     type="button"
                     className="retro-pc-screen-switch-btn"
                     onClick={cycleScreen}
-                    title="Switch between Logo and Hardware Specs"
+                    title="Switch between Terminal Loop and Hardware Specs"
                     aria-label="Switch screen mode"
                   >
-                    SPECS
+                    {screenMode === 'alive' ? 'SPECS' : 'LIVE'}
                   </button>
                 )}
               </div>
 
-              {/* Mode 1: Sudeep Logo Boot Display */}
-              {screenMode === 'logo' && (
-                <div className="retro-pc-logo-display">
-                  <div className="retro-pc-screen-cmd">
-                    <span className="retro-pc-cyan-bar" />
+              {/* State A: Loading notification when an app is launched */}
+              {loadingEvent && (
+                <div className="retro-pc-loading-display">
+                  <div className="retro-pc-load-cmd">
+                    A:\&gt; RUN &quot;{loadingEvent.tag}&quot;
                   </div>
-                  {/* High contrast circular medallion matching user's reference */}
-                  <div className="retro-pc-logo-frame">
-                    <img
-                      src="/images/logo.png"
-                      alt="Sudeep Logo"
-                      className="retro-pc-custom-logo-img"
-                    />
+                  <div className="retro-pc-load-bar">
+                    [████████░░]
                   </div>
-                  <div className="retro-pc-logo-caption">
-                    SUDEEP MISHRA
+                  <div className="retro-pc-load-sub">
+                    READING TRACK 42...
                   </div>
-                  <div className="retro-pc-screen-tip">
-                    {isStandby ? (
-                      <span className="retro-pc-standby-prompt">
-                        AWAITING INPUT<span className="retro-pc-cursor">_</span>
-                      </span>
-                    ) : (
-                      'Click to Launch Terminal'
-                    )}
+                  <div className="retro-pc-load-ready">
+                    EXEC: {loadingEvent.label.toUpperCase()}
                   </div>
                 </div>
               )}
 
-              {/* Mode 2: System Specs (Real Hardware Data, STACK removed) */}
-              {screenMode === 'specs' && (
+              {/* State B: Live Interactive Typewriter Loop (When Idle) */}
+              {!loadingEvent && screenMode === 'alive' && (
+                <div className="retro-pc-alive-display">
+                  <div className="retro-pc-alive-line">
+                    <span className="retro-pc-alive-prompt">$</span>
+                    <span className="retro-pc-alive-cmd">{displayedTypedCmd}</span>
+                    <span className="retro-pc-cursor">█</span>
+                  </div>
+                  {showResult && (
+                    <div className="retro-pc-alive-output">
+                      &gt; {currentCmdItem.output}
+                    </div>
+                  )}
+                  <div className="retro-pc-alive-footer">
+                    <span>TERM: click screen</span>
+                  </div>
+                </div>
+              )}
+
+              {/* State C: Hardware Telemetry Specs */}
+              {!loadingEvent && screenMode === 'specs' && (
                 <div className="retro-pc-matrix-display">
                   <div className="retro-pc-green-text">
-                    OS: Sudeep<br />
+                    OS: Sudeep v{OS_VERSION}<br />
                     CPU: {hardwareCores} Logical Cores<br />
                     RAM: ~{memoryEstimate} Memory<br />
                     DISP: {screenResolution}<br />
@@ -186,6 +271,10 @@ export default function RetroComputer({
             <div className="retro-pc-badge-tag">
               <div className="retro-pc-badge-icon" />
               <span>SUDEEP-PC</span>
+              <span className="retro-pc-pwr-indicator" title="System Power: ON (Nominal)">
+                <span className="retro-pc-pwr-led" />
+                <span className="retro-pc-pwr-text">PWR</span>
+              </span>
             </div>
             <div className="retro-pc-vents">
               <span /><span /><span /><span /><span />
@@ -209,7 +298,15 @@ export default function RetroComputer({
               <div className="retro-pc-floppy-label">DRIVE A:</div>
               <div className="retro-pc-floppy-slot">
                 <div className="retro-pc-floppy-latch" />
-                <div className={`retro-pc-led ${activeLed ? 'retro-pc-led--active' : ''} ${isStandby ? 'retro-pc-led--standby-pulse' : ''}`} />
+                <div
+                  className={`retro-pc-led ${
+                    activeLed
+                      ? 'retro-pc-led--active'
+                      : isStandby
+                      ? 'retro-pc-led--standby-pulse'
+                      : 'retro-pc-led--ambient'
+                  }`}
+                />
               </div>
             </div>
 

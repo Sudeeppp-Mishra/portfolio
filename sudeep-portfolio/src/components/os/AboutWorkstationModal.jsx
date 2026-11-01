@@ -72,12 +72,14 @@ export default function AboutWorkstationModal({ isOpen, onClose }) {
 
         {/* Modal Body */}
         <div className="retro-about-modal__body">
-          {/* Logo medallion */}
+          {/* Logo pixel badge */}
           <div className="retro-about-modal__emblem-frame">
             <img
-              src="/images/logo.png"
-              alt="Sudeep Logo"
-              className="retro-about-modal__emblem-img"
+              src="/favicon.svg"
+              alt="SM"
+              width="52"
+              height="52"
+              className="retro-about-modal__emblem-pixel"
             />
           </div>
 

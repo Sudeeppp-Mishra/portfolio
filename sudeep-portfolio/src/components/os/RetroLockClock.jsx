@@ -1,13 +1,10 @@
 import { useState, useEffect } from 'react';
 
 /**
- * RetroLockClock — Vintage digital LED / CRT phosphor clock
- * for the system lock screen.
- * Features:
- * - Razor-sharp retro typography using 'VT323' & 'Pixelify Sans'
- * - Real-time hours, minutes, seconds display with pulsing colon
- * - Full capitalized retro date format (e.g. MONDAY, OCT 26, 2026)
- * - Warm ambient amber glow matching the CRT workstation theme
+ * RetroLockClock — Welcome lock-screen widget with:
+ * - Personal greeting & name badge
+ * - Live digital clock (warm retro style)
+ * - Formatted date
  */
 export default function RetroLockClock() {
   const [now, setNow] = useState(new Date());
@@ -30,14 +27,40 @@ export default function RetroLockClock() {
     })
     .toUpperCase();
 
+  // Greeting based on time of day
+  const hour = now.getHours();
+  let greeting = 'Good Evening';
+  if (hour < 12) greeting = 'Good Morning';
+  else if (hour < 17) greeting = 'Good Afternoon';
+
   return (
     <div className="retro-lockscreen-clock" role="timer" aria-live="off">
+      {/* Personal branding */}
+      <div className="retro-lock-branding">
+        <img
+          src="/favicon.svg"
+          alt="SM"
+          width="48"
+          height="48"
+          className="retro-lock-monogram"
+        />
+        <div className="retro-lock-greeting">{greeting}</div>
+        <h1 className="retro-lock-name">Sudeep Mishra</h1>
+        <div className="retro-lock-role">
+          <span className="retro-lock-role-dot" aria-hidden="true" />
+          Computer Engineering • Kathmandu, Nepal
+        </div>
+      </div>
+
+      {/* Time */}
       <div className="retro-lockscreen-time">
         <span className="retro-lock-digits">{hours}</span>
         <span className="retro-lock-colon">:</span>
         <span className="retro-lock-digits">{minutes}</span>
         <span className="retro-lock-seconds">:{seconds}</span>
       </div>
+
+      {/* Date */}
       <div className="retro-lockscreen-date">
         <span className="retro-lock-calendar-icon">▦</span>
         <span>{dateStr}</span>

@@ -351,3 +351,25 @@
 .term-skip-boot:hover {
   color: var(--term-accent);
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .terminal-page {
+    cursor: var(--cursor-default);
+  }
+
+  .term-skip-boot,
+  .term-link,
+  .term-tag,
+  .term-edu-tag,
+  .term-tab,
+  .term-header__actions button {
+    cursor: var(--cursor-pointer);
+  }
+
+  .term-input,
+  .term-body,
+  .term-log,
+  .term-content {
+    cursor: var(--cursor-text);
+  }
+}

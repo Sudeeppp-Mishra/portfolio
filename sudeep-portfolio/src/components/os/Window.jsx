@@ -22,7 +22,10 @@ export default function Window({
   children,
 }) {
   const windowRef = useRef(null);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
 
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth < 768);
@@ -35,6 +38,10 @@ export default function Window({
       if (e.target.closest('.retro-win-controls')) return;
       if (win.maximized || isMobile) return;
       onFocus(win.id);
+      setIsDragging(true);
+      if (typeof document !== 'undefined') {
+        document.body.classList.add('retro-body--dragging');
+      }
 
       const startX = e.clientX;
       const startY = e.clientY;
@@ -44,12 +51,29 @@ export default function Window({
       const handlePointerMove = (moveEvent) => {
         const dx = moveEvent.clientX - startX;
         const dy = moveEvent.clientY - startY;
-        const newX = Math.max(0, Math.min(origX + dx, window.innerWidth - 120));
-        const newY = Math.max(34, Math.min(origY + dy, window.innerHeight - 80));
+        const topBarH = 38;
+        const dockH = 68;
+        const bottomSafetyMargin = 26;
+        const surfaceW = typeof window !== 'undefined' ? window.innerWidth : 1200;
+        const surfaceH = typeof window !== 'undefined' ? window.innerHeight - topBarH - dockH - bottomSafetyMargin : 650;
+        const winW = win.w || 640;
+        const winH = win.h || 480;
+
+        const minX = 12;
+        const maxX = Math.max(minX, surfaceW - winW - 16);
+        const minY = 8;
+        const maxY = Math.max(minY, surfaceH - Math.min(winH, surfaceH - minY));
+
+        const newX = Math.max(minX, Math.min(origX + dx, maxX));
+        const newY = Math.max(minY, Math.min(origY + dy, maxY));
         onMove(win.id, newX, newY);
       };
 
       const handlePointerUp = () => {
+        setIsDragging(false);
+        if (typeof document !== 'undefined') {
+          document.body.classList.remove('retro-body--dragging');
+        }
         document.removeEventListener('pointermove', handlePointerMove);
         document.removeEventListener('pointerup', handlePointerUp);
       };
@@ -57,7 +81,7 @@ export default function Window({
       document.addEventListener('pointermove', handlePointerMove);
       document.addEventListener('pointerup', handlePointerUp);
     },
-    [win.id, win.x, win.y, win.maximized, isMobile, onFocus, onMove]
+    [win.id, win.x, win.y, win.w, win.h, win.maximized, isMobile, onFocus, onMove]
   );
 
   const handleWindowClick = useCallback(
@@ -72,23 +96,33 @@ export default function Window({
 
   const AppIcon = APP_ICONS[win.appId];
 
-  // Mobile or maximized styles
+  // Safe vertical bounds: window bottom never exceeds desktop surface or overlaps taskbar
+  const topBarH = 38;
+  const dockH = 68;
+  const bottomSafetyMargin = 26;
+  const viewportH = typeof window !== 'undefined' ? window.innerHeight : 800;
+  const maxAvailableH = Math.max(260, viewportH - topBarH - dockH - bottomSafetyMargin - win.y);
+  const safeH = Math.min(win.h, maxAvailableH);
+
+  // Mobile or maximized styles: cleanly inset on desktop so borders, shadows, and margins are preserved
   const style = isMobile
     ? {
         position: 'absolute',
-        left: 6,
-        top: 38,
-        right: 6,
-        bottom: 56,
+        left: 0,
+        top: 0,
+        right: 0,
+        bottom: 0,
+        width: '100%',
+        height: '100%',
         zIndex: win.z,
       }
     : win.maximized
     ? {
         position: 'absolute',
-        left: 12,
-        top: 38,
-        right: 12,
-        bottom: 56,
+        left: 16,
+        top: 10,
+        width: 'calc(100% - 32px)',
+        height: 'calc(100% - 20px)',
         zIndex: win.z,
       }
     : {
@@ -96,14 +130,15 @@ export default function Window({
         left: win.x,
         top: win.y,
         width: win.w,
-        height: win.h,
+        height: safeH,
+        maxHeight: `${maxAvailableH}px`,
         zIndex: win.z,
       };
 
   return (
     <div
       ref={windowRef}
-      className={`retro-window ${isActive ? 'retro-window--active' : ''}`}
+      className={`retro-window ${isActive ? 'retro-window--active' : ''} ${win.maximized ? 'retro-window--maximized' : ''} ${isMobile ? 'retro-window--mobile' : ''} ${isDragging ? 'retro-window--dragging' : ''}`}
       style={style}
       onClick={handleWindowClick}
       role="dialog"
@@ -113,9 +148,7 @@ export default function Window({
       <div
         className="retro-window__titlebar"
         onPointerDown={handlePointerDown}
-        style={{
-          cursor: win.maximized || isMobile ? 'default' : 'grab',
-        }}
+        onDoubleClick={() => !isMobile && onToggleMaximize(win.id)}
       >
         {/* Left side: Icon + Title in Pixel Font */}
         <div className="retro-window__title-text">
@@ -144,7 +177,7 @@ export default function Window({
 
           <button
             type="button"
-            className="retro-win-ctrl retro-win-ctrl--maximize"
+            className="retro-win-ctrl retro-win-ctrl--maximize retro-win-ctrl--desktop-only"
             onClick={(e) => {
               e.stopPropagation();
               onToggleMaximize(win.id);
