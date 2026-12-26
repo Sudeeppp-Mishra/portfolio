@@ -104,6 +104,7 @@ export const EDUCATION = [
     detail:
       "Pursuing a Bachelor's degree in Computer Engineering while actively contributing to technical communities and strengthening my foundation in computer engineering.",
     highlights: [
+      'Founding Chair, IEEE Student Branch',
       'Secretary, Cosmos ICT Club',
       'Head of Events, Cosmos ICT Club',
       'Technical Events',
@@ -140,6 +141,15 @@ export const EDUCATION = [
 
 export const EXPERIENCES = [
   {
+    id: 'ieee-sb-founding-chair',
+    role: 'Founding Chair',
+    organization: 'IEEE Student Branch, Cosmos College of Management and Technology',
+    date: 'Aug 2026 — Present',
+    detail:
+      'Founded and currently lead the IEEE Student Branch at Cosmos College of Management and Technology, establishing technical initiatives, student mentorship, and engineering community programs.',
+    highlights: ['Student Branch Leadership', 'IEEE Community', 'Technical Initiatives'],
+  },
+  {
     id: 'cosmos-ict-secretary',
     role: 'Secretary',
     organization: 'Cosmos ICT Club',
@@ -173,6 +183,54 @@ export const EXPERIENCES = [
 ];
 
 export const ACHIEVEMENTS = [
+  {
+    id: 'datacamp-advanced-git',
+    title: 'Advanced Git',
+    issuer: 'DataCamp',
+    date: 'Dec 2026',
+    detail: 'Completed DataCamp Advanced Git (3 hrs) covering rebasing, interactive history, hooks, and collaborative workflows.',
+    image: '/images/datacamp-advanced-git.png',
+  },
+  {
+    id: 'datacamp-intermediate-git',
+    title: 'Intermediate Git',
+    issuer: 'DataCamp',
+    date: 'Dec 2026',
+    detail: 'Completed DataCamp Intermediate Git (2 hrs) covering branching, merging, resolving conflicts, and repository management.',
+    image: '/images/datacamp-intermediate-git.png',
+  },
+  {
+    id: 'datacamp-intro-git',
+    title: 'Introduction to Git',
+    issuer: 'DataCamp',
+    date: 'Dec 2026',
+    detail: 'Completed DataCamp Introduction to Git (2 hrs) covering version control fundamentals, staging, commits, and history.',
+    image: '/images/datacamp-intro-git.png',
+  },
+  {
+    id: 'nasa-space-apps-2026',
+    title: 'Galactic Problem Solver — NASA Space Apps Challenge 2026',
+    issuer: 'NASA Space Apps',
+    date: 'Nov 2026',
+    detail: 'Participated in the 2026 NASA International Space Apps Challenge with Team Astro-nah.',
+    image: '/images/certificate_sudeepmishra_2026__n_a_s_a__space__apps__challenge.png',
+  },
+  {
+    id: 'ieeextreme-2026-second',
+    title: '2nd Place — IEEEXtreme 20.0 (Team Xtreme Shadows)',
+    issuer: 'IEEE Nepal Section',
+    date: 'Oct 2026',
+    detail: 'Secured Second Place in XTREME SHADOWS (IEEEXtreme 20.0 Programming Competition) organized by the IEEE Nepal Section Student Team.',
+    image: '/images/2026-xtreme-shadows-second-contact.sudeepm_gmail.com.png',
+  },
+  {
+    id: 'ieeextreme-2026-participation',
+    title: 'Certificate of Participation — IEEEXtreme 20.0',
+    issuer: 'IEEE Nepal Section',
+    date: 'Oct 2026',
+    detail: 'Participated in XTREME SHADOWS (IEEEXtreme 20.0 Programming Competition) with Team Xtreme Shadows.',
+    image: '/images/2026-xtreme-shadows-participation-contact.sudeepm_gmail.com.png',
+  },
   {
     id: 'kaggle-python',
     title: 'Python',

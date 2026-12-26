@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { EXPERIENCES, ACHIEVEMENTS } from '../../../data/portfolioData.js';
 
 /**
@@ -7,6 +8,15 @@ import { EXPERIENCES, ACHIEVEMENTS } from '../../../data/portfolioData.js';
  */
 export default function ExperienceApp() {
   const [enlargedCert, setEnlargedCert] = useState(null);
+
+  useEffect(() => {
+    if (!enlargedCert) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setEnlargedCert(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [enlargedCert]);
 
   return (
     <div className="retro-journey">
@@ -41,7 +51,7 @@ export default function ExperienceApp() {
               <div className="retro-journey-card__content">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem' }}>
                   <h3 className="retro-journey-card__title">{item.role}</h3>
-                  {idx === 0 && (
+                  {item.date?.toLowerCase().includes('present') && (
                     <span
                       style={{
                         fontSize: '0.68rem',
@@ -94,7 +104,7 @@ export default function ExperienceApp() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))',
                 gap: '1rem',
               }}
             >
@@ -176,56 +186,74 @@ export default function ExperienceApp() {
                     {ach.title}
                   </h4>
 
-                  {/* Bottom Actions: Enlarge Button & Optional External Link */}
-                  <div
-                    style={{
-                      marginTop: 'auto',
-                      paddingTop: '0.45rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '0.5rem',
-                      flexWrap: 'wrap',
-                      borderTop: '1px dashed rgba(45, 35, 30, 0.2)',
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setEnlargedCert(ach)}
+                  {ach.detail && (
+                    <p
                       style={{
-                        background: 'transparent',
-                        border: 'none',
-                        padding: 0,
                         fontFamily: 'var(--font-mono)',
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        color: 'var(--retro-teal)',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.25rem',
+                        fontSize: '0.76rem',
+                        color: 'var(--retro-ink-muted)',
+                        margin: '0',
+                        lineHeight: '1.45',
                       }}
                     >
-                      <span>🔍</span> Enlarge View
-                    </button>
+                      {ach.detail}
+                    </p>
+                  )}
 
-                    {ach.credentialUrl && (
-                      <a
-                        href={ach.credentialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.72rem',
-                          color: 'var(--retro-coral)',
-                          textDecoration: 'underline',
-                          fontWeight: 600,
-                        }}
-                      >
-                        Verify Credential ↗
-                      </a>
-                    )}
-                  </div>
+                  {/* Bottom Actions: Enlarge Button & Optional External Link */}
+                  {(ach.image || ach.credentialUrl) && (
+                    <div
+                      style={{
+                        marginTop: 'auto',
+                        paddingTop: '0.45rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '0.5rem',
+                        flexWrap: 'wrap',
+                        borderTop: '1px dashed rgba(45, 35, 30, 0.2)',
+                      }}
+                    >
+                      {ach.image && (
+                        <button
+                          type="button"
+                          onClick={() => setEnlargedCert(ach)}
+                          style={{
+                            background: 'transparent',
+                            border: 'none',
+                            padding: 0,
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.72rem',
+                            fontWeight: 700,
+                            color: 'var(--retro-teal)',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.25rem',
+                          }}
+                        >
+                          <span>🔍</span> Enlarge View
+                        </button>
+                      )}
+
+                      {ach.credentialUrl && (
+                        <a
+                          href={ach.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.72rem',
+                            color: 'var(--retro-coral)',
+                            textDecoration: 'underline',
+                            fontWeight: 600,
+                          }}
+                        >
+                          Verify Credential ↗
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -233,91 +261,93 @@ export default function ExperienceApp() {
         )}
       </div>
 
-      {/* Enlarged Certificate Lightbox Modal (Matching about.txt / ProfileApp) */}
-      {enlargedCert && (
-        <div
-          className="retro-photo-modal-overlay"
-          onClick={() => setEnlargedCert(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Certificate Viewer"
-        >
+      {/* Enlarged Certificate Lightbox Modal — portaled to body to escape window transform/overflow */}
+      {enlargedCert &&
+        createPortal(
           <div
-            className="retro-photo-modal-card"
-            style={{ maxWidth: '640px', width: '92%' }}
-            onClick={(e) => e.stopPropagation()}
+            className="retro-photo-modal-overlay"
+            onClick={() => setEnlargedCert(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Certificate Viewer"
           >
-            <div className="retro-photo-modal-header" style={{ background: 'var(--retro-teal)' }}>
-              <div className="retro-photo-modal-title" style={{ color: '#FFF' }}>
-                <span>📜</span>
-                <span>CERTIFICATE // {enlargedCert.issuer.toUpperCase()}</span>
-              </div>
-              <button
-                type="button"
-                className="retro-photo-modal-close"
-                onClick={() => setEnlargedCert(null)}
-                aria-label="Close certificate viewer"
-                title="Close"
-              >
-                ✕
-              </button>
-            </div>
-
             <div
-              className="retro-photo-modal-img-container"
-              style={{ background: 'var(--retro-cream-dark)', padding: '1rem', maxHeight: '68vh', overflowY: 'auto' }}
+              className="retro-photo-modal-card"
+              style={{ maxWidth: 'min(640px, 92vw)' }}
+              onClick={(e) => e.stopPropagation()}
             >
-              <img
-                src={enlargedCert.image}
-                alt={`${enlargedCert.title} Certificate`}
-                className="retro-photo-modal-img"
-                style={{
-                  maxHeight: '58vh',
-                  width: 'auto',
-                  maxWidth: '100%',
-                  objectFit: 'contain',
-                  borderRadius: '8px',
-                  border: 'var(--retro-border)',
-                  background: '#FFF',
-                }}
-              />
-            </div>
-
-            <div className="retro-photo-modal-footer" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
-                <span className="retro-photo-modal-caption" style={{ fontWeight: 700 }}>
-                  {enlargedCert.title}
-                </span>
-                <span style={{ fontSize: '0.72rem', color: 'var(--retro-ink-muted)' }}>
-                  Issued by {enlargedCert.issuer} ({enlargedCert.date})
-                </span>
+              <div className="retro-photo-modal-header" style={{ background: 'var(--retro-teal)' }}>
+                <div className="retro-photo-modal-title" style={{ color: '#FFF' }}>
+                  <span>📜</span>
+                  <span>CERTIFICATE // {enlargedCert.issuer.toUpperCase()}</span>
+                </div>
+                <button
+                  type="button"
+                  className="retro-photo-modal-close"
+                  onClick={() => setEnlargedCert(null)}
+                  aria-label="Close certificate viewer"
+                  title="Close (Esc)"
+                >
+                  ✕
+                </button>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                {enlargedCert.credentialUrl && (
-                  <a
-                    href={enlargedCert.credentialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.72rem',
-                      color: 'var(--retro-coral)',
-                      fontWeight: 700,
-                      textDecoration: 'underline',
-                    }}
-                  >
-                    Verify ↗
-                  </a>
-                )}
-                <span className="retro-photo-modal-badge" style={{ background: 'var(--retro-yellow)' }}>
-                  VERIFIED
-                </span>
+              <div
+                className="retro-photo-modal-img-container"
+                style={{ background: 'var(--retro-cream-dark)', padding: '1rem' }}
+              >
+                <img
+                  src={enlargedCert.image}
+                  alt={`${enlargedCert.title} Certificate`}
+                  className="retro-photo-modal-img"
+                  style={{
+                    maxHeight: 'min(62vh, calc(100dvh - 12rem))',
+                    width: 'auto',
+                    maxWidth: '100%',
+                    objectFit: 'contain',
+                    borderRadius: '8px',
+                    border: 'var(--retro-border)',
+                    background: '#FFF',
+                  }}
+                />
+              </div>
+
+              <div className="retro-photo-modal-footer" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+                  <span className="retro-photo-modal-caption" style={{ fontWeight: 700 }}>
+                    {enlargedCert.title}
+                  </span>
+                  <span style={{ fontSize: '0.72rem', color: 'var(--retro-ink-muted)' }}>
+                    Issued by {enlargedCert.issuer} ({enlargedCert.date})
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                  {enlargedCert.credentialUrl && (
+                    <a
+                      href={enlargedCert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.72rem',
+                        color: 'var(--retro-coral)',
+                        fontWeight: 700,
+                        textDecoration: 'underline',
+                      }}
+                    >
+                      Verify ↗
+                    </a>
+                  )}
+                  <span className="retro-photo-modal-badge" style={{ background: 'var(--retro-yellow)' }}>
+                    VERIFIED
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
