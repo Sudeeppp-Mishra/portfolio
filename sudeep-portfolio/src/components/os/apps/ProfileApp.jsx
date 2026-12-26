@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { ABOUT_TEXT, HERO_INTRO, SITE_CONFIG } from '../../../data/portfolioData.js';
 import { MapPinIcon, GithubIcon, LinkedInIcon } from '../AppIcons.jsx';
 
@@ -8,6 +9,15 @@ import { MapPinIcon, GithubIcon, LinkedInIcon } from '../AppIcons.jsx';
  */
 export default function ProfileApp() {
   const [showEnlargedPhoto, setShowEnlargedPhoto] = useState(false);
+
+  useEffect(() => {
+    if (!showEnlargedPhoto) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setShowEnlargedPhoto(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showEnlargedPhoto]);
 
   return (
     <div className="app-profile">
@@ -72,50 +82,52 @@ export default function ProfileApp() {
         ))}
       </div>
 
-      {/* Enlarged Photo Modal / Lightbox */}
-      {showEnlargedPhoto && (
-        <div
-          className="retro-photo-modal-overlay"
-          onClick={() => setShowEnlargedPhoto(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Photo Viewer"
-        >
+      {/* Enlarged Photo Modal / Lightbox — portaled to body to escape window transform/overflow */}
+      {showEnlargedPhoto &&
+        createPortal(
           <div
-            className="retro-photo-modal-card"
-            onClick={(e) => e.stopPropagation()}
+            className="retro-photo-modal-overlay"
+            onClick={() => setShowEnlargedPhoto(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Photo Viewer"
           >
-            <div className="retro-photo-modal-header">
-              <div className="retro-photo-modal-title">
-                <span>🖼️</span>
-                <span>SUDEEP_MISHRA_PORTRAIT.JPG</span>
+            <div
+              className="retro-photo-modal-card"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="retro-photo-modal-header">
+                <div className="retro-photo-modal-title">
+                  <span>🖼️</span>
+                  <span>SUDEEP_MISHRA_PORTRAIT.JPG</span>
+                </div>
+                <button
+                  type="button"
+                  className="retro-photo-modal-close"
+                  onClick={() => setShowEnlargedPhoto(false)}
+                  aria-label="Close photo viewer"
+                  title="Close (Esc)"
+                >
+                  ✕
+                </button>
               </div>
-              <button
-                type="button"
-                className="retro-photo-modal-close"
-                onClick={() => setShowEnlargedPhoto(false)}
-                aria-label="Close photo viewer"
-                title="Close"
-              >
-                ✕
-              </button>
-            </div>
 
-            <div className="retro-photo-modal-img-container">
-              <img
-                src="/images/profile.jpeg"
-                alt="Portrait of Sudeep Mishra (High Resolution View)"
-                className="retro-photo-modal-img"
-              />
-            </div>
+              <div className="retro-photo-modal-img-container">
+                <img
+                  src="/images/profile.jpeg"
+                  alt="Portrait of Sudeep Mishra (High Resolution View)"
+                  className="retro-photo-modal-img"
+                />
+              </div>
 
-            <div className="retro-photo-modal-footer">
-              <span className="retro-photo-modal-caption">Sudeep Mishra · Computer Engineering</span>
-              <span className="retro-photo-modal-badge">JPG · RGB</span>
+              <div className="retro-photo-modal-footer">
+                <span className="retro-photo-modal-caption">Sudeep Mishra · Computer Engineering</span>
+                <span className="retro-photo-modal-badge">JPG · RGB</span>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
