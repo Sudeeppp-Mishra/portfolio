@@ -71,8 +71,8 @@ function getDefaultWindowGeometry(appId, existingCount = 0) {
       height = Math.min(490, Math.max(340, Math.round(surfaceH * 0.86)));
       break;
     case 'contact':
-      width = Math.min(620, Math.max(340, Math.round(w * 0.50)));
-      height = Math.min(480, Math.max(340, Math.round(surfaceH * 0.84)));
+      width = Math.min(640, Math.max(340, Math.round(w * 0.52)));
+      height = Math.min(540, Math.max(380, Math.round(surfaceH * 0.90)));
       break;
     case 'resume':
       width = Math.min(720, Math.max(360, Math.round(w * 0.60)));

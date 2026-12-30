@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { ABOUT_TEXT, HERO_INTRO, SITE_CONFIG } from '../../../data/portfolioData.js';
-import { MapPinIcon, GithubIcon, LinkedInIcon } from '../AppIcons.jsx';
+import { MapPinIcon, GithubIcon, LinkedInIcon, InstagramIcon } from '../AppIcons.jsx';
 
 /**
  * ProfileApp — About Me viewer with bigger profile photo and
@@ -68,6 +68,15 @@ export default function ProfileApp() {
               aria-label="LinkedIn Profile"
             >
               <LinkedInIcon width={16} height={16} /> LinkedIn
+            </a>
+            <a
+              href={SITE_CONFIG.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="app-profile__social"
+              aria-label="Instagram Profile"
+            >
+              <InstagramIcon width={16} height={16} /> Instagram
             </a>
           </div>
         </div>

@@ -13,6 +13,7 @@ export const SITE_CONFIG = {
   email: 'contact.sudeepm@gmail.com',
   github: 'https://github.com/Sudeeppp-Mishra',
   linkedin: 'https://linkedin.com/in/sudeeppp-mishra',
+  instagram: 'https://instagram.com/sudeep.mishra_',
   location: 'Kathmandu, Nepal',
 };
 
@@ -153,7 +154,7 @@ export const EXPERIENCES = [
     id: 'cosmos-ict-secretary',
     role: 'Secretary',
     organization: 'Cosmos ICT Club',
-    date: '2026 — Present',
+    date: 'Jun 2026 — Present',
     detail:
       'Manage official club documentation and communications, coordinate executive meetings, and support the planning and execution of technical events and club initiatives.',
     highlights: ['Club Administration', 'Team Coordination', 'Documentation'],
@@ -162,7 +163,7 @@ export const EXPERIENCES = [
     id: 'cosmos-ict-events-head',
     role: 'Head of Events',
     organization: 'Cosmos ICT Club',
-    date: '2025 — 2026',
+    date: 'Nov 2025 — Jun 2026',
     detail:
       'Planned and coordinated technical events, workshops, and student activities while collaborating with organizing teams to ensure smooth event execution.',
     highlights: ['Event Planning', 'Event Coordination', 'Leadership'],

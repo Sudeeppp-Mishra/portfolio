@@ -3853,330 +3853,542 @@ body {
 
 
 /* ==========================================================================
-   11. CONTACT APP (Communications Dispatch Desk)
+   11. CONTACT APP (Retro Linux-Style Mail Composer: Contact.me)
    ========================================================================== */
 .retro-contact {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 0.7rem;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.retro-window--maximized .retro-contact {
+  display: grid;
+  grid-template-columns: minmax(230px, 280px) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  max-width: 1120px;
+  min-height: 100%;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.retro-window--maximized .retro-contact__header {
+  grid-column: 1 / -1;
+}
+
+.retro-window--maximized .retro-contact__shortcuts {
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 0.7rem;
+}
+
+.retro-window--maximized .retro-contact__shortcut {
+  justify-content: flex-start;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.retro-window--maximized .retro-contact__composer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.retro-window--maximized .retro-contact__form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+}
+
+.retro-window--maximized .retro-contact__field--message {
+  flex: 1;
+}
+
+.retro-window--maximized .retro-contact__textarea {
+  flex: 1;
+  min-height: 140px;
 }
 
 .retro-contact__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   border-bottom: var(--retro-border);
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
 }
 
 .retro-contact__title {
   margin: 0;
   font-family: var(--font-pixel);
-  font-size: 1.5rem;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: var(--retro-ink);
 }
 
 .retro-contact__subtitle {
-  margin: 0.2rem 0 0;
-  font-size: 0.78rem;
+  margin: 0.18rem 0 0;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
   color: var(--retro-ink-muted);
 }
 
-.retro-contact__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
+.retro-contact__status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+  border: var(--retro-border-sm);
+  background: #EAF7EE;
+  color: var(--retro-green-dark);
+  box-shadow: 2px 2px 0 var(--retro-ink);
 }
 
-.retro-contact__channels {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
+.retro-contact__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
-.retro-contact-card {
+.retro-contact__status-pill--submitting {
+  background: var(--retro-yellow);
+  color: var(--retro-ink);
+}
+
+.retro-contact__status-pill--success {
+  background: #EAF7EE;
+  color: var(--retro-green-dark);
+}
+
+.retro-contact__status-pill--error {
+  background: #FDECEA;
+  color: var(--retro-coral-dark);
+}
+
+/* Composer Envelope Card */
+.retro-contact__composer {
   background: var(--retro-cream);
   border: var(--retro-border);
   border-radius: 12px;
-  box-shadow: var(--retro-shadow);
-  padding: 0.85rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  text-decoration: none;
-  color: var(--retro-ink);
-  transition: transform 0.12s;
-}
-
-.retro-contact-card--email {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.65rem;
-}
-
-.retro-contact-card__main-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.retro-contact-card:hover:not(.retro-contact-card--static) {
-  transform: translateY(-2px);
-  background: #FFF;
-}
-
-.retro-contact-card__icon-wrap {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background: var(--retro-coral);
-  color: #FFF;
-  border: var(--retro-border-sm);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.retro-contact-card__icon-wrap--teal { background: var(--retro-teal); }
-.retro-contact-card__icon-wrap--yellow { background: var(--retro-yellow); color: var(--retro-ink); }
-.retro-contact-card__icon-wrap--sage { background: var(--retro-green); }
-
-.retro-contact-card__info {
-  flex: 1;
+  box-shadow: 4px 4px 0 var(--retro-ink);
+  overflow: hidden;
   min-width: 0;
 }
 
-.retro-contact-card__label {
-  display: block;
-  font-family: var(--font-pixel);
-  font-size: 0.68rem;
-  color: var(--retro-ink-muted);
+/* Classic Vintage Airmail Diagonal Stripe */
+.retro-contact__airmail-bar {
+  height: 6px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--retro-coral) 0px,
+    var(--retro-coral) 10px,
+    var(--retro-cream-light) 10px,
+    var(--retro-cream-light) 18px,
+    var(--retro-teal) 18px,
+    var(--retro-teal) 28px,
+    var(--retro-cream-light) 28px,
+    var(--retro-cream-light) 36px
+  );
+  border-bottom: var(--retro-border-sm);
 }
 
-.retro-contact-card__value {
-  display: block;
-  font-weight: 700;
-  font-size: 0.85rem;
-  word-break: normal;
-  overflow-wrap: break-word;
-}
-
-.retro-contact-card__actions {
+/* Envelope "To" Strip */
+.retro-contact__to-strip {
   display: flex;
-  gap: 0.45rem;
-  padding-left: calc(38px + 0.75rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  background: var(--retro-cream-dark);
+  border-bottom: 1.5px dashed rgba(40, 26, 20, 0.25);
+  padding: 0.55rem 0.9rem;
+}
+
+.retro-contact__to-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.retro-contact__to-tag {
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  background: var(--retro-teal);
+  color: #FFFDF5;
+  border: 1.5px solid var(--retro-ink);
+  border-radius: 4px;
+  padding: 0.08rem 0.45rem;
+  box-shadow: 1px 1px 0 var(--retro-ink);
+  flex-shrink: 0;
+}
+
+.retro-contact__to-addr {
+  font-family: var(--font-pixel);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--retro-ink);
+  overflow-wrap: anywhere;
+}
+
+.retro-contact__to-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .retro-contact-btn {
   background: var(--retro-cream-light);
   border: var(--retro-border-sm);
   border-radius: 6px;
-  padding: 0.25rem 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  padding: 0.2rem 0.65rem;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: var(--retro-shadow-sm);
+  box-shadow: 1.5px 1.5px 0 var(--retro-ink);
   text-decoration: none;
   color: var(--retro-ink);
+  transition: transform 0.1s ease, background 0.1s ease;
 }
 
-.retro-contact-btn--primary {
-  background: var(--retro-coral);
-  color: #FFF;
-}
-
-.retro-contact-card__arrow {
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
-.retro-contact__form-panel {
-  background: var(--retro-cream);
-  border: var(--retro-border);
-  border-radius: 12px;
-  box-shadow: var(--retro-shadow);
-  padding: 1rem;
-}
-
-.retro-contact__form-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: var(--retro-border-sm);
-  padding-bottom: 0.5rem;
-  margin-bottom: 0.85rem;
-  font-family: var(--font-pixel);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.retro-contact__stamp {
-  font-size: 0.65rem;
-  color: var(--retro-coral);
-  border: 1px dashed var(--retro-coral);
-  padding: 0.1rem 0.35rem;
+.retro-contact-btn:hover {
+  background: var(--retro-yellow);
+  transform: translateY(-1px);
 }
 
 .retro-contact__form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem 0.85rem;
+}
+
+.retro-contact__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
 }
 
 .retro-contact__field {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  min-width: 0;
 }
 
 .retro-contact__field label {
   font-family: var(--font-pixel);
-  font-size: 0.7rem;
+  font-size: 0.85rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--retro-ink-muted);
+}
+
+.retro-contact__req {
+  color: var(--retro-coral);
+}
+
+.retro-contact__input {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 7px;
+  padding: 0.48rem 0.7rem;
+  font-family: var(--font-pixel);
+  font-size: 0.92rem;
+  box-shadow: inset 1.5px 1.5px 0 rgba(40, 26, 20, 0.08);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.retro-contact__input:focus {
+  background: #FFF;
+  border-color: var(--retro-teal);
+}
+
+.retro-contact__textarea {
+  background: var(--retro-cream-light);
+  border: var(--retro-border-sm);
+  border-radius: 7px;
+  padding: 0.45rem 0.7rem;
+  font-family: var(--font-pixel);
+  font-size: 0.92rem;
+  min-height: 68px;
+  box-shadow: inset 1.5px 1.5px 0 rgba(40, 26, 20, 0.08);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.retro-contact__textarea:focus {
+  background: #FFF;
+  border-color: var(--retro-teal);
+}
+
+.retro-input--error {
+  border-color: var(--retro-coral-dark) !important;
+  background: #FFF8F7 !important;
+}
+
+.retro-contact__field-err {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--retro-coral-dark);
+}
+
+.retro-contact__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: var(--retro-border-sm);
+  background: #FDECEA;
+  color: #7A1F14;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.retro-contact__form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.25rem;
+  border-top: 1.5px dashed rgba(40, 26, 20, 0.2);
+}
+
+.retro-contact__hint {
+  font-family: var(--font-pixel);
+  font-size: 0.82rem;
   color: var(--retro-ink-muted);
 }
 
 .retro-contact__submit {
-  justify-content: space-between;
-  margin-top: 0.35rem;
+  justify-content: center;
+  padding: 0.5rem 1.05rem;
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+}
+
+.retro-contact__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .retro-contact__sent-box {
   text-align: center;
-  padding: 1.5rem 0;
+  padding: 1.65rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.retro-contact__sent-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--retro-green-dark);
+  border: 1.5px dashed var(--retro-green-dark);
+  background: #EAF7EE;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
 }
 
 .retro-contact__sent-icon {
-  font-size: 2.2rem;
+  font-size: 2.3rem;
 }
 
+.retro-contact__sent-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.3rem;
+  color: var(--retro-ink);
+}
+
+.retro-contact__sent-desc {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  color: var(--retro-ink-muted);
+  max-width: 42ch;
+}
+
+/* Social Shortcuts Bar */
+.retro-contact__shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.retro-contact__shortcut {
+  background: var(--retro-cream);
+  border: var(--retro-border-sm);
+  border-radius: 10px;
+  box-shadow: 2.5px 2.5px 0 var(--retro-ink);
+  padding: 0.42rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  text-decoration: none;
+  color: var(--retro-ink);
+  font-family: var(--font-pixel);
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  min-width: 0;
+  transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.retro-contact__shortcut-text {
+  white-space: nowrap;
+}
+
+.retro-contact__shortcut:hover {
+  transform: translateY(-2px);
+  background: var(--retro-cream-light);
+  box-shadow: 3.5px 3.5px 0 var(--retro-ink);
+}
+
+.retro-contact__shortcut-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid var(--retro-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #FFF;
+}
+
+.retro-contact__shortcut-icon--coral { background: var(--retro-coral); }
+.retro-contact__shortcut-icon--teal { background: var(--retro-teal); }
+.retro-contact__shortcut-icon--yellow { background: var(--retro-yellow); color: var(--retro-ink); }
+.retro-contact__shortcut-icon--sage { background: var(--retro-green); }
+
 /* ==========================================================================
-   12. RESUME APP (Curriculum Vitae Station)
+   12. RESUME APP (Embedded Retro PDF Viewer)
    ========================================================================== */
 .retro-resume {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  height: 100%;
+  min-height: 0;
+  gap: 0.75rem;
 }
 
-.retro-resume__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-bottom: var(--retro-border);
-  padding-bottom: 0.75rem;
-}
-
-.retro-resume__title {
-  margin: 0;
-  font-family: var(--font-pixel);
-  font-size: 1.5rem;
-}
-
-.retro-resume__subtitle {
-  margin: 0.2rem 0 0;
-  font-size: 0.78rem;
-  color: var(--retro-ink-muted);
-}
-
-.retro-resume__badge {
+.retro-resume__toolbar {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  background: var(--retro-cream);
-  border: var(--retro-border-sm);
-  border-radius: 6px;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  box-shadow: var(--retro-shadow-sm);
-}
-
-.retro-resume__badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #39D353;
-}
-
-.retro-resume__card {
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   background: var(--retro-cream);
   border: var(--retro-border);
-  border-radius: 14px;
-  box-shadow: var(--retro-shadow);
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
+  border-radius: 10px;
+  box-shadow: var(--retro-shadow-sm);
+  padding: 0.55rem 0.8rem;
+  flex-shrink: 0;
 }
 
-.retro-resume__card-top {
+.retro-resume__meta {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: var(--retro-border-sm);
-  padding-bottom: 0.75rem;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .retro-resume__filename {
   display: block;
   font-family: var(--font-pixel);
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
+  color: var(--retro-ink);
+  overflow-wrap: anywhere;
 }
 
 .retro-resume__filesize {
-  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   color: var(--retro-ink-muted);
-}
-
-.retro-resume__doc-tag {
-  background: var(--retro-coral);
-  color: #FFF;
-  border: var(--retro-border-sm);
-  border-radius: 5px;
-  font-family: var(--font-pixel);
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.15rem 0.5rem;
-}
-
-.retro-resume__summary-box {
-  background: var(--retro-cream-light);
-  border: var(--retro-border-sm);
-  border-radius: 10px;
-  padding: 1rem;
-}
-
-.retro-resume__doc-title {
-  margin: 0;
-  font-family: var(--font-pixel);
-  font-size: 1.4rem;
-}
-
-.retro-resume__doc-subtitle {
-  margin: 0.2rem 0 0.85rem;
-  font-weight: 600;
-  color: var(--retro-coral);
-  font-size: 0.85rem;
-}
-
-.retro-resume__highlights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.retro-resume__highlight-chip {
-  background: var(--retro-cream);
-  border: var(--retro-border-sm);
-  border-radius: 6px;
-  padding: 0.25rem 0.55rem;
-  font-size: 0.75rem;
-  font-weight: 600;
 }
 
 .retro-resume__actions {
   display: flex;
-  gap: 0.85rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
+}
+
+.retro-resume__action-btn {
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+}
+
+.retro-resume__viewer-wrap {
+  flex: 1;
+  min-height: 320px;
+  background: var(--retro-slate);
+  border: var(--retro-border);
+  border-radius: 12px;
+  box-shadow: var(--retro-shadow);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.85rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.retro-resume__page {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  background: #FFF;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.retro-resume__page-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: auto !important;
+}
+
+.retro-resume__hotspot {
+  position: absolute;
+  display: block;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.12s ease, outline 0.12s ease;
+}
+
+.retro-resume__hotspot:hover {
+  background: rgba(222, 87, 63, 0.14);
+  outline: 1.5px solid rgba(222, 87, 63, 0.65);
 }
 
 /* ==========================================================================
@@ -4670,8 +4882,16 @@ body {
     bottom: 4.5rem;
   }
 
-  .retro-contact__grid {
+  .retro-contact__row {
     grid-template-columns: 1fr;
+  }
+
+  .retro-contact__shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .retro-contact__submit {
+    width: 100%;
   }
 }
 
@@ -5705,6 +5925,8 @@ body {
   .retro-win-action-btn,
   .retro-tag-chip,
   .retro-contact-btn,
+  .retro-contact__shortcut,
+  .retro-resume__hotspot,
   .retro-terminal-btn,
   .retro-disk-item,
   .retro-file-item,
