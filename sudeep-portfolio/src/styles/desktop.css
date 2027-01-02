@@ -5144,6 +5144,41 @@ body {
     text-align: center;
   }
 
+  /* Mobile Contact.me spacing & uncluttered 2x2 social shortcuts */
+  .retro-contact {
+    gap: 0.9rem;
+  }
+
+  .retro-contact__header {
+    gap: 0.5rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .retro-contact__shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .retro-contact__shortcut {
+    justify-content: flex-start;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.85rem;
+  }
+
+  .retro-contact__to-strip {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .retro-contact__form {
+    padding: 0.85rem 0.75rem 0.95rem;
+    gap: 0.75rem;
+  }
+
+  .retro-contact__input,
+  .retro-contact__textarea {
+    padding: 0.55rem 0.7rem;
+  }
+
   .retro-journey-card {
     flex-direction: column;
     gap: 0.4rem;

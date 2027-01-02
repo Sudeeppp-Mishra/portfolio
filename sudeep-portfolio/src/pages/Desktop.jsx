@@ -560,8 +560,10 @@ export default function Desktop() {
       {/* 7. Retro Phosphor Click Feedback Sparkle */}
       <RetroClickEffect />
 
-      {/* 8. Global CRT Phosphor Scanline & Ambient Curvature Overlay (Tops whole screen) */}
-      {crtScanlines && <div className="crt-global-screen-overlay" aria-hidden="true" />}
+      {/* 8. Global CRT Phosphor Scanline & Ambient Curvature Overlay (paused on Resume for readability) */}
+      {crtScanlines && activeWin?.appId !== 'resume' && (
+        <div className="crt-global-screen-overlay" aria-hidden="true" />
+      )}
     </div>
   );
 }
