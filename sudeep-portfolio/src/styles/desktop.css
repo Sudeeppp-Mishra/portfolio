@@ -3221,7 +3221,8 @@ body {
 .retro-work-card__thumb-container {
   position: relative;
   width: 100%;
-  height: 140px;
+  aspect-ratio: 16 / 10;
+  height: auto;
   border-bottom: var(--retro-border);
   overflow: hidden;
   background: var(--retro-slate);
@@ -3231,12 +3232,15 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 .retro-work-card__tag-chip {
   position: absolute;
   top: 8px;
   right: 8px;
+  z-index: 10;
   background: var(--retro-yellow);
   color: var(--retro-ink);
   border: var(--retro-border-sm);
@@ -3289,6 +3293,74 @@ body {
   background: var(--retro-cream-dark);
 }
 
+.retro-work-banner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+  background: var(--retro-slate);
+  color: #FFFDF5;
+}
+
+.retro-work-banner--coral {
+  background:
+    radial-gradient(circle at 80% 25%, rgba(222, 87, 63, 0.35), transparent 60%),
+    linear-gradient(135deg, #281A14 0%, #3E241C 100%);
+}
+
+.retro-work-banner--teal {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(100, 151, 157, 0.35), transparent 60%),
+    linear-gradient(135deg, #1E282E 0%, #242E35 100%);
+}
+
+.retro-work-banner__tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--retro-yellow);
+  border: 1px solid rgba(233, 167, 55, 0.5);
+  background: rgba(233, 167, 55, 0.12);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.retro-work-banner__title {
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFFDF5;
+}
+
+.retro-work-banner--detail {
+  min-height: 200px;
+}
+
+.retro-work-detail__subtitle {
+  margin: -0.25rem 0 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--retro-teal-dark);
+}
+
+.retro-work-detail__highlights {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--retro-ink);
+  line-height: 1.5;
+}
+
 .retro-work-card__footer {
   display: flex;
   gap: 0.5rem;
@@ -3333,6 +3405,15 @@ body {
   background: #FFF;
 }
 
+.retro-work-card__btn-live {
+  background: var(--retro-teal);
+  color: #FFFDF5;
+}
+
+.retro-work-card__btn-live:hover {
+  background: var(--retro-teal-dark);
+}
+
 /* Work Detail View */
 .retro-work-detail-view {
   display: flex;
@@ -3368,21 +3449,28 @@ body {
 .retro-work-detail__img-wrap {
   position: relative;
   width: 100%;
-  max-height: 240px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border-bottom: var(--retro-border);
+  background: var(--retro-slate);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .retro-work-detail__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 .retro-work-detail__badge {
   position: absolute;
   bottom: 10px;
   left: 10px;
+  z-index: 10;
   background: var(--retro-coral);
   color: #FFF;
   border: var(--retro-border-sm);

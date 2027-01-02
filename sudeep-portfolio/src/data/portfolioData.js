@@ -27,6 +27,40 @@ export const HERO_INTRO = `I like understanding how software works under the hoo
 
 export const PROJECTS = [
   {
+    id: 'marswalk-astro-nah',
+    title: 'Marswalk',
+    subtitle: 'NASA Space Apps Challenge 2026 · Team Astro-nah (Solo Project)',
+    description:
+      'A Mars surface navigation prototype focused on the Jezero Crater region, created for the NASA Space Apps Challenge 2026 (Interplanetary Survival Guide – Martian Map) to explore terrain-aware navigation using NASA orbital datasets.',
+    highlights: [
+      'Mars terrain visualization using CTX imagery & CTX Digital Elevation Models',
+      'USGS geological maps with terrain elevation and slope analysis',
+      'A* pathfinding for hazard-aware route planning',
+      'Scientific destinations and navigation points across Jezero Crater',
+    ],
+    image: '/images/MarsWalk.png',
+    tech: ['React', 'Vite', 'Leaflet', 'Python', 'FastAPI', 'NumPy', 'Rasterio'],
+    githubUrl: 'https://github.com/Sudeeppp-Mishra/marswalk',
+    liveUrl: 'https://astro-marswalk.vercel.app/',
+  },
+  {
+    id: 'tracegov',
+    title: 'TraceGov',
+    subtitle: 'Government Document Tracking & Management Platform',
+    description:
+      'A government document tracking and management platform designed to improve transparency and accountability in document movement across government offices in Nepal, tested with 200 synthetic records.',
+    highlights: [
+      'Hash-chained document movement logs for tamper-evident tracking',
+      'Role-Based Access Control (RBAC) across office workflows',
+      'OCR-based document processing supporting English and Devanagari',
+      'QR-based Darta-Chalani tracking and processing/waiting-time estimation',
+    ],
+    image: '/images/TraceGov.png',
+    tech: ['React', 'Node.js', 'Express.js', 'MongoDB', 'FastAPI', 'Python', 'EasyOCR'],
+    githubUrl: 'https://github.com/Sudeeppp-Mishra/TraceGov',
+    liveUrl: null,
+  },
+  {
     id: 'leaflens',
     title: 'LeafLens',
     description:
@@ -55,6 +89,23 @@ export const PROJECTS = [
     tech: ['Python', 'PyQt5', 'OpenWeatherMap API', 'python-dotenv'],
     githubUrl: 'https://github.com/Sudeeppp-Mishra/pyWeatherProject',
     liveUrl: null,
+  },
+  {
+    id: 'retro-os-portfolio',
+    title: 'Sudeep Portfolio',
+    subtitle: 'Retro Workstation Desktop & Unix Terminal Portfolio',
+    description:
+      'An interactive 70s/80s retro desktop OS portfolio built with React and Vite, featuring a multi-window desktop environment, BIOS POST boot sequence, interactive Unix-style terminal, and custom SVG workstation art.',
+    highlights: [
+      'Draggable, minimizable, and maximizable window manager with dock shelf and z-index focus',
+      'Standby lock screen, BIOS POST boot animation, CRT scanline toggle, and macOS-style clock sidebar',
+      'Built-in Unix terminal emulator backed by a virtual file system (FILE_SYSTEM)',
+      'Interactive A4 resume viewer with clickable link overlays, certificate lightboxes, and Formspree mail composer',
+    ],
+    image: '/images/RetroOSPortfolio.png',
+    tech: ['React', 'Vite', 'Framer Motion', 'React Router', 'CSS3', 'SVG'],
+    githubUrl: 'https://github.com/Sudeeppp-Mishra/portfolio',
+    liveUrl: 'https://mishra-sudeep.com.np/',
   },
 ];
 

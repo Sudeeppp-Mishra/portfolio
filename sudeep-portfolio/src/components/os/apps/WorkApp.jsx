@@ -12,7 +12,8 @@ export default function WorkApp() {
 
   const filteredProjects = PROJECTS.filter((p) => {
     if (filter === 'all') return true;
-    if (filter === 'ai') return p.tech.some((t) => ['PyTorch', 'ResNet18', 'OpenCV'].includes(t));
+    if (filter === 'web') return p.tech.some((t) => ['React', 'FastAPI', 'Node.js', 'Express.js'].includes(t));
+    if (filter === 'ai') return p.tech.some((t) => ['PyTorch', 'ResNet18', 'OpenCV', 'EasyOCR', 'Rasterio'].includes(t));
     if (filter === 'python') return p.tech.includes('Python');
     if (filter === 'java') return p.tech.includes('Java');
     return true;
@@ -33,13 +34,32 @@ export default function WorkApp() {
 
         <div className="retro-work-detail-card">
           <div className="retro-work-detail__img-wrap">
-            <img src={p.image} alt={p.title} className="retro-work-detail__img" />
+            {p.image ? (
+              <img src={p.image} alt={p.title} className="retro-work-detail__img" />
+            ) : (
+              <div className={`retro-work-banner retro-work-banner--detail retro-work-banner--${p.bannerAccent || 'coral'}`}>
+                <span className="retro-work-banner__tag">{p.bannerTag || p.title}</span>
+                <span className="retro-work-banner__title">{p.title}</span>
+              </div>
+            )}
             <div className="retro-work-detail__badge">FEATURED RELEASE</div>
           </div>
 
           <div className="retro-work-detail__content">
             <h2 className="retro-work-detail__title">{p.title}</h2>
+            {p.subtitle && <p className="retro-work-detail__subtitle">{p.subtitle}</p>}
             <p className="retro-work-detail__desc">{p.description}</p>
+
+            {p.highlights && p.highlights.length > 0 && (
+              <div className="retro-work-detail__section">
+                <h4 className="retro-work-detail__section-title">KEY COMPONENTS & FEATURES</h4>
+                <ul className="retro-work-detail__highlights">
+                  {p.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="retro-work-detail__section">
               <h4 className="retro-work-detail__section-title">TECH STACK</h4>
@@ -78,7 +98,7 @@ export default function WorkApp() {
                   className="retro-btn retro-btn--teal"
                 >
                   <ExternalLinkIcon width={16} height={16} />
-                  <span>Launch Live Demo</span>
+                  <span>Live Preview</span>
                 </a>
               )}
             </div>
@@ -100,8 +120,9 @@ export default function WorkApp() {
         {/* Filter Pills */}
         <div className="retro-work__filters">
           {[
-            { id: 'all', label: 'All [3]' },
-            { id: 'ai', label: 'AI & Vision' },
+            { id: 'all', label: `All [${PROJECTS.length}]` },
+            { id: 'web', label: 'Web & API' },
+            { id: 'ai', label: 'AI & Geo' },
             { id: 'python', label: 'Python' },
             { id: 'java', label: 'Java Swing' },
           ].map((btn) => (
@@ -126,8 +147,14 @@ export default function WorkApp() {
             style={{ animationDelay: `${idx * 80}ms` }}
           >
             <div className="retro-work-card__thumb-container">
-              <img src={p.image} alt={p.title} className="retro-work-card__thumb" />
-              <span className="retro-work-card__tag-chip">{p.tech[0]}</span>
+              {p.image ? (
+                <img src={p.image} alt={p.title} className="retro-work-card__thumb" />
+              ) : (
+                <div className={`retro-work-banner retro-work-banner--${p.bannerAccent || 'coral'}`}>
+                  <span className="retro-work-banner__tag">{p.bannerTag || p.title}</span>
+                  <span className="retro-work-banner__title">{p.title}</span>
+                </div>
+              )}
             </div>
 
             <div className="retro-work-card__body">
@@ -153,6 +180,19 @@ export default function WorkApp() {
                 >
                   Details →
                 </button>
+                {p.liveUrl && (
+                  <a
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="retro-work-card__btn-gh retro-work-card__btn-live"
+                    title="Open Live Preview"
+                    aria-label={`Open Live Preview for ${p.title}`}
+                  >
+                    <ExternalLinkIcon width={14} height={14} />
+                    <span>Live</span>
+                  </a>
+                )}
                 {p.githubUrl && (
                   <a
                     href={p.githubUrl}
