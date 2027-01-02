@@ -68,6 +68,6 @@ Distributed under the **MIT License**. See `LICENSE` for details.
 
 **Sudeep Mishra** — Computer Engineering Student
 
-* **Email**: [this.is.sudeeppp@gmail.com](mailto:this.is.sudeeppp@gmail.com)
+* **Email**: [contact.sudeepm@gmail.com](mailto:contact.sudeepm@gmail.com)
 * **LinkedIn**: [linkedin.com/in/sudeeppp-mishra](https://www.linkedin.com/in/sudeeppp-mishra/)
 * **GitHub**: [github.com/Sudeeppp-Mishra](https://github.com/Sudeeppp-Mishra)
