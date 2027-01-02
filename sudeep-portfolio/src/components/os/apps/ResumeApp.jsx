@@ -55,7 +55,7 @@ export default function ResumeApp() {
       <div className="retro-resume__toolbar">
         <div className="retro-resume__meta">
           <span className="retro-resume__filename">📄 Sudeep_Mishra_Resume.pdf</span>
-          <span className="retro-resume__filesize">175 KB · PDF / A4 · Clickable Links</span>
+          <span className="retro-resume__filesize">176 KB · PDF / A4 · Clickable Links</span>
         </div>
 
         <div className="retro-resume__actions">
